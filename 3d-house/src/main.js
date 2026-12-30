@@ -22,12 +22,12 @@ const ELEV_BADGE = {
   third: '3',
 };
 
-// Clear showcase teleport destinations per floor
+// Clear showcase teleport destinations per floor (V2 layout)
 const TELEPORT_SPOTS = {
-  ground: { x: 40.5, y: FLOOR_Y.ground, z: 22.5, yaw: 0.12 },
-  first: { x: 28.5, y: FLOOR_Y.first, z: 14.5, yaw: 0.55 },
-  second: { x: 35.5, y: FLOOR_Y.second, z: 15.0, yaw: 0.65 },
-  third: { x: 26.0, y: FLOOR_Y.third, z: 18.0, yaw: -0.35 },
+  ground: { x: 34.0, y: FLOOR_Y.ground, z: 9.5, yaw: 0.15 },
+  first: { x: 28.25, y: FLOOR_Y.first, z: 14.5, yaw: 0.15 },
+  second: { x: 22.5, y: FLOOR_Y.second, z: 10.0, yaw: 0.0 },
+  third: { x: 25.0, y: FLOOR_Y.third, z: 14.0, yaw: 0.45 },
 };
 
 // === 1. Renderer & Scene Setup ===
@@ -50,7 +50,7 @@ scene.background = new THREE.Color(0xc9dff2);
 scene.fog = new THREE.Fog(0xd8e6f2, 95, 260);
 
 const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.25, 420);
-camera.position.set(35.5, 6.2, 37.5);
+camera.position.set(34.5, 6.2, 37.5);
 
 // === 2. Procedural Gradient Sky Dome (Zero External Assets) ===
 const skyUniforms = {
@@ -124,7 +124,26 @@ scene.add(core.rootGroup);
 const allColliders = [...core.colliders];
 const allLightSpecs = [...core.lights];
 const allRoomZones = [...core.roomZones];
+const allDoors = [];
+const doorRayMeshes = [];
 const floorGroups = {};
+
+function registerInteractables(list, floorKey) {
+  if (!Array.isArray(list)) return;
+  for (const item of list) {
+    if (item && item.type === 'door') {
+      if (!item.floor) item.floor = floorKey;
+      allDoors.push(item);
+      if (Array.isArray(item.meshes)) {
+        for (const m of item.meshes) doorRayMeshes.push(m);
+      }
+    }
+  }
+}
+
+if (Array.isArray(core.interactables)) {
+  registerInteractables(core.interactables, 'ground');
+}
 
 function mountFloor(key, buildFn) {
   const res = buildFn(THREE, helpers) || {};
@@ -160,6 +179,7 @@ function mountFloor(key, buildFn) {
   if (Array.isArray(res.roomZones)) {
     for (const rz of res.roomZones) allRoomZones.push(rz);
   }
+  registerInteractables(res.interactables, key);
 }
 
 mountFloor('ground', buildGroundFloor);
@@ -298,6 +318,7 @@ function setFloorView(view) {
   core.elevator.setFloorVisibility(maxIdx);
 
   if (character) {
+    character.setMaxVisibleFloor(maxIdx);
     character.focusOrbitOnFloor(currentFloorView);
   }
 
@@ -309,6 +330,10 @@ function setFloorView(view) {
 // === 8. Walkable Character & Camera Controller ===
 const elevToastEl = document.getElementById('elev-toast');
 const elevPanelEl = document.getElementById('hud-elevator');
+const doorPromptEl = document.getElementById('door-prompt');
+const doorPromptTextEl = document.getElementById('door-prompt-text');
+const padDoorBtnEl = document.getElementById('pad-door-btn');
+const allDoorsBtnEl = document.getElementById('all-doors-btn');
 
 const character = createCharacterController({
   THREE,
@@ -327,6 +352,9 @@ const character = createCharacterController({
   onFloorKeyShortcut(floorKey) {
     teleportToFloor(floorKey);
   },
+  onToggleDoor() {
+    toggleDoor();
+  },
   onElevatorPrompt(isInside, isNear) {
     if (isInside) {
       elevToastEl.textContent = 'Inside MRL Lift — Press G / 1 / 2 / 3 or click Lift buttons to ride';
@@ -341,6 +369,174 @@ const character = createCharacterController({
       elevPanelEl.classList.remove('highlight');
     }
   },
+});
+
+// === 8b. Dynamic Open/Close Door Interaction & 3D Raycaster ===
+const DOOR_INTERACT_RADIUS = 7.5;
+
+function serializeDoor(d, extra = {}) {
+  return {
+    id: d.id,
+    label: d.label,
+    floor: d.floor,
+    x: Number(d.x.toFixed(2)),
+    y: Number(d.y.toFixed(2)),
+    z: Number(d.z.toFixed(2)),
+    width: d.width,
+    height: d.height,
+    axis: d.axis,
+    style: d.style,
+    isOpen: Boolean(d.isOpen),
+    openProgress: Number(d.openProgress.toFixed(3)),
+    colliderActive: Boolean(d.collider && d.collider.active),
+    ...extra,
+  };
+}
+
+function distanceToDoor(d, px, py, pz) {
+  if (Math.abs(d.y - py) > 5.5) return Infinity;
+  const halfSpan = Math.max(0, d.width * 0.45);
+  if (d.axis === 'x') {
+    const cx = Math.max(d.x - halfSpan, Math.min(d.x + halfSpan, px));
+    return Math.hypot(px - cx, pz - d.z);
+  }
+  const cz = Math.max(d.z - halfSpan, Math.min(d.z + halfSpan, pz));
+  return Math.hypot(px - d.x, pz - cz);
+}
+
+function findNearestDoorController(maxDist = DOOR_INTERACT_RADIUS) {
+  const p = character.position;
+  let best = null;
+  let bestDist = maxDist;
+  for (let i = 0; i < allDoors.length; i++) {
+    const d = allDoors[i];
+    if (d.group && !isGroupVisibleInScene(d.group)) continue;
+    const dist = distanceToDoor(d, p.x, p.y, p.z);
+    if (dist <= bestDist) {
+      bestDist = dist;
+      best = d;
+    }
+  }
+  return best ? { door: best, distance: bestDist } : null;
+}
+
+function getNearestDoor(maxDist = DOOR_INTERACT_RADIUS) {
+  const found = findNearestDoorController(maxDist);
+  if (!found) return null;
+  return serializeDoor(found.door, { distance: Number(found.distance.toFixed(2)) });
+}
+
+function getDoors() {
+  return allDoors.map((d) => serializeDoor(d));
+}
+
+function updateAllDoorsButton() {
+  if (!allDoorsBtnEl) return;
+  const openCount = allDoors.filter((d) => d.isOpen).length;
+  const allOrMostOpen = allDoors.length > 0 && openCount >= Math.ceil(allDoors.length * 0.65);
+  allDoorsBtnEl.textContent = allOrMostOpen ? '🚪 All Doors: Close' : '🚪 All Doors: Open';
+  allDoorsBtnEl.classList.toggle('active', allOrMostOpen);
+}
+
+function updateDoorHUD() {
+  const found = findNearestDoorController(DOOR_INTERACT_RADIUS);
+  if (found && character.getCameraMode() !== 'orbit') {
+    const d = found.door;
+    const action = d.isOpen ? 'Close' : 'Open';
+    doorPromptTextEl.textContent = `Press [F] or Click to ${action}: ${d.label}`;
+    doorPromptEl.classList.add('visible');
+    if (padDoorBtnEl) padDoorBtnEl.classList.add('near-door');
+  } else {
+    doorPromptEl.classList.remove('visible');
+    if (padDoorBtnEl) padDoorBtnEl.classList.remove('near-door');
+  }
+  updateAllDoorsButton();
+}
+
+function toggleDoor(idOrNearest) {
+  let target = null;
+  if (typeof idOrNearest === 'string' && idOrNearest.trim() && idOrNearest !== 'nearest') {
+    const q = idOrNearest.trim().toLowerCase();
+    target =
+      allDoors.find((d) => d.id.toLowerCase() === q) ||
+      allDoors.find((d) => d.label.toLowerCase() === q) ||
+      allDoors.find((d) => d.id.toLowerCase().includes(q) || d.label.toLowerCase().includes(q));
+  } else {
+    const found = findNearestDoorController(DOOR_INTERACT_RADIUS);
+    target = found ? found.door : null;
+  }
+
+  if (!target) return null;
+  target.toggle();
+  updateDoorHUD();
+  return serializeDoor(target);
+}
+
+function setAllDoors(openBool, instant = false) {
+  const open = Boolean(openBool);
+  for (let i = 0; i < allDoors.length; i++) {
+    allDoors[i].setOpen(open, instant);
+  }
+  updateDoorHUD();
+  return { open, count: allDoors.length };
+}
+
+// 3D Click/Tap Raycaster on Canvas to toggle any visible door leaf directly
+const raycaster = new THREE.Raycaster();
+const pointerNDC = new THREE.Vector2();
+let ptrDownX = 0;
+let ptrDownY = 0;
+let ptrDownButton = -1;
+
+function pickDoorAtClientPos(clientX, clientY) {
+  if (doorRayMeshes.length === 0) return null;
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return null;
+  pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+  pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointerNDC, camera);
+
+  const visibleMeshes = [];
+  for (let i = 0; i < doorRayMeshes.length; i++) {
+    const m = doorRayMeshes[i];
+    if (isGroupVisibleInScene(m)) visibleMeshes.push(m);
+  }
+  if (visibleMeshes.length === 0) return null;
+
+  const hits = raycaster.intersectObjects(visibleMeshes, false);
+  for (let i = 0; i < hits.length; i++) {
+    const ctrl = hits[i].object.userData && hits[i].object.userData.interactable;
+    if (ctrl && ctrl.type === 'door') {
+      return ctrl;
+    }
+  }
+  return null;
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  ptrDownX = e.clientX;
+  ptrDownY = e.clientY;
+  ptrDownButton = e.button;
+});
+
+canvas.addEventListener('pointerup', (e) => {
+  if (ptrDownButton !== 0 && e.pointerType === 'mouse') return;
+  const moved = Math.hypot(e.clientX - ptrDownX, e.clientY - ptrDownY);
+  if (moved < 7) {
+    const door = pickDoorAtClientPos(e.clientX, e.clientY);
+    if (door) {
+      door.toggle();
+      updateDoorHUD();
+    }
+  }
+});
+
+let hoverFrameSkip = 0;
+canvas.addEventListener('pointermove', (e) => {
+  if (e.buttons !== 0 || document.pointerLockElement === canvas) return;
+  if (++hoverFrameSkip % 4 !== 0) return;
+  const door = pickDoorAtClientPos(e.clientX, e.clientY);
+  canvas.style.cursor = door ? 'pointer' : 'grab';
 });
 
 function resolveFloorKey(val) {
@@ -408,7 +604,7 @@ function getCurrentRoom() {
     return {
       name: 'Front Sidewalk & Main Entry',
       floor: 'ground',
-      vastu: x >= 27 ? 'SE Entry (S3-S4 Uchcha Pada) ★' : 'South Commercial Frontage',
+      vastu: x >= 26 ? 'SE Entry (S3-S4 Uchcha Pada) ★' : 'South Commercial Frontage',
       x: 0,
       z: 26.0,
       w: 45,
@@ -474,6 +670,8 @@ function updateRoomHUD() {
     btn.classList.toggle('at-floor', bf === ef && es === 'idle_open');
     btn.classList.toggle('target-floor', bf === tf && es !== 'idle_open');
   });
+
+  updateDoorHUD();
 }
 
 // === 10. Wire HUD Buttons & Touch D-Pad ===
@@ -496,6 +694,22 @@ document.querySelectorAll('[data-elev]').forEach((btn) => {
 document.querySelectorAll('[data-tp]').forEach((btn) => {
   btn.addEventListener('click', () => teleportToFloor(btn.dataset.tp));
 });
+
+if (doorPromptEl) {
+  doorPromptEl.addEventListener('click', () => toggleDoor());
+}
+
+if (padDoorBtnEl) {
+  padDoorBtnEl.addEventListener('click', () => toggleDoor());
+}
+
+if (allDoorsBtnEl) {
+  allDoorsBtnEl.addEventListener('click', () => {
+    const openCount = allDoors.filter((d) => d.isOpen).length;
+    const shouldOpen = openCount < Math.ceil(allDoors.length * 0.65);
+    setAllDoors(shouldOpen);
+  });
+}
 
 // Collapsible controls help
 const helpPanel = document.getElementById('hud-help');
@@ -577,6 +791,10 @@ function animate(now) {
     fpsFrames = 0;
   }
 
+  for (let i = 0; i < allDoors.length; i++) {
+    allDoors[i].update(dt);
+  }
+
   core.elevator.update(dt);
   character.update(dt);
 
@@ -602,6 +820,11 @@ window.__HOUSE_SIM__ = {
   ready: true,
   setFloorView,
   teleportToFloor,
+  teleportTo: (x, y, z, yaw) => {
+    character.teleportTo(x, y, z, yaw);
+    updateRoomHUD();
+    return character.getState();
+  },
   callElevator,
   setCameraMode: (mode) => {
     character.setCameraMode(mode);
@@ -615,10 +838,16 @@ window.__HOUSE_SIM__ = {
     return res;
   },
   getCurrentRoom,
+  getDoors,
+  toggleDoor,
+  setAllDoors,
+  getNearestDoor,
   getStats: () => ({
     meshes: totalMeshCount,
     colliders: allColliders.length,
     dynamicColliders: core.dynamicColliders.length,
+    doors: allDoors.length,
+    openDoors: allDoors.filter((d) => d.isOpen).length,
     roomZones: allRoomZones.length,
     lights: allLightSpecs.length,
     floorView: currentFloorView,

@@ -8,21 +8,28 @@ const FLOOR_HEIGHTS = {
   third: 10.5,
 };
 
-// Columns from plan-data.json (y in plan-data maps to z in 3D)
+// V2 Structural RCC Column Grid per plan-data.json (y in plan-data maps to z in 3D)
 const RCC_COLUMNS = [
   { x: 0.4, z: 0.4, upToThird: true },
-  { x: 14.5, z: 0.4, upToThird: true },
-  { x: 27.0, z: 0.4, upToThird: true },
-  { x: 32.5, z: 0.4, upToThird: true },
+  { x: 14.0, z: 0.4, upToThird: true },
+  { x: 26.5, z: 0.4, upToThird: true },
+  { x: 33.0, z: 0.4, upToThird: true },
   { x: 44.6, z: 0.4, upToThird: false },
-  { x: 0.4, z: 7.0, upToThird: true },
-  { x: 14.5, z: 7.0, upToThird: true },
-  { x: 27.0, z: 7.2, upToThird: true },
-  { x: 32.5, z: 6.5, upToThird: true },
+  { x: 0.4, z: 7.5, upToThird: true },
+  { x: 14.0, z: 7.5, upToThird: true },
+  // Embedded cleanly inside the 1'-0" structural pier between Stairs (26.5) & Lift (27.5)
+  { x: 27.0, z: 4.65, upToThird: true },
+  { x: 33.0, z: 6.5, upToThird: true },
   { x: 44.6, z: 6.5, upToThird: false },
   { x: 0.4, z: 22.5, upToThird: true },
-  { x: 13.5, z: 22.5, upToThird: true },
-  { x: 27.0, z: 22.5, upToThird: false },
+  // Ground-floor shop divider & solid Shop 2/Parking wall columns (aligned to upper piers per floor)
+  { x: 13.0, z: 22.5, floors: ['ground'] },
+  { x: 26.0, z: 22.5, floors: ['ground'] },
+  { x: 14.5, z: 22.5, floors: ['first'], collide: false },
+  { x: 33.0, z: 22.5, floors: ['first'], collide: false },
+  { x: 15.0, z: 22.5, floors: ['second'], collide: false },
+  { x: 30.0, z: 22.5, floors: ['second'], collide: false },
+  { x: 17.5, z: 22.5, floors: ['third'], collide: false },
   { x: 44.6, z: 22.5, upToThird: false },
 ];
 
@@ -171,8 +178,8 @@ function buildStreetAndNeighbors(THREE, exteriorGroup, colliders, lights) {
     receiveShadow: true,
   });
 
-  // Subtle driveway ramp across curb at SE Parking Gate (X = 27..45)
-  addBox(exteriorGroup, null, 27.0, -0.35, 30.8, 18.0, 0.26, 1.4, MATERIALS.graniteFloor, {
+  // Subtle driveway ramp across curb at SE Parking Gate (X = 26..45)
+  addBox(exteriorGroup, null, 26.0, -0.35, 30.8, 19.0, 0.26, 1.4, MATERIALS.graniteFloor, {
     collide: false,
     castShadow: false,
     receiveShadow: true,
@@ -297,16 +304,20 @@ function buildShellAndFacade(THREE, shellByFloor, colliders, lights) {
         tag: `ext-north-${key}`,
       });
     } else {
-      // 3rd floor North wall: Penthouse/Bath/Closet full height, Mumty/Lift 8.5ft, NE Zen 4ft parapet
-      addBox(grp, colliders, -0.35, y0, -0.35, 15.1, h, 0.6, MATERIALS.wallWhite, {
+      // 3rd floor North wall: Penthouse Bath/Closet (0..14.0) full height, Mumty (14..27.5) 8.5ft, Lift (27.5..33) 9.0ft, NE Zen 4ft parapet
+      addBox(grp, colliders, -0.35, y0, -0.35, 14.55, h, 0.6, MATERIALS.wallWhite, {
         collide: true,
         tag: 'ext-north-third-sw',
       });
-      addBox(grp, colliders, 14.75, y0, -0.35, 18.0, 8.5, 0.6, MATERIALS.wallWhite, {
+      addBox(grp, colliders, 14.2, y0, -0.35, 13.3, 8.5, 0.6, MATERIALS.wallWhite, {
         collide: true,
-        tag: 'ext-north-third-core',
+        tag: 'ext-north-third-mumty',
       });
-      addBox(grp, colliders, 32.75, y0, -0.35, 12.6, 4.0, 0.6, MATERIALS.wallWhite, {
+      addBox(grp, colliders, 27.5, y0, -0.35, 5.7, 9.0, 0.6, MATERIALS.wallWhite, {
+        collide: true,
+        tag: 'ext-north-third-lift',
+      });
+      addBox(grp, colliders, 33.2, y0, -0.35, 12.15, 4.0, 0.6, MATERIALS.wallWhite, {
         collide: true,
         tag: 'ext-north-third-ne',
       });
@@ -326,14 +337,21 @@ function buildShellAndFacade(THREE, shellByFloor, colliders, lights) {
       });
     }
 
-    // === 2. RCC Structural Columns per plan-data.json ===
+    // === 2. RCC Structural Columns per plan-data.json V2 Grid ===
     for (const col of RCC_COLUMNS) {
-      if (isThird && !col.upToThird) continue;
-      const colH = isThird && col.x >= 14.0 && col.z <= 8.0 ? 8.5 : h;
-      const sz = 0.68;
-      // Columns on boundary walls merge cleanly; interior columns provide visual structure
+      if (Array.isArray(col.floors)) {
+        if (!col.floors.includes(key)) continue;
+      } else if (isThird && !col.upToThird) {
+        continue;
+      }
+      const colH = isThird && col.x >= 13.8 && col.z <= 8.0 ? (col.x >= 27.4 ? 9.0 : 8.5) : h;
+      const sz = 0.64;
+      const shouldCollide =
+        col.collide !== undefined
+          ? col.collide
+          : col.x > 0.6 && col.x < 44.2 && col.z > 0.6;
       addBox(grp, colliders, col.x - sz * 0.5, y0, col.z - sz * 0.5, sz, colH, sz, MATERIALS.wallWarm, {
-        collide: col.x > 0.6 && col.x < 44.2 && col.z > 0.6,
+        collide: shouldCollide,
         tag: `column-${key}`,
       });
     }
@@ -382,12 +400,13 @@ function buildShellAndFacade(THREE, shellByFloor, colliders, lights) {
         castShadow: false,
       });
 
-      // Signature Travertine Stone Cladding Piers on South Facade
-      for (const px of [13.1, 26.6]) {
-        addBox(grp, null, px, y0, 22.42, 1.35, h - 0.5, 0.42, MATERIALS.travertine, { collide: false });
+      // Signature Travertine Stone Cladding Piers aligned cleanly with V2 room partitions
+      const pierXs = key === 'first' ? [13.9, 32.4] : [14.4, 29.4];
+      for (const px of pierXs) {
+        addBox(grp, null, px, y0, 22.42, 1.2, h - 0.5, 0.42, MATERIALS.travertine, { collide: false });
         // Warm architectural wall sconce on pier
-        addBox(grp, null, px + 0.55, y0 + 5.6, 22.84, 0.24, 0.65, 0.22, MATERIALS.darkMetal, { collide: false });
-        addBox(grp, null, px + 0.59, y0 + 5.52, 22.88, 0.16, 0.82, 0.14, MATERIALS.warmGlow, { collide: false });
+        addBox(grp, null, px + 0.48, y0 + 5.6, 22.84, 0.24, 0.65, 0.22, MATERIALS.darkMetal, { collide: false });
+        addBox(grp, null, px + 0.52, y0 + 5.52, 22.88, 0.16, 0.82, 0.14, MATERIALS.warmGlow, { collide: false });
       }
 
       // Signature SE Vertical Wooden Louver Screen (X = 38.0 .. 44.6, Z = 25.55 .. 26.05)
@@ -424,18 +443,18 @@ function buildShellAndFacade(THREE, shellByFloor, colliders, lights) {
 }
 
 /**
- * Builds the WALKABLE CLOCKWISE DOG-LEGGED STAIRCASE (X: 14.5..27.0, Z: 0.3..7.0)
- * connecting all 4 floors:
- * - Enter at East/South Landing (X = 24.0..27.0, Z = 3.8..6.8)
- * - Flight 1 ascends WEST (X: 24.0 -> 17.5, Z = 3.8..6.85) to Mid-Landing (X = 14.65..17.5)
- * - Turn RIGHT / NORTH (Clockwise!) across Mid-Landing (Z = 5.3 -> 2.0)
- * - Flight 2 ascends EAST (X: 17.5 -> 24.0, Z = 0.35..3.4) to Upper Floor Landing (X = 24.0..27.0)
+ * Builds the V2 WALKABLE CLOCKWISE DOG-LEGGED STAIRCASE (X: 14.0..26.5, Z: 0.0..7.5)
+ * with comfortable 3'-6" wide flights connecting all 4 floors:
+ * - Wide open approach from East/South Arrival Lobby (X = 23.6..26.5, Z = 4.95..7.5)
+ * - Flight 1 ascends WEST (X: 23.6 -> 17.2, Z = 3.85..7.35, 3.5' wide) to Mid-Landing (X = 14.2..17.2)
+ * - Turn RIGHT / NORTH (Clockwise!) across Mid-Landing (Z = 5.6 -> 2.0)
+ * - Flight 2 ascends EAST (X: 17.2 -> 23.6, Z = 0.25..3.65, 3.4' wide) to Upper Floor Landing (X = 23.6..26.5)
  */
 function buildClockwiseStaircase(THREE, stairGroupByFloor, shellByFloor, colliders, lights) {
   const numSteps = 9;
-  const xRunStart = 24.0;
-  const xRunEnd = 17.5;
-  const runLen = xRunStart - xRunEnd; // 6.5 ft
+  const xRunStart = 23.6;
+  const xRunEnd = 17.2;
+  const runLen = xRunStart - xRunEnd; // 6.4 ft
   const stepDepth = runLen / numSteps;
 
   // Build stairwell walls & landings per floor
@@ -445,83 +464,86 @@ function buildClockwiseStaircase(THREE, stairGroupByFloor, shellByFloor, collide
     const y0 = FLOOR_Y[key];
     const h = i < 3 ? FLOOR_HEIGHTS[key] : 8.5; // 3rd floor Mumty height = 8.5 ft
 
-    // West stairwell enclosure wall (X = 14.5, Z = 0.25..7.0)
-    addBox(grp, colliders, 14.3, y0, 0.25, 0.38, h, 6.75, MATERIALS.wallWhite, {
+    // West stairwell enclosure wall (X = 13.8..14.18, Z = 0.25..7.5)
+    addBox(grp, colliders, 13.8, y0, 0.25, 0.38, h, 7.25, MATERIALS.wallWhite, {
       collide: true,
       tag: `stair-west-${key}`,
     });
 
-    // South stairwell wall (Z = 6.9, X = 14.5..23.85) — leaves X = 23.85..27.0 WIDE OPEN!
     if (key === 'ground') {
-      // Solid backing behind Shop 2 on ground floor
-      addBox(grp, colliders, 14.5, y0, 6.8, 9.4, h, 0.38, MATERIALS.wallWhite, {
+      // V2: 100% SOLID masonry backing behind Shop 2 (X = 14.0..26.0, Z = 7.3..7.65)
+      // Leaves East approach (X = 26.5, Z = 4.95..7.45) WIDE OPEN to Residential Arrival Lobby!
+      addBox(grp, colliders, 14.0, y0, 7.3, 12.0, h, 0.36, MATERIALS.wallWhite, {
         collide: true,
         tag: 'stair-south-ground',
       });
-      // Ground floor landing base under stairs
-      addBox(grp, null, 14.5, -0.45, 0.25, 12.5, 0.45, 6.75, MATERIALS.marbleFloor, {
+      // Ground floor marble landing base under stairs
+      addBox(grp, null, 14.0, -0.45, 0.25, 12.55, 0.45, 7.25, MATERIALS.marbleFloor, {
         collide: false,
         castShadow: false,
       });
     } else if (key === 'first' || key === 'second') {
-      // Architectural half-wall + toughened glass overlook into Living Hall / Passage
-      addBox(grp, colliders, 14.5, y0, 6.82, 9.35, 3.2, 0.34, MATERIALS.wallWarm, {
+      // Architectural half-wall + toughened glass overlook (X = 14.0..23.45), leaving X = 23.45..26.5 WIDE OPEN!
+      addBox(grp, colliders, 14.0, y0, 7.28, 9.45, 3.2, 0.34, MATERIALS.wallWarm, {
         collide: true,
         tag: `stair-south-low-${key}`,
       });
-      addBox(grp, colliders, 14.5, y0 + 3.2, 6.94, 9.35, h - 3.6, 0.1, MATERIALS.glass, {
+      addBox(grp, colliders, 14.0, y0 + 3.2, 7.4, 9.45, h - 3.6, 0.1, MATERIALS.glass, {
         collide: true,
         castShadow: false,
       });
-      addBox(grp, null, 14.5, y0 + 3.2, 6.8, 9.35, 0.14, 0.38, MATERIALS.oakWood, { collide: false });
-      // Upper East landing slab (X = 24.0..27.0, Z = 0.25..7.0)
-      addBox(grp, null, 24.0, y0 - 0.45, 0.25, 3.05, 0.45, 6.75, MATERIALS.marbleFloor, {
+      addBox(grp, null, 14.0, y0 + 3.2, 7.26, 9.45, 0.14, 0.38, MATERIALS.oakWood, { collide: false });
+      // Upper East landing slab (X = 23.6..26.55, Z = 0.25..7.5)
+      addBox(grp, null, 23.6, y0 - 0.48, 0.25, 2.95, 0.48, 7.25, MATERIALS.marbleFloor, {
         collide: false,
         castShadow: true,
         receiveShadow: true,
       });
     } else {
       // 3rd Floor Mumty enclosure (Y = 32.0 .. 40.5)
-      // East landing slab (X = 24.0..27.0, Z = 0.25..7.0)
-      addBox(grp, null, 24.0, y0 - 0.45, 0.25, 3.05, 0.45, 6.75, MATERIALS.marbleFloor, {
+      // East landing slab (X = 23.6..26.55, Z = 0.25..7.5)
+      addBox(grp, null, 23.6, y0 - 0.48, 0.25, 2.95, 0.48, 7.25, MATERIALS.marbleFloor, {
         collide: false,
         castShadow: true,
         receiveShadow: true,
       });
-      // Safety glass railing preventing falling into stairwell void on South half of 3rd floor landing
-      addBox(grp, colliders, 23.85, y0, 3.55, 0.15, 3.3, 3.35, MATERIALS.glass, {
+      // Safety glass railing preventing stepping into stairwell void on South half of 3rd floor landing
+      addBox(grp, colliders, 23.45, y0, 3.85, 0.15, 3.3, 3.45, MATERIALS.glass, {
         collide: true,
         castShadow: false,
         tag: 'stair-top-railing',
       });
-      addBox(grp, null, 23.8, y0 + 3.3, 3.55, 0.24, 0.12, 3.35, MATERIALS.oakWood, { collide: false });
-      // Mumty South wall with wide walkable door at X = 23.85..27.0!
+      addBox(grp, null, 23.4, y0 + 3.3, 3.85, 0.24, 0.12, 3.45, MATERIALS.oakWood, { collide: false });
+      // Mumty South wall (Z = 7.42) with wide walkable door opening at X = 23.45..26.45!
       addWallWithOpening(grp, colliders, {
-        x1: 14.5,
-        z1: 6.95,
-        x2: 27.0,
-        z2: 6.95,
+        x1: 14.0,
+        z1: 7.42,
+        x2: 26.5,
+        z2: 7.42,
         yBase: y0,
         height: h,
-        thickness: 0.4,
+        thickness: 0.36,
         material: MATERIALS.wallWhite,
         openings: [
-          { offset: 9.4, width: 3.0, bottom: 0, height: 7.4, kind: 'door' },
+          { offset: 9.45, width: 3.0, bottom: 0, height: 7.4, kind: 'door' },
         ],
       });
-      // Clerestory glass window strip on Mumty West/South top + Flat RCC Mumty Roof (Y = 40.1..40.6)
-      addBox(shellByFloor.roof, null, 14.2, y0 + h - 0.4, -0.35, 13.0, 0.55, 7.6, MATERIALS.wallWhite, {
+      // Flat RCC Mumty Roof (Y = 40.1..40.65) with slim charcoal perimeter coping
+      addBox(shellByFloor.roof, null, 13.75, y0 + h - 0.4, -0.35, 13.8, 0.55, 8.1, MATERIALS.wallWhite, {
         collide: false,
         castShadow: true,
         receiveShadow: true,
       });
-      addBox(shellByFloor.roof, null, 14.1, y0 + h + 0.12, -0.4, 13.2, 0.14, 7.7, MATERIALS.darkMetal, {
-        collide: false,
-      });
+      const mcY = y0 + h + 0.14;
+      const mcT = 0.24;
+      addBox(shellByFloor.roof, null, 13.68, mcY, -0.4, 13.94, 0.12, mcT, MATERIALS.darkMetal, { collide: false });
+      addBox(shellByFloor.roof, null, 13.68, mcY, 7.8 - mcT, 13.94, 0.12, mcT, MATERIALS.darkMetal, { collide: false });
+      addBox(shellByFloor.roof, null, 13.68, mcY, -0.4, mcT, 0.12, 8.2, MATERIALS.darkMetal, { collide: false });
+      addBox(shellByFloor.roof, null, 27.62 - mcT, mcY, -0.4, mcT, 0.12, 8.2, MATERIALS.darkMetal, { collide: false });
     }
 
     // Stairwell ceiling light
-    addCeilingLight(grp, lights, 20.8, y0 + h - 0.55, 3.6, 0.75, 0xfff0d8, 16);
+    addCeilingLight(grp, lights, 20.3, y0 + h - 0.55, 3.8, 0.75, 0xfff0d8, 16);
 
     // Build flights connecting floor i -> floor i+1
     if (i < 3) {
@@ -531,84 +553,83 @@ function buildClockwiseStaircase(THREE, stairGroupByFloor, shellByFloor, collide
       const yMid = y0 + halfRise;
       const stepRise = halfRise / numSteps;
 
-      // === Flight 1: South side (Z = 3.75 .. 6.75), ascending WEST (X: 24.0 -> 17.5) ===
+      // === Flight 1: South side (Z = 3.85 .. 7.35, 3'-6" wide), ascending WEST (X: 23.6 -> 17.2) ===
       for (let s = 0; s < numSteps; s++) {
         const sx = xRunStart - (s + 1) * stepDepth;
         const sy = y0 + s * stepRise;
-        // Riser & solid waist block
-        addBox(grp, null, sx, sy, 3.75, stepDepth + 0.04, stepRise, 3.0, MATERIALS.wallWarm, {
+        addBox(grp, null, sx, sy, 3.85, stepDepth + 0.04, stepRise, 3.5, MATERIALS.wallWarm, {
           collide: false,
           castShadow: true,
           receiveShadow: true,
         });
-        // Marble tread nosing
-        addBox(grp, null, sx - 0.04, sy + stepRise - 0.09, 3.75, stepDepth + 0.08, 0.09, 3.0, MATERIALS.marbleFloor, {
+        addBox(grp, null, sx - 0.04, sy + stepRise - 0.09, 3.85, stepDepth + 0.08, 0.09, 3.5, MATERIALS.marbleFloor, {
           collide: false,
           castShadow: false,
           receiveShadow: true,
         });
       }
 
-      // === West Mid-Landing (X = 14.68 .. 17.55, Z = 0.3 .. 6.75, Y = yMid) ===
-      addBox(grp, null, 14.68, yMid - 0.45, 0.3, 2.87, 0.45, 6.45, MATERIALS.marbleFloor, {
+      // === West Mid-Landing (X = 14.18 .. 17.25, Z = 0.25 .. 7.35, Y = yMid) ===
+      addBox(grp, null, 14.18, yMid - 0.45, 0.25, 3.07, 0.45, 7.1, MATERIALS.marbleFloor, {
         collide: false,
         castShadow: true,
         receiveShadow: true,
       });
-      // Mid-landing accent wall panel (kept strictly below y1 for clean cutaway!)
-      addBox(grp, null, 14.68, yMid + 1.4, 1.5, 0.12, 3.5, 4.0, MATERIALS.flutedWood, {
+      // Mid-landing fluted-wood accent wall panel (kept strictly below y1 for clean cutaway!)
+      addBox(grp, null, 14.18, yMid + 1.35, 1.6, 0.12, 3.4, 4.3, MATERIALS.flutedWood, {
         collide: false,
       });
 
-      // === Flight 2: North side (Z = 0.3 .. 3.45), ascending EAST (X: 17.5 -> 24.0) ===
+      // === Flight 2: North side (Z = 0.25 .. 3.65, 3'-5" wide), ascending EAST (X: 17.2 -> 23.6) ===
       for (let s = 0; s < numSteps; s++) {
         const sx = xRunEnd + s * stepDepth;
         const sy = yMid + s * stepRise;
-        addBox(grp, null, sx, sy, 0.3, stepDepth + 0.04, stepRise, 3.15, MATERIALS.wallWarm, {
+        addBox(grp, null, sx, sy, 0.25, stepDepth + 0.04, stepRise, 3.4, MATERIALS.wallWarm, {
           collide: false,
           castShadow: true,
           receiveShadow: true,
         });
-        addBox(grp, null, sx - 0.02, sy + stepRise - 0.09, 0.3, stepDepth + 0.08, 0.09, 3.15, MATERIALS.marbleFloor, {
+        addBox(grp, null, sx - 0.02, sy + stepRise - 0.09, 0.25, stepDepth + 0.08, 0.09, 3.4, MATERIALS.marbleFloor, {
           collide: false,
           castShadow: false,
           receiveShadow: true,
         });
       }
 
-      // Central glass & oak divider spine between Flight 1 & Flight 2 (Z = 3.48 .. 3.72, X = 17.7 .. 23.8)
-      addBox(grp, colliders, 17.8, y0, 3.52, 5.9, totalRise, 0.16, MATERIALS.glass, {
+      // Central glass & oak divider spine between Flight 1 & Flight 2 (Z = 3.67 .. 3.83, X = 17.4 .. 23.4)
+      addBox(grp, colliders, 17.4, y0, 3.67, 6.0, totalRise - 0.06, 0.16, MATERIALS.glass, {
         collide: true,
         castShadow: false,
         tag: `stair-divider-${key}`,
       });
-      // Diagonal oak handrails along both flights
+
+      // Diagonal oak handrails along both flights — strictly capped at each floor's Y ceiling!
       const slopeAngle = Math.atan2(halfRise, runLen);
       const railLen = Math.hypot(runLen, halfRise);
 
       const rail1 = new THREE.Mesh(new THREE.BoxGeometry(railLen, 0.14, 0.18), MATERIALS.oakWood);
-      rail1.position.set(20.75, y0 + halfRise * 0.5 + 2.9, 3.68);
+      rail1.position.set((xRunEnd + xRunStart) * 0.5, y0 + halfRise * 0.5 + 2.85, 3.82);
       rail1.rotation.z = -slopeAngle;
       grp.add(rail1);
 
-      // Split Flight 2 handrail cleanly at the upper floor cutaway plane (y1 - 0.08)
-      // so the upper portion hides cleanly when floor i+1 is hidden in cutaway view!
-      const rail2StartY = yMid + 2.9;
-      const rail2EndY = y1 + 2.9;
-      const rail2CutY = y1 - 0.08;
+      // Split Flight 2 handrail cleanly at the upper floor cutaway plane (y1 - 0.1)
+      // so zero handrail protrudes above the cutaway ceiling when upper floors are hidden!
+      const rail2StartY = yMid + 2.85;
+      const rail2EndY = y1 + 2.85;
+      const rail2CutY = y1 - 0.1;
       const cutT = Math.max(0.05, Math.min(0.95, (rail2CutY - rail2StartY) / (rail2EndY - rail2StartY)));
       const lowerLen = railLen * cutT;
       const upperLen = railLen * (1 - cutT);
       const cutX = xRunEnd + runLen * cutT;
 
       const rail2Lower = new THREE.Mesh(new THREE.BoxGeometry(lowerLen, 0.14, 0.18), MATERIALS.oakWood);
-      rail2Lower.position.set((xRunEnd + cutX) * 0.5, (rail2StartY + rail2CutY) * 0.5, 3.5);
+      rail2Lower.position.set((xRunEnd + cutX) * 0.5, (rail2StartY + rail2CutY) * 0.5, 3.66);
       rail2Lower.rotation.z = slopeAngle;
       grp.add(rail2Lower);
 
       const upperGrp = stairGroupByFloor[FLOOR_KEYS[i + 1]];
       const rail2Upper = new THREE.Mesh(new THREE.BoxGeometry(upperLen, 0.14, 0.18), MATERIALS.oakWood);
-      rail2Upper.position.set((cutX + xRunStart) * 0.5, (rail2CutY + rail2EndY) * 0.5, 3.5);
+      rail2Upper.position.set((cutX + xRunStart) * 0.5, (rail2CutY + rail2EndY) * 0.5, 3.66);
       rail2Upper.rotation.z = slopeAngle;
       upperGrp.add(rail2Upper);
     }
@@ -616,16 +637,19 @@ function buildClockwiseStaircase(THREE, stairGroupByFloor, shellByFloor, collide
 }
 
 /**
- * Builds the WORKING ANIMATED MRL ELEVATOR (X: 27.0..32.5, Z: 0..6.5)
- * Cab runs inside X: 27.3..32.2, Z: 0.4..4.8, with south-facing animated sliding doors
- * at Z = 4.9 opening onto the arrival vestibule (Z = 4.9..6.5), keeping Z = 5.0..7.0
- * completely open between the Lift Lobby and Clockwise Staircase!
+ * Builds the V2 WORKING ANIMATED MRL ELEVATOR (X: 27.5..33.0, Z: 0..6.5)
+ * with a clean 1'-0" structural pillar separating Stairs (26.5) and Lift (27.5).
+ * Cab runs inside X: 27.88..32.62, Z: 0.45..4.73, with South-facing sliding doors
+ * opening at X: 28.5..32.0 onto the spacious marble arrival vestibule (Z = 4.9..6.5)
+ * and luggage-friendly Lobby (Z >= 6.5).
  */
 function buildAnimatedElevator(THREE, elevatorGroup, shellByFloor, colliders, dynamicColliders, lights) {
-  const shaftXMin = 27.0;
-  const shaftXMax = 32.5;
+  const shaftXMin = 27.5;
+  const shaftXMax = 33.0;
   const shaftZMin = 0.25;
-  const shaftZDoor = 4.9; // Door plane; Z=4.9..6.5 is open marble elevator vestibule!
+  const shaftZDoor = 4.9; // Sliding door plane; Z=4.9..6.5 is open marble elevator portal vestibule!
+  const doorOpenXMin = 28.5;
+  const doorOpenXMax = 32.0;
 
   const landingDoors = [];
 
@@ -637,19 +661,25 @@ function buildAnimatedElevator(THREE, elevatorGroup, shellByFloor, colliders, dy
     fGrp.name = `elevator-shaft-${key}`;
     elevatorGroup.add(fGrp);
 
-    // West shaft wall (shared with staircase, stops at Z = 4.95 so Z = 5.0..7.0 is open passage!)
-    addBox(fGrp, colliders, shaftXMin, y0, shaftZMin, 0.32, h, shaftZDoor - shaftZMin + 0.05, MATERIALS.wallWarm, {
+    // Clean 1'-0" structural pillar between Clockwise Stairs (26.5) and MRL Lift (27.5)
+    // Stops cleanly at Z = 4.95 so Z = 4.95..7.5 is wide open for luggage between Lift & Stairs!
+    const pillarH = i < 3 ? h : 8.5;
+    addBox(fGrp, colliders, 26.5, y0, shaftZMin, 1.0, pillarH, shaftZDoor - shaftZMin + 0.05, MATERIALS.wallWarm, {
       collide: true,
-      tag: `lift-west-${key}`,
+      tag: `core-pillar-${key}`,
+    });
+    // Travertine accent reveal on front face of 1'-0" structural pillar
+    addBox(fGrp, null, 26.52, y0, shaftZDoor + 0.03, 0.96, Math.min(pillarH, 8.2), 0.08, MATERIALS.travertine, {
+      collide: false,
     });
 
-    // East shaft wall (X = 32.2 .. 32.55, extends to Z = 6.35 as sleek marble portal frame)
-    addBox(fGrp, colliders, shaftXMax - 0.32, y0, shaftZMin, 0.35, h, 6.1, MATERIALS.wallWarm, {
+    // East shaft wall (X = 32.66 .. 33.02, extends to Z = 6.38 as sleek marble portal frame)
+    addBox(fGrp, colliders, shaftXMax - 0.34, y0, shaftZMin, 0.36, h, 6.13, MATERIALS.wallWarm, {
       collide: true,
       tag: `lift-east-${key}`,
     });
 
-    // South shaft front frame with wide 3.5 ft door opening (X = 28.0 .. 31.5, height 7.4 ft)
+    // South shaft front frame with wide 3.5 ft door opening (X = 28.5 .. 32.0, height 7.4 ft)
     addWallWithOpening(fGrp, colliders, {
       x1: shaftXMin,
       z1: shaftZDoor,
@@ -663,27 +693,27 @@ function buildAnimatedElevator(THREE, elevatorGroup, shellByFloor, colliders, dy
     });
 
     // Brushed steel elevator portal trim
-    addBox(fGrp, null, 27.9, y0, shaftZDoor + 0.14, 0.14, 7.5, 0.12, MATERIALS.brushedSteel, { collide: false });
-    addBox(fGrp, null, 31.46, y0, shaftZDoor + 0.14, 0.14, 7.5, 0.12, MATERIALS.brushedSteel, { collide: false });
-    addBox(fGrp, null, 27.9, y0 + 7.4, shaftZDoor + 0.14, 3.7, 0.2, 0.12, MATERIALS.brushedSteel, { collide: false });
+    addBox(fGrp, null, doorOpenXMin - 0.1, y0, shaftZDoor + 0.14, 0.14, 7.5, 0.12, MATERIALS.brushedSteel, { collide: false });
+    addBox(fGrp, null, doorOpenXMax - 0.04, y0, shaftZDoor + 0.14, 0.14, 7.5, 0.12, MATERIALS.brushedSteel, { collide: false });
+    addBox(fGrp, null, doorOpenXMin - 0.1, y0 + 7.4, shaftZDoor + 0.14, 3.7, 0.2, 0.12, MATERIALS.brushedSteel, { collide: false });
 
-    // Glowing digital floor header bar above door
-    addBox(fGrp, null, 29.2, y0 + 7.85, shaftZDoor + 0.18, 1.1, 0.42, 0.08, MATERIALS.darkMetal, { collide: false });
-    addBox(fGrp, null, 29.45, y0 + 7.98, shaftZDoor + 0.25, 0.6, 0.16, 0.04, MATERIALS.goldGlow, { collide: false });
+    // Glowing digital floor header bar above door (centered at X = 30.25)
+    addBox(fGrp, null, 29.7, y0 + 7.85, shaftZDoor + 0.18, 1.1, 0.42, 0.08, MATERIALS.darkMetal, { collide: false });
+    addBox(fGrp, null, 29.95, y0 + 7.98, shaftZDoor + 0.25, 0.6, 0.16, 0.04, MATERIALS.goldGlow, { collide: false });
 
     // Call button panel beside door
-    addBox(fGrp, null, 31.78, y0 + 3.4, shaftZDoor + 0.18, 0.28, 0.72, 0.08, MATERIALS.brushedSteel, { collide: false });
-    addBox(fGrp, null, 31.86, y0 + 3.75, shaftZDoor + 0.25, 0.12, 0.12, 0.04, MATERIALS.goldGlow, { collide: false });
+    addBox(fGrp, null, 32.24, y0 + 3.4, shaftZDoor + 0.18, 0.28, 0.72, 0.08, MATERIALS.brushedSteel, { collide: false });
+    addBox(fGrp, null, 32.32, y0 + 3.75, shaftZDoor + 0.25, 0.12, 0.12, 0.04, MATERIALS.goldGlow, { collide: false });
 
-    // Vestibule marble floor slab in front of lift (Z = 4.9..6.6) on upper floors
+    // Continuous marble floor slab across Lift vestibule & 1'-0" Stair-to-Lift portal (zero gaps!)
     if (i > 0) {
-      addBox(fGrp, null, shaftXMin, y0 - 0.45, shaftZDoor, 5.5, 0.45, 1.75, MATERIALS.marbleFloor, {
+      addBox(fGrp, null, 26.5, y0 - 0.49, shaftZDoor, 6.5, 0.48, 2.65, MATERIALS.marbleFloor, {
         collide: false,
         castShadow: true,
         receiveShadow: true,
       });
     } else {
-      addBox(fGrp, null, shaftXMin, -0.45, shaftZMin, 5.5, 0.45, 6.4, MATERIALS.marbleFloor, {
+      addBox(fGrp, null, 26.5, -0.45, shaftZMin, 6.5, 0.45, 7.25, MATERIALS.marbleFloor, {
         collide: false,
       });
     }
@@ -692,17 +722,17 @@ function buildAnimatedElevator(THREE, elevatorGroup, shellByFloor, colliders, dy
     const leafW = 1.74;
     const leafH = 7.36;
     const leftLeaf = new THREE.Mesh(new THREE.BoxGeometry(leafW, leafH, 0.12), MATERIALS.brushedSteel);
-    leftLeaf.position.set(28.0 + leafW * 0.5, y0 + leafH * 0.5, shaftZDoor);
+    leftLeaf.position.set(doorOpenXMin + leafW * 0.5, y0 + leafH * 0.5, shaftZDoor);
     fGrp.add(leftLeaf);
 
     const rightLeaf = new THREE.Mesh(new THREE.BoxGeometry(leafW, leafH, 0.12), MATERIALS.brushedSteel);
-    rightLeaf.position.set(31.5 - leafW * 0.5, y0 + leafH * 0.5, shaftZDoor);
+    rightLeaf.position.set(doorOpenXMax - leafW * 0.5, y0 + leafH * 0.5, shaftZDoor);
     fGrp.add(rightLeaf);
 
     // Dynamic safety collider for closed landing doors (disabled when door is open!)
     const doorCollider = {
-      minX: 27.95,
-      maxX: 31.55,
+      minX: doorOpenXMin - 0.05,
+      maxX: doorOpenXMax + 0.05,
       minY: y0,
       maxY: y0 + 7.4,
       minZ: shaftZDoor - 0.2,
@@ -719,29 +749,33 @@ function buildAnimatedElevator(THREE, elevatorGroup, shellByFloor, colliders, dy
       group: fGrp,
       leftLeaf,
       rightLeaf,
-      closedLeftX: 28.0 + leafW * 0.5,
-      closedRightX: 31.5 - leafW * 0.5,
+      closedLeftX: doorOpenXMin + leafW * 0.5,
+      closedRightX: doorOpenXMax - leafW * 0.5,
       openOffset: 1.55,
       collider: doorCollider,
     });
   }
 
-  // MRL Lift Top Roof Cap (Y = 41.0 .. 41.55)
+  // MRL Lift Top Roof Cap (Y = 41.0 .. 41.55) with slim charcoal perimeter coping
   addBox(shellByFloor.roof, null, shaftXMin - 0.05, FLOOR_Y.third + 9.0, -0.35, 5.65, 0.55, 5.7, MATERIALS.wallWhite, {
     collide: false,
     castShadow: true,
+    receiveShadow: true,
   });
-  addBox(shellByFloor.roof, null, shaftXMin - 0.1, FLOOR_Y.third + 9.52, -0.4, 5.75, 0.14, 5.8, MATERIALS.darkMetal, {
-    collide: false,
-  });
+  const lcY = FLOOR_Y.third + 9.54;
+  const lcT = 0.22;
+  addBox(shellByFloor.roof, null, shaftXMin - 0.08, lcY, -0.4, 5.72, 0.12, lcT, MATERIALS.darkMetal, { collide: false });
+  addBox(shellByFloor.roof, null, shaftXMin - 0.08, lcY, 5.4 - lcT, 5.72, 0.12, lcT, MATERIALS.darkMetal, { collide: false });
+  addBox(shellByFloor.roof, null, shaftXMin - 0.08, lcY, -0.4, lcT, 0.12, 5.8, MATERIALS.darkMetal, { collide: false });
+  addBox(shellByFloor.roof, null, shaftXMin + 5.64 - lcT, lcY, -0.4, lcT, 0.12, 5.8, MATERIALS.darkMetal, { collide: false });
 
   // === Moving Elevator Cab ===
   const cab = new THREE.Group();
   cab.name = 'elevator-cab';
   elevatorGroup.add(cab);
 
-  const cabMinX = 27.38;
-  const cabW = 4.74; // 27.38 .. 32.12
+  const cabMinX = 27.88;
+  const cabW = 4.74; // 27.88 .. 32.62
   const cabMinZ = 0.45;
   const cabD = 4.28; // 0.45 .. 4.73
   const cabH = 7.8;
@@ -770,17 +804,17 @@ function buildAnimatedElevator(THREE, elevatorGroup, shellByFloor, colliders, dy
 
   // Cab inner sliding doors (synchronized with landing doors)
   const cabLeftDoor = new THREE.Mesh(new THREE.BoxGeometry(1.74, 7.35, 0.08), MATERIALS.brushedSteel);
-  cabLeftDoor.position.set(28.0 + 0.87, 3.675, cabMinZ + cabD - 0.06);
+  cabLeftDoor.position.set(doorOpenXMin + 0.87, 3.675, cabMinZ + cabD - 0.06);
   cab.add(cabLeftDoor);
 
   const cabRightDoor = new THREE.Mesh(new THREE.BoxGeometry(1.74, 7.35, 0.08), MATERIALS.brushedSteel);
-  cabRightDoor.position.set(31.5 - 0.87, 3.675, cabMinZ + cabD - 0.06);
+  cabRightDoor.position.set(doorOpenXMax - 0.87, 3.675, cabMinZ + cabD - 0.06);
   cab.add(cabRightDoor);
 
   // Dynamic cab door collider (closes while elevator is in motion so riding feels secure)
   const cabDoorCollider = {
-    minX: 27.95,
-    maxX: 31.55,
+    minX: doorOpenXMin - 0.05,
+    maxX: doorOpenXMax + 0.05,
     minY: 0,
     maxY: 7.4,
     minZ: cabMinZ + cabD - 0.16,
@@ -793,7 +827,7 @@ function buildAnimatedElevator(THREE, elevatorGroup, shellByFloor, colliders, dy
   // Cab interior warm light spec (moves with cab)
   const cabLightSpec = {
     isLightSpec: true,
-    position: new THREE.Vector3(29.75, 7.0, 2.6),
+    position: new THREE.Vector3(30.25, 7.0, 2.6),
     intensity: 0.9,
     color: 0xfff0d4,
     distance: 14,
@@ -831,8 +865,8 @@ function buildAnimatedElevator(THREE, elevatorGroup, shellByFloor, colliders, dy
 
   function applyDoorPositions() {
     const shift = doorOpen * 1.55;
-    cabLeftDoor.position.x = 28.0 + 0.87 - shift;
-    cabRightDoor.position.x = 31.5 - 0.87 + shift;
+    cabLeftDoor.position.x = doorOpenXMin + 0.87 - shift;
+    cabRightDoor.position.x = doorOpenXMax - 0.87 + shift;
     cabDoorCollider.minY = cabY;
     cabDoorCollider.maxY = cabY + 7.4;
     cabDoorCollider.active = doorOpen < 0.7;
@@ -924,7 +958,7 @@ function buildAnimatedElevator(THREE, elevatorGroup, shellByFloor, colliders, dy
     getState: () => state,
     isDoorOpen: () => doorOpen > 0.7,
     isPlayerInside(x, y, z) {
-      return x >= 27.3 && x <= 32.2 && z >= 0.4 && z <= 4.85 && Math.abs(y - cabY) < 2.5;
+      return x >= 27.8 && x <= 32.7 && z >= 0.4 && z <= 4.85 && Math.abs(y - cabY) < 2.5;
     },
     setFloorVisibility(maxFloorIdx) {
       visibleMaxIdx = Math.max(0, Math.min(3, maxFloorIdx));
@@ -939,21 +973,21 @@ function buildAnimatedElevator(THREE, elevatorGroup, shellByFloor, colliders, dy
 }
 
 /**
- * Computes walkable elevation inside the Clockwise Dog-Legged Staircase (X: 14.5..27.0, Z: 0.3..7.0).
+ * Computes walkable elevation inside the V2 Clockwise Dog-Legged Staircase (X: 14.0..26.5, Z: 0.25..7.5).
  * Returns null if (x, z) is outside the staircase footprint.
  */
 export function getStairSupportY(x, z, currentY) {
-  if (x < 14.55 || x > 27.05 || z < 0.25 || z > 7.05) return null;
+  if (x < 14.05 || x > 26.55 || z < 0.25 || z > 7.55) return null;
 
   const candidates = [];
 
-  // East Floor Landings (X: 24.0 .. 27.05)
-  if (x >= 23.85) {
+  // East Floor Landings (X: 23.45 .. 26.55)
+  if (x >= 23.45) {
     candidates.push(FLOOR_Y.ground, FLOOR_Y.first, FLOOR_Y.second, FLOOR_Y.third);
   }
 
-  // West Mid-Landings (X: 14.55 .. 17.65)
-  if (x <= 17.65) {
+  // West Mid-Landings (X: 14.05 .. 17.35)
+  if (x <= 17.35) {
     candidates.push(
       (FLOOR_Y.ground + FLOOR_Y.first) * 0.5,
       (FLOOR_Y.first + FLOOR_Y.second) * 0.5,
@@ -961,9 +995,9 @@ export function getStairSupportY(x, z, currentY) {
     );
   }
 
-  // Flight 1 (South, Z >= 3.6, ascending West from X=24.0 -> 17.5)
-  if (x >= 17.4 && x <= 24.1 && z >= 3.6) {
-    const t = Math.max(0, Math.min(1, (24.0 - x) / 6.5));
+  // Flight 1 (South, Z >= 3.7, ascending West from X=23.6 -> 17.2)
+  if (x >= 17.1 && x <= 23.7 && z >= 3.7) {
+    const t = Math.max(0, Math.min(1, (23.6 - x) / 6.4));
     for (let i = 0; i < 3; i++) {
       const y0 = FLOOR_Y[FLOOR_KEYS[i]];
       const y1 = FLOOR_Y[FLOOR_KEYS[i + 1]];
@@ -971,9 +1005,9 @@ export function getStairSupportY(x, z, currentY) {
     }
   }
 
-  // Flight 2 (North, Z <= 3.65, ascending East from X=17.5 -> 24.0)
-  if (x >= 17.4 && x <= 24.1 && z <= 3.65) {
-    const t = Math.max(0, Math.min(1, (x - 17.5) / 6.5));
+  // Flight 2 (North, Z <= 3.75, ascending East from X=17.2 -> 23.6)
+  if (x >= 17.1 && x <= 23.7 && z <= 3.75) {
+    const t = Math.max(0, Math.min(1, (x - 17.2) / 6.4));
     for (let i = 0; i < 3; i++) {
       const y0 = FLOOR_Y[FLOOR_KEYS[i]];
       const y1 = FLOOR_Y[FLOOR_KEYS[i + 1]];
@@ -1044,23 +1078,23 @@ export function buildCoreAndExterior(THREE, helpers) {
   buildClockwiseStaircase(THREE, stairGroupByFloor, shellByFloor, colliders, lights);
   const elevator = buildAnimatedElevator(THREE, elevatorGroup, shellByFloor, colliders, dynamicColliders, lights);
 
-  // Core room zones for HUD room detection
+  // Core room zones for HUD room detection (V2 coordinates)
   const roomZones = [];
   for (const key of FLOOR_KEYS) {
     roomZones.push(
       {
-        name: key === 'third' ? 'Staircase Mumty (Clockwise)' : 'Clockwise Staircase',
+        name: key === 'third' ? 'Staircase Mumty (Clockwise)' : 'Clockwise Staircase (3\'-6" Wide)',
         floor: key,
-        x: 14.5,
+        x: 14.0,
         z: 0,
         w: 12.5,
-        d: 7.0,
-        vastu: 'N-NW (Clockwise UP) ✓',
+        d: 7.5,
+        vastu: 'N-NW (Clockwise Ascent) ✓',
       },
       {
         name: 'MRL Elevator (6-Pax)',
         floor: key,
-        x: 27.0,
+        x: 27.5,
         z: 0,
         w: 5.5,
         d: 6.5,

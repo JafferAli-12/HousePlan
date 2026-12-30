@@ -143,23 +143,25 @@ export function createCharacterController({
   onCameraModeChange,
   onFloorKeyShortcut,
   onElevatorPrompt,
+  onToggleDoor,
 }) {
   const avatar = createAvatarMesh(THREE);
   scene.add(avatar.root);
 
-  // Spawn right outside the open SE Main Entry Gate on the South sidewalk, facing North (-Z) into the house!
-  const pos = new THREE.Vector3(39.0, 0.0, 29.0);
+  // Spawn right outside the open SE Main Driveway Gate on the South sidewalk, facing North (-Z) into the house!
+  const pos = new THREE.Vector3(34.5, 0.0, 29.0);
   let vy = 0;
   let yaw = 0.0; // 0 = facing North (-Z), +PI/2 = facing West (-X), -PI/2 = facing East (+X)
   let pitch = -0.14;
   let facingYaw = 0.0;
   let onGround = true;
 
-  // Camera state
+  // Camera & cutaway visibility state
   let cameraMode = 'third'; // 'third' | 'first' | 'orbit'
+  let maxVisibleFloorIdx = 3;
   let thirdDist = 8.4;
-  const smoothCamPos = new THREE.Vector3(39.0, 6.2, 37.5);
-  const smoothCamLook = new THREE.Vector3(39.0, 4.2, 27.0);
+  const smoothCamPos = new THREE.Vector3(34.5, 6.2, 37.5);
+  const smoothCamLook = new THREE.Vector3(34.5, 4.2, 27.0);
 
   // Dollhouse Orbit camera state
   const orbitTarget = new THREE.Vector3(22.5, 19.0, 13.0);
@@ -196,9 +198,9 @@ export function createCharacterController({
     // Upper floor boundary guard so player doesn't accidentally walk off edges/voids
     if (ny > 3.5) {
       if (nx < 0.35 || nx > 44.65 || nz < 0.35 || nz > 25.65) return true;
-      // Guard NW OTS void (X: 7.0..10.0, Z: 0..6.0) on 1st/2nd/3rd floors
-      if (nx > 7.1 && nx < 9.9 && nz > 0.1 && nz < 5.9) return true;
-      // Guard NE OTS void (X: 39.5..45.0, Z: 0..6.5) on 1st/2nd/3rd floors
+      // Guard V2 NW OTS void (X: 7.5..11.0, Z: 0..6.0) on 1st/2nd/3rd floors
+      if (nx > 7.6 && nx < 10.9 && nz > 0.1 && nz < 5.9) return true;
+      // Guard V2 NE OTS void (X: 39.5..45.0, Z: 0..6.5) on 1st/2nd/3rd floors
       if (nx > 39.6 && nx < 44.9 && nz > 0.1 && nz < 6.4) return true;
     }
 
@@ -211,6 +213,7 @@ export function createCharacterController({
 
     for (let i = 0; i < colliders.length; i++) {
       const c = colliders[i];
+      if (c.active === false) continue;
       if (pMaxX <= c.minX || pMinX >= c.maxX) continue;
       if (pMaxZ <= c.minZ || pMinZ >= c.maxZ) continue;
       if (pMaxY <= c.minY || pMinY >= c.maxY) continue;
@@ -230,8 +233,8 @@ export function createCharacterController({
   }
 
   function getSupportY(x, z, curY) {
-    // 1. Inside Elevator Shaft
-    if (x >= 27.15 && x <= 32.35 && z >= 0.35 && z <= 4.95) {
+    // 1. Inside V2 Elevator Shaft (X: 27.5..33.0, Z: 0..4.95)
+    if (x >= 27.65 && x <= 32.85 && z >= 0.35 && z <= 4.95) {
       return elevator.getCabY();
     }
 
@@ -292,10 +295,20 @@ export function createCharacterController({
     return 'ground';
   }
 
+  function updateAvatarVisibility() {
+    const maxVisY = FLOOR_ELEVATIONS[maxVisibleFloorIdx] ?? FLOOR_Y.third;
+    avatar.root.visible = cameraMode !== 'first' && pos.y <= maxVisY + 2.5;
+  }
+
+  function setMaxVisibleFloor(maxIdx) {
+    maxVisibleFloorIdx = Math.max(0, Math.min(3, Number(maxIdx) ?? 3));
+    updateAvatarVisibility();
+  }
+
   function setCameraMode(mode) {
     if (mode !== 'first' && mode !== 'third' && mode !== 'orbit') return;
     cameraMode = mode;
-    avatar.root.visible = mode !== 'first';
+    updateAvatarVisibility();
     if (mode === 'third') {
       // Snap third-person camera near character so transition is crisp
       const backX = pos.x + Math.sin(yaw) * thirdDist;
@@ -337,6 +350,7 @@ export function createCharacterController({
     }
     avatar.root.position.copy(pos);
     avatar.root.rotation.y = facingYaw;
+    updateAvatarVisibility();
     // Snap camera immediately so screenshots/transitions don't lag behind
     const backX = pos.x + Math.sin(yaw) * thirdDist;
     const backZ = pos.z + Math.cos(yaw) * thirdDist;
@@ -362,6 +376,7 @@ export function createCharacterController({
       let hit = false;
       for (let i = 0; i < colliders.length; i++) {
         const c = colliders[i];
+        if (c.active === false) continue;
         if (
           probe.x + m > c.minX &&
           probe.x - m < c.maxX &&
@@ -396,6 +411,10 @@ export function createCharacterController({
     } else if (e.code === 'KeyV') {
       const order = ['third', 'first', 'orbit'];
       setCameraMode(order[(order.indexOf(cameraMode) + 1) % order.length]);
+    } else if (e.code === 'KeyF') {
+      if (typeof onToggleDoor === 'function') {
+        onToggleDoor();
+      }
     } else if (e.code === 'KeyE') {
       const insideLift = elevator.isPlayerInside(pos.x, pos.y, pos.z);
       if (insideLift) {
@@ -417,7 +436,7 @@ export function createCharacterController({
   function handleFloorShortcut(idx) {
     const insideLift = elevator.isPlayerInside(pos.x, pos.y, pos.z);
     const nearLift =
-      pos.x >= 25.5 && pos.x <= 34.0 && pos.z >= 4.0 && pos.z <= 9.5;
+      pos.x >= 26.0 && pos.x <= 34.5 && pos.z >= 4.0 && pos.z <= 10.0;
     if (insideLift || nearLift) {
       elevator.goToFloor(idx);
     } else if (typeof onFloorKeyShortcut === 'function') {
@@ -595,10 +614,10 @@ export function createCharacterController({
     const insideLift = elevator.isPlayerInside(pos.x, pos.y, pos.z);
     const nearLift =
       !insideLift &&
-      pos.x >= 26.0 &&
-      pos.x <= 33.5 &&
+      pos.x >= 26.5 &&
+      pos.x <= 34.0 &&
       pos.z >= 4.7 &&
-      pos.z <= 8.5 &&
+      pos.z <= 9.5 &&
       Math.abs(pos.y - FLOOR_Y[getFloorNameFromY(pos.y)]) < 2.0;
 
     if (typeof onElevatorPrompt === 'function') {
@@ -630,6 +649,7 @@ export function createCharacterController({
     // Update articulated avatar mesh
     avatar.root.position.set(pos.x, pos.y, pos.z);
     avatar.root.rotation.y = cameraMode === 'first' ? yaw : facingYaw;
+    updateAvatarVisibility();
 
     const swing = Math.sin(stridePhase) * 0.62 * walkBlend;
     const bounce = Math.abs(Math.sin(stridePhase)) * 0.14 * walkBlend;
@@ -708,6 +728,7 @@ export function createCharacterController({
     }
     avatar.root.position.copy(pos);
     avatar.root.rotation.y = facingYaw;
+    updateAvatarVisibility();
     return getState();
   }
 
@@ -738,6 +759,7 @@ export function createCharacterController({
     update,
     setCameraMode,
     getCameraMode: () => cameraMode,
+    setMaxVisibleFloor,
     focusOrbitOnFloor,
     teleportTo,
     movePlayerBy,
