@@ -1,0 +1,5 @@
+node_modules/
+3d-house/node_modules/
+3d-house/qa-screenshots/
+.DS_Store
+*.log

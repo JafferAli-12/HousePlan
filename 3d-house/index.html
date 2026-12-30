@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>45' × 26' Vastu House — Interactive 3D Walkthrough (G+3)</title>
+  <style>
+    :root {
+      --glass-bg: rgba(15, 20, 28, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --accent: #e5b869;
+      --accent-soft: rgba(229, 184, 105, 0.22);
+      --text: #f3f5f8;
+      --muted: #aeb8c6;
+      --good: #6ee7a8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #101620;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text);
+    }
+
+    #app-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #app-canvas:active {
+      cursor: grabbing;
+    }
+
+    .hud {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .panel {
+      pointer-events: auto;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Top Left: Brand + Live Room & Vastu Readout */
+    .hud-top-left {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 12px 15px;
+      max-width: 310px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .floor-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 184, 105, 0.45);
+      color: #ffdfa0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .room-name {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .vastu-tag {
+      font-size: 12px;
+      color: var(--good);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .coords-line {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Center: Camera Mode + Floor Cutaway Toolbar */
+    .hud-top-center {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: calc(100% - 460px);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      gap: 3px;
+    }
+
+    .seg-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0 7px 0 6px;
+      font-weight: 600;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #16181d;
+      border-color: #f3cf88;
+      box-shadow: 0 2px 10px rgba(229, 184, 105, 0.35);
+    }
+
+    /* Top Right: Day/Evening Toggle + Vastu Compass */
+    .hud-top-right {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .time-toggle {
+      display: flex;
+      padding: 4px;
+      gap: 3px;
+    }
+
+    .compass-card {
+      width: 78px;
+      padding: 7px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .compass-svg {
+      width: 56px;
+      height: 56px;
+      display: block;
+    }
+
+    .compass-caption {
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Right Floating Elevator Control Panel */
+    .hud-elevator {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 10px 9px;
+      width: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hud-elevator.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 22px rgba(229, 184, 105, 0.4);
+    }
+
+    .elev-title {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .elev-screen {
+      width: 100%;
+      padding: 5px 4px;
+      border-radius: 8px;
+      background: rgba(5, 8, 13, 0.85);
+      border: 1px solid rgba(229, 184, 105, 0.35);
+      text-align: center;
+    }
+
+    .elev-floor-num {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffd782;
+      line-height: 1.1;
+    }
+
+    .elev-status {
+      font-size: 9px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+    }
+
+    .elev-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .elev-btn {
+      width: 100%;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .elev-btn:hover {
+      background: rgba(229, 184, 105, 0.24);
+      border-color: var(--accent);
+    }
+
+    .elev-btn.at-floor {
+      border-color: var(--good);
+      color: var(--good);
+      background: rgba(110, 231, 168, 0.14);
+    }
+
+    .elev-btn.target-floor {
+      background: var(--accent);
+      color: #14171c;
+      border-color: #f6d591;
+    }
+
+    .elev-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--glass-border);
+      margin: 2px 0;
+    }
+
+    .tp-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .tp-btn {
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tp-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    /* Elevator Context Toast */
+    .elev-toast {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffdfa0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .elev-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Bottom Left: Controls Help */
+    .hud-help {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      padding: 10px 13px;
+      max-width: 320px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .help-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .help-body {
+      margin-top: 7px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3px 10px;
+      align-items: center;
+    }
+
+    .hud-help.collapsed .help-body {
+      display: none;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* Bottom Right: On-screen Mobile / Mouse D-Pad */
+    .hud-dpad {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 36px);
+      grid-template-rows: repeat(3, 34px);
+      gap: 4px;
+    }
+
+    .pad-btn {
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .pad-btn:active,
+    .pad-btn.pressed {
+      background: var(--accent);
+      color: #16181d;
+    }
+
+    .pad-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pad-action-btn {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .pad-action-btn:active {
+      background: var(--accent);
+      color: #16181d;
+    }
+
+    @media (max-width: 920px) {
+      .hud-top-center {
+        top: auto;
+        bottom: 14px;
+        left: 14px;
+        transform: none;
+        max-width: calc(100% - 190px);
+        justify-content: flex-start;
+      }
+      .hud-help {
+        display: none;
+      }
+      .hud-top-left {
+        max-width: 225px;
+        padding: 9px 11px;
+      }
+      .room-name {
+        font-size: 14px;
+      }
+      .seg-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="app-canvas"></canvas>
+
+  <div class="hud">
+    <!-- Top Left: Live Room & Vastu Zone Readout -->
+    <div class="panel hud-top-left">
+      <div class="brand-row">
+        <span>45'×26' Vastu House</span>
+        <span class="floor-pill" id="hud-floor-pill">Ground Floor</span>
+      </div>
+      <div class="room-name" id="hud-room-name">Main Entry Arrival</div>
+      <div class="vastu-tag" id="hud-vastu-zone">South-East (S3-S4 Uchcha Pada) ★</div>
+      <div class="coords-line" id="hud-coords">X 35.5' · Z 29.0' · Elev 0.0'</div>
+    </div>
+
+    <!-- Top Center: Camera Mode & Floor Cutaway Controls -->
+    <div class="hud-top-center">
+      <div class="panel seg-group" id="camera-mode-group">
+        <span class="seg-label">View</span>
+        <button class="btn" data-cam="first">1st Person</button>
+        <button class="btn active" data-cam="third">3rd Person</button>
+        <button class="btn" data-cam="orbit">Dollhouse</button>
+      </div>
+      <div class="panel seg-group" id="floor-cutaway-group">
+        <span class="seg-label">Cutaway</span>
+        <button class="btn active" data-floor-view="all">All</button>
+        <button class="btn" data-floor-view="ground">Ground</button>
+        <button class="btn" data-floor-view="first">1st</button>
+        <button class="btn" data-floor-view="second">2nd</button>
+        <button class="btn" data-floor-view="third">3rd</button>
+      </div>
+    </div>
+
+    <!-- Top Right: Day/Evening Lighting + Vastu Compass -->
+    <div class="hud-top-right">
+      <div class="panel time-toggle" id="time-toggle-group">
+        <button class="btn active" data-time="day">☀ Day</button>
+        <button class="btn" data-time="evening">🌇 Evening</button>
+      </div>
+      <div class="panel compass-card" title="Vastu Compass — Rear=North, Front Road=South, Right=East, Left=West">
+        <svg class="compass-svg" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="44" fill="rgba(8,12,18,0.72)" stroke="rgba(229,184,105,0.45)" stroke-width="2" />
+          <g id="compass-dial" transform="rotate(0 50 50)">
+            <text x="50" y="18" text-anchor="middle" fill="#6ee7a8" font-size="13" font-weight="800">N</text>
+            <text x="50" y="91" text-anchor="middle" fill="#f3f5f8" font-size="12" font-weight="700">S</text>
+            <text x="86" y="54" text-anchor="middle" fill="#ffd782" font-size="12" font-weight="800">E</text>
+            <text x="14" y="54" text-anchor="middle" fill="#aeb8c6" font-size="12" font-weight="700">W</text>
+            <text x="74" y="28" text-anchor="middle" fill="rgba(110,231,168,0.7)" font-size="7" font-weight="700">NE</text>
+            <text x="74" y="77" text-anchor="middle" fill="rgba(255,180,100,0.75)" font-size="7" font-weight="700">SE</text>
+            <text x="26" y="77" text-anchor="middle" fill="rgba(200,200,210,0.7)" font-size="7" font-weight="700">SW</text>
+            <text x="26" y="28" text-anchor="middle" fill="rgba(200,200,210,0.7)" font-size="7" font-weight="700">NW</text>
+            <polygon points="50,24 56,50 50,45 44,50" fill="#e5b869" />
+            <polygon points="50,76 56,50 50,55 44,50" fill="rgba(255,255,255,0.35)" />
+            <circle cx="50" cy="50" r="3.5" fill="#fff" />
+          </g>
+        </svg>
+        <div class="compass-caption">Vastu N</div>
+      </div>
+    </div>
+
+    <!-- Right Floating Elevator Panel -->
+    <div class="panel hud-elevator" id="hud-elevator">
+      <div class="elev-title">MRL Lift</div>
+      <div class="elev-screen">
+        <div class="elev-floor-num" id="elev-floor-num">G</div>
+        <div class="elev-status" id="elev-status">Ready</div>
+      </div>
+      <div class="elev-btns">
+        <button class="elev-btn" data-elev="third">3F</button>
+        <button class="elev-btn" data-elev="second">2F</button>
+        <button class="elev-btn" data-elev="first">1F</button>
+        <button class="elev-btn at-floor" data-elev="ground">G</button>
+      </div>
+      <div class="elev-divider"></div>
+      <div class="elev-title">Jump</div>
+      <div class="tp-row">
+        <button class="tp-btn" data-tp="ground" title="Teleport to Ground Floor">G</button>
+        <button class="tp-btn" data-tp="first" title="Teleport to 1st Floor">1F</button>
+        <button class="tp-btn" data-tp="second" title="Teleport to 2nd Floor">2F</button>
+        <button class="tp-btn" data-tp="third" title="Teleport to 3rd Floor Terrace">3F</button>
+      </div>
+    </div>
+
+    <!-- Context Toast for Elevator -->
+    <div class="panel elev-toast" id="elev-toast">Inside MRL Lift — Press G / 1 / 2 / 3 or click Lift buttons to ride</div>
+
+    <!-- Bottom Left: Collapsible Controls Help -->
+    <div class="panel hud-help" id="hud-help">
+      <div class="help-header" id="help-toggle">
+        <span>Controls &amp; Navigation</span>
+        <span id="help-caret">▾</span>
+      </div>
+      <div class="help-body">
+        <div><kbd>W A S D</kbd> / <kbd>↑↓←→</kbd></div><div>Walk / Pan Dollhouse</div>
+        <div><kbd>Shift</kbd> + Move</div><div>Jog faster</div>
+        <div><kbd>Drag</kbd> / <kbd>2×Click</kbd></div><div>Look around / Pointer Lock</div>
+        <div><kbd>Space</kbd></div><div>Hop</div>
+        <div><kbd>E</kbd> or <kbd>G / 1-3</kbd></div><div>Call / Ride MRL Lift</div>
+        <div><kbd>V</kbd></div><div>Cycle Camera View</div>
+      </div>
+    </div>
+
+    <!-- Bottom Right: On-Screen Mobile / Mouse D-Pad -->
+    <div class="panel hud-dpad" aria-label="On-screen movement controls">
+      <div class="dpad-grid">
+        <button class="pad-btn" data-vkey="TurnLeft" title="Turn Left">↺</button>
+        <button class="pad-btn" data-vkey="KeyW" title="Walk Forward">▲</button>
+        <button class="pad-btn" data-vkey="TurnRight" title="Turn Right">↻</button>
+        <button class="pad-btn" data-vkey="KeyA" title="Strafe Left">◀</button>
+        <button class="pad-btn" data-vkey="Space" title="Hop">●</button>
+        <button class="pad-btn" data-vkey="KeyD" title="Strafe Right">▶</button>
+        <span></span>
+        <button class="pad-btn" data-vkey="KeyS" title="Walk Backward">▼</button>
+        <span></span>
+      </div>
+      <div class="pad-actions">
+        <button class="pad-action-btn" id="pad-elev-btn" title="Call or Ride Elevator">Lift (E)</button>
+        <button class="pad-action-btn" id="pad-cam-btn" title="Switch Camera Mode">Cam (V)</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

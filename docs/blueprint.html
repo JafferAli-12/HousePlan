@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>45' × 26' Vastu-Compliant 4-Floor Blueprint</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .room-group { cursor: pointer; transition: opacity 0.15s ease; }
+    .room-group:hover .room-rect { filter: brightness(1.06); stroke-width: 2.5; }
+    .room-group.selected .room-rect { stroke: var(--primary); stroke-width: 3.5; }
+    .cad-grid-bg {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+<style>
+  :root {
+    --background: #0f172a; --card: #1e293b; --border: #334155; --card-border: #334155;
+    --foreground: #f8fafc; --muted-foreground: #94a3b8; --code-foreground: #e2e8f0;
+    --primary: #38bdf8; --primary-foreground: #0f172a; --accent: #334155; --link: #38bdf8;
+    --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
+    --chart-1: #38bdf8; --chart-2: #a78bfa; --chart-3: #f59e0b; --chart-4: #2dd4bf; --chart-5: #f472b6; --chart-6: #94a3b8;
+  }
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">100% Vastu Compliant</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">South-Facing Road (45'-0") · Right = East</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">45' × 26' · 1,170 sq.ft./floor</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight">Vastu 4-Floor House Plan — Right/East Entry (S3–S4 Pada)</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Standing on the 45 ft South Road looking at the house: <strong>Right = East (Main Gate &amp; Parking)</strong>, <strong>Left = West (2 Shops, SW Master &amp; Penthouse)</strong>, <strong>Rear = North</strong>.
+        </p>
+      </div>
+
+      <!-- Plan Mode Switch -->
+      <div class="flex items-center gap-1.5 bg-[var(--background)] border border-[var(--border)] rounded-lg p-1 self-start lg:self-center">
+        <button id="btn-vastu" onclick="setPlanMode('vastu')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">
+          Vastu Plan (Recommended)
+        </button>
+        <button id="btn-baseline" onclick="setPlanMode('baseline')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">
+          Initial Concept (Issues)
+        </button>
+      </div>
+    </header>
+
+    <!-- Floor Tabs + Layer Toggles -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 lg:pb-0" id="floor-tabs">
+        <button data-floor="ground" onclick="setFloor('ground')" class="floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">Ground Floor</button>
+        <button data-floor="first" onclick="setFloor('first')" class="floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">1st Floor</button>
+        <button data-floor="second" onclick="setFloor('second')" class="floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">2nd Floor</button>
+        <button data-floor="third" onclick="setFloor('third')" class="floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">3rd Floor (Terrace)</button>
+        <button data-floor="all" onclick="setFloor('all')" class="floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">All 4 Floors</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs border-t lg:border-t-0 pt-2 lg:pt-0 border-[var(--border)]">
+        <label class="flex items-center gap-1.5 cursor-pointer select-none font-semibold" style="color: var(--primary);">
+          <input type="checkbox" id="toggle-vastu" checked onchange="render()" class="accent-[var(--primary)]" />
+          <span>Vastu 9-Zone Grid</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer select-none">
+          <input type="checkbox" id="toggle-dims" checked onchange="render()" class="accent-[var(--primary)]" />
+          <span>Dimensions</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer select-none">
+          <input type="checkbox" id="toggle-furn" checked onchange="render()" class="accent-[var(--primary)]" />
+          <span>Furniture</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer select-none">
+          <input type="checkbox" id="toggle-cols" checked onchange="render()" class="accent-[var(--primary)]" />
+          <span>RCC Columns</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer select-none">
+          <input type="checkbox" id="toggle-air" checked onchange="render()" class="accent-[var(--primary)]" />
+          <span>Light &amp; Airflow</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Main Workspace Grid -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- Blueprint Canvas Card -->
+      <div class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
+        <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 id="floor-title" class="text-sm sm:text-base font-bold">Ground Floor (Vastu)</h2>
+            <p id="floor-subtitle" class="text-xs text-[var(--muted-foreground)]"></p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-mono">
+            <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">N↑ · E→ · S↓ · W←</span>
+            <span id="floor-height-badge" class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">Ht: 11'-0"</span>
+          </div>
+        </div>
+
+        <!-- SVG Blueprint Container -->
+        <div id="svg-container" class="cad-grid-bg p-3 sm:p-4 overflow-x-auto"></div>
+
+        <!-- Legend Bar -->
+        <div class="px-4 py-2.5 border-t border-[var(--border)] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted-foreground)]">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--chart-1) 35%, var(--card)); border: 1px solid var(--chart-1);"></span>Living / Pooja / Lounge</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--chart-2) 35%, var(--card)); border: 1px solid var(--chart-2);"></span>Bedroom / Penthouse</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--chart-3) 35%, var(--card)); border: 1px solid var(--chart-3);"></span>SE Kitchen / Dining</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--chart-4) 35%, var(--card)); border: 1px solid var(--chart-4);"></span>NW Bath / WC</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--chart-5) 35%, var(--card)); border: 1px solid var(--chart-5);"></span>Commercial Shops</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--success) 32%, var(--card)); border: 1px solid var(--success);"></span>Grass Terrace / Balcony</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--warning) 30%, var(--card)); border: 1px dashed var(--warning);"></span>OTS Light/Vent Shaft</span>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Inspector + Vastu Checklist -->
+      <div class="xl:col-span-4 space-y-4">
+
+        <!-- Room Inspector Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h3 class="text-sm font-bold">Room &amp; Vastu Inspector</h3>
+            <span id="inspector-badge" class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">Select a room</span>
+          </div>
+          <div id="inspector-content" class="space-y-2.5 text-xs">
+            <p class="text-[var(--muted-foreground)]">Click any room on the floor plan to inspect its exact dimensions, area, Vastu zone rating, ventilation path, and engineering notes.</p>
+          </div>
+        </div>
+
+        <!-- Vastu Shastra Scorecard / Issues Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 id="analysis-heading" class="text-sm font-bold border-b border-[var(--border)] pb-2">Vastu Shastra Compliance Scorecard</h3>
+          <ul id="analysis-list" class="space-y-2 text-xs leading-relaxed"></ul>
+        </div>
+
+        <!-- Quick Stats Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h3 class="text-sm font-bold border-b border-[var(--border)] pb-2">Plot &amp; Structure Summary</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Orientation</div>
+              <div class="text-sm font-bold mt-0.5">South Road · E Right</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Total Built-Up</div>
+              <div class="text-sm font-bold font-mono mt-0.5">~4,050 sq.ft.</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">2 Shops (Left)</div>
+              <div class="text-sm font-bold font-mono mt-0.5">~460 sq.ft.</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Grass Terrace (NE/E)</div>
+              <div class="text-sm font-bold font-mono mt-0.5">~650 sq.ft.</div>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] pt-1">
+            All coordinates synced to <code class="text-[var(--code-foreground)]">plan-data.json</code> — ready for <strong>Phase 2: 3D House + Walkable Character Simulation</strong>.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COLUMNS = [
+      { x: 0.4, y: 0.4 }, { x: 14.5, y: 0.4 }, { x: 27.0, y: 0.4 }, { x: 32.5, y: 0.4 }, { x: 44.6, y: 0.4 },
+      { x: 0.4, y: 7.0 }, { x: 14.5, y: 7.0 }, { x: 27.0, y: 7.0 }, { x: 32.5, y: 6.5 }, { x: 44.6, y: 6.5 },
+      { x: 0.4, y: 22.5 }, { x: 13.5, y: 22.5 }, { x: 27.0, y: 22.5 }, { x: 44.6, y: 22.5 }
+    ];
+
+    const PLANS = {
+      vastu: {
+        highlights: [
+          { tag: "SE / East Entry (S3-S4)", text: "Main residential gate & 18'×19'-6\" car parking sit strictly on the RIGHT (East side of South road) — the #1 auspicious South-facing Vastu pada." },
+          { tag: "NE Sacred & Light (Ishanya)", text: "North-East holds ONLY positive water/light elements: Ground Underground Sump & Borewell, 1st Floor Pooja Room + NE OTS Daylight Well, 2nd Floor Study, and 3rd Floor Open Zen Terrace. ZERO toilets in NE!" },
+          { tag: "SE Kitchen (Agni Corner)", text: "1st Floor Open Kitchen sits strictly in South-East with cooking stove along the East wall so you face EAST while cooking, and ZERO toilets stacked above it on the 2nd Floor!" },
+          { tag: "SW Master + Tallest Penthouse", text: "Master Bedrooms (1st & 2nd Floor), 3rd Floor Penthouse, AND the Elevated 2,500L Overhead Water Tank all sit in South-West (Nairutya) — making SW the heaviest & tallest corner!" },
+          { tag: "NW Toilet Stack + Clockwise Stairs", text: "Every single toilet across all 4 floors stacks cleanly in North-West (Vayavya) vented to the NW OTS Shaft; the staircase ascends 100% CLOCKWISE (West → North → East)." }
+        ],
+        floors: {
+          ground: {
+            label: "Ground Floor — Strict Vastu Plan",
+            subtitle: "2 Shops Left (SW & S) · Right/East Car Parking & Gate (S3-S4) · NE Sump & Borewell · Clockwise Stairs",
+            height: "11'-0\"",
+            rooms: [
+              { id: "vg_wc", name: "Shop Common WC", short: "Shop WC\n7'×7'", type: "bathroom", vastu: "NW (Vayavya) ★ BEST", x: 0, y: 0, w: 7, h: 7, vent: "Exhaust to NW OTS", notes: "Placed strictly in North-West, keeping NE & SW completely clean." },
+              { id: "vg_ots_nw", name: "NW OTS / Plumbing Base", short: "NW\nOTS", type: "ots", vastu: "NW ✓", x: 7, y: 0, w: 3, h: 7, vent: "Vertical shaft", notes: "Consolidated vertical soil/waste duct for all 4 floors." },
+              { id: "vg_store", name: "Shop Back Store", short: "Store\n4'-6\"×7'", type: "utility", vastu: "NNW ✓", x: 10, y: 0, w: 4.5, h: 7, vent: "Vent to NW OTS", notes: "Shop inventory & inverter/UPS room." },
+              { id: "vg_stairs", name: "Clockwise Staircase (Up)", short: "CLOCKWISE STAIRS\n12'-6\"×7'", type: "core", vastu: "Clockwise Ascent (W→N→E) ✓", x: 14.5, y: 0, w: 12.5, h: 7, vent: "Parking daylight", notes: "Enters from East/Parking side, goes West, turns Right (North), ascends East — 100% Clockwise!" },
+              { id: "vg_lift", name: "MRL Lift (6-Pax)", short: "LIFT\n5'-6\"×6'-6\"", type: "core", vastu: "North-Center ✓", x: 27, y: 0, w: 5.5, h: 6.5, vent: "Shaft vent", notes: "Step-free access directly from the East Car Parking lobby." },
+              { id: "vg_sump", name: "NE Underground Sump & Borewell", short: "NE SUMP &\nBOREWELL", type: "utility", vastu: "NE (Ishanya) ★ BEST", x: 32.5, y: 0, w: 7, h: 6.5, vent: "Open court hatch", notes: "VASTU GOLD: 10,000L Underground Water Sump & Borewell strictly in North-East!" },
+              { id: "vg_ots_ne", name: "NE OTS Open Light Court", short: "NE OTS\n5'-6\"×6'-6\"", type: "ots", vastu: "NE (Ishanya) ★ BEST", x: 39.5, y: 0, w: 5.5, h: 6.5, vent: "Open to sky", notes: "Keeps NE corner light & open + rainwater harvesting recharge pit." },
+              { id: "vg_shop1", name: "Shop 1 (Left / SW)", short: "Shop 1 (SW)\n13'-6\"×17'", type: "commercial", vastu: "SW (Solid Mass) ✓", x: 0, y: 7, w: 13.5, h: 17, vent: "Full 13'-6\" glass front", notes: "230 sq.ft. retail shop; solid mass strengthens South-West." },
+              { id: "vg_ap1", name: "Shop 1 Apron", short: "Apron", type: "exterior", vastu: "South Front", x: 0, y: 24, w: 13.5, h: 2, vent: "Street", notes: "2'-0\" customer step & shutter zone." },
+              { id: "vg_shop2", name: "Shop 2 (Center / S)", short: "Shop 2 (South)\n13'-6\"×17'", type: "commercial", vastu: "South-Center ✓", x: 13.5, y: 7, w: 13.5, h: 17, vent: "Full 13'-6\" glass front", notes: "230 sq.ft. twin shop grouped cleanly on the Left commercial side." },
+              { id: "vg_ap2", name: "Shop 2 Apron", short: "Apron", type: "exterior", vastu: "South Front", x: 13.5, y: 24, w: 13.5, h: 2, vent: "Street", notes: "2'-0\" customer step & shutter zone." },
+              { id: "vg_park", name: "Main Entry Gate & Car Parking (Right)", short: "MAIN ENTRY & PARKING\n18'-0\" × 19'-6\" (EAST / S3-S4)", type: "parking", vastu: "SE / East Entry (S3-S4) ★ BEST", x: 27, y: 6.5, w: 18, h: 19.5, vent: "Full 18' open East/SE gate", notes: "VASTU GOLD: Right-side entry (East/SE S3-S4 pada)! Column-free 351 sq.ft. bay fits 2 cars side-by-side or 1 large SUV + 4 bikes + 5' East walkway. Electrical meter panel on SE wall." }
+            ]
+          },
+          first: {
+            label: "1st Floor — Strict Vastu Plan",
+            subtitle: "SE Open Kitchen (East-Facing Stove) · NE Pooja & Light Well · SW Bedroom 1 · NW Bath & Powder Room · Open Brahmasthan Hall",
+            height: "10'-6\"",
+            rooms: [
+              { id: "v1_bath1", name: "Attached Bath 1", short: "Bath 1\n7'×6'-6\"", type: "bathroom", vastu: "NW (Vayavya) ★ BEST", x: 0, y: 0, w: 7, h: 6.5, vent: "Window to NW OTS", notes: "Strictly in North-West with natural exhaust." },
+              { id: "v1_ots_nw", name: "NW OTS Shaft", short: "NW\nOTS", type: "ots", vastu: "NW ✓", x: 7, y: 0, w: 3, h: 6, vent: "Open-to-sky well", notes: "Naturally lights & exhausts Bath 1 and Guest Powder Room." },
+              { id: "v1_powder", name: "Guest Powder Room", short: "Powder\n4'-6\"×7'", type: "bathroom", vastu: "WNW / NW ★ BEST", x: 10, y: 0, w: 4.5, h: 7, vent: "Window to NW OTS", notes: "Common guest toilet accessed from Living Hall — guests never enter Bedroom 1, and toilet stays strictly in NW!" },
+              { id: "v1_dress", name: "Wardrobe / Dressing 1", short: "Wardrobe Alcove", type: "bedroom", vastu: "West ✓", x: 0, y: 6.5, w: 10, h: 3.5, vent: "Open to Bed 1", notes: "Full-height wardrobe wall leading privately to Bath 1." },
+              { id: "v1_bed1", name: "Bedroom 1 (Parents / Master)", short: "Bedroom 1 (SW)\n14'-0\"×12'-6\"", type: "bedroom", vastu: "SW (Nairutya) ★ BEST", x: 0, y: 10, w: 14, h: 12.5, vent: "Sliding door to SW Balcony", notes: "210 sq.ft. total in South-West! Place bed headboard against South or West wall." },
+              { id: "v1_stairs", name: "Clockwise Staircase", short: "STAIRS (CW)", type: "core", vastu: "Clockwise Ascent ✓", x: 14.5, y: 0, w: 12.5, h: 7, vent: "Hall + Mumty", notes: "Clockwise ascent to 2nd Floor." },
+              { id: "v1_lift", name: "MRL Lift", short: "LIFT", type: "core", vastu: "North-Center ✓", x: 27, y: 0, w: 5.5, h: 6.5, vent: "Shaft", notes: "Opens onto bright East/NE arrival foyer." },
+              { id: "v1_hall", name: "Grand Living Hall (Brahmasthan)", short: "LIVING HALL\n18'-6\" × 15'-6\"\n(Open Brahmasthan)", type: "living", vastu: "Open Brahmasthan ★ BEST", x: 14, y: 7, w: 18.5, h: 15.5, vent: "18'-6\" South glazing + NE OTS breeze", notes: "286 sq.ft. completely pillar-free hall keeping the center (Brahmasthan) light and open." },
+              { id: "v1_pooja", name: "NE Pooja / Sacred Mandir", short: "NE POOJA\n7'×6'-6\"", type: "living", vastu: "NE (Ishanya) ★ BEST", x: 32.5, y: 0, w: 7, h: 6.5, vent: "Morning light from NE OTS", notes: "VASTU GOLD: Sacred Pooja Room in North-East facing East/North — zero toilets anywhere near or above it!" },
+              { id: "v1_ots_ne", name: "NE OTS Daylight Well", short: "NE OTS\n5'-6\"×6'-6\"", type: "ots", vastu: "NE (Ishanya) ★ BEST", x: 39.5, y: 0, w: 5.5, h: 6.5, vent: "Open-to-sky light well", notes: "Floods Pooja, Dining, and Kitchen with bright North-East morning sunlight." },
+              { id: "v1_dining", name: "Dining Area", short: "Dining (East)\n12'-6\"×7'-0\"", type: "dining", vastu: "East ✓", x: 32.5, y: 6.5, w: 12.5, h: 7, vent: "NE OTS cross-draft", notes: "6-8 seater dining seamlessly connecting Kitchen, Pooja, and Living Hall." },
+              { id: "v1_kitchen", name: "Open Kitchen + Island (Agni)", short: "SE OPEN KITCHEN\n12'-6\"×9'-0\"\n(Face East Stove)", type: "kitchen", vastu: "SE (Agni Corner) ★ BEST", x: 32.5, y: 13.5, w: 12.5, h: 9, vent: "SE Utility Balcony + Chimney", notes: "VASTU GOLD: Pure South-East (Agni) kitchen! Stove along East wall (cook faces EAST); sink on NE side; breakfast island opens West into Hall." },
+              { id: "v1_bal1", name: "SW Bedroom 1 Balcony", short: "SW Balcony (14'×3'-6\")", type: "balcony", vastu: "SW Front", x: 0, y: 22.5, w: 14, h: 3.5, vent: "South road", notes: "Private sit-out balcony." },
+              { id: "v1_bal_h", name: "South Living Balcony", short: "Living Balcony (18'-6\"×3'-6\")", type: "balcony", vastu: "South Front", x: 14, y: 22.5, w: 18.5, h: 3.5, vent: "South road", notes: "Main family balcony with glass railing." },
+              { id: "v1_bal_u", name: "SE Kitchen Utility Balcony", short: "Louvered Utility (12'-6\"×3'-6\")", type: "balcony", vastu: "SE Front", x: 32.5, y: 22.5, w: 12.5, h: 3.5, vent: "Louvered screen", notes: "Washing machine & dish wash hidden behind stylish vertical louvers on front facade." }
+            ]
+          },
+          second: {
+            label: "2nd Floor — Strict Vastu Plan",
+            subtitle: "SW Master Bed 2 · South Bed 3 · BOTH Baths Strictly in NW (Zero Toilets in NE or Over Kitchen!) · Bright East/NE Family Lounge",
+            height: "10'-6\"",
+            rooms: [
+              { id: "v2_bath2", name: "Master Bath 2", short: "Bath 2\n7'×6'-6\"", type: "bathroom", vastu: "NW (Vayavya) ★ BEST", x: 0, y: 0, w: 7, h: 6.5, vent: "Window to NW OTS", notes: "Stacked 100% over 1st Floor Bath 1 in North-West." },
+              { id: "v2_ots_nw", name: "NW OTS Shaft", short: "NW\nOTS", type: "ots", vastu: "NW ✓", x: 7, y: 0, w: 3, h: 6, vent: "Open-to-sky well", notes: "Vents both Master Bath 2 and Bath 3." },
+              { id: "v2_bath3", name: "Bath 3 (Bed 3 & Lounge)", short: "Bath 3\n4'-6\"×7'", type: "bathroom", vastu: "WNW / NW ★ BEST", x: 10, y: 0, w: 4.5, h: 7, vent: "Window to NW OTS", notes: "VASTU GOLD: Stacked over 1st Floor Powder Room in NW — ZERO toilets in NE or above 1st Floor SE Kitchen! 1 step across 3'-6\" lobby from Bed 3." },
+              { id: "v2_dress2", name: "Walk-in Dressing 2", short: "Walk-in Dressing", type: "bedroom", vastu: "West ✓", x: 0, y: 6.5, w: 10, h: 4, vent: "Private to Bed 2", notes: "Private dressing passage connecting Master Bed 2 to Master Bath 2." },
+              { id: "v2_bed2", name: "Master Bedroom 2 (Head of Family)", short: "Master Bed 2 (SW)\n14'-6\"×12'-0\"", type: "bedroom", vastu: "SW (Nairutya) ★ BEST", x: 0, y: 10.5, w: 14.5, h: 12, vent: "Sliding door to SW Balcony", notes: "214 sq.ft. total master suite in South-West — headboard against South or West wall." },
+              { id: "v2_stairs", name: "Clockwise Staircase", short: "STAIRS (CW)", type: "core", vastu: "Clockwise Ascent ✓", x: 14.5, y: 0, w: 12.5, h: 7, vent: "Mumty", notes: "Lands directly into the East Family Lounge." },
+              { id: "v2_lift", name: "MRL Lift", short: "LIFT", type: "core", vastu: "North-Center ✓", x: 27, y: 0, w: 5.5, h: 6.5, vent: "Shaft", notes: "Opens straight into the East Family Lounge." },
+              { id: "v2_pass", name: "Private Suite Passage", short: "Private Passage (3'-6\" wide)", type: "circulation", vastu: "North-Center ✓", x: 14.5, y: 7, w: 14, h: 3.5, vent: "Open to East Lounge", notes: "Connects East Lounge to Master Bed 2, Bed 3 & Bath 3." },
+              { id: "v2_bed3", name: "Bedroom 3 (South-Center)", short: "Bedroom 3 (South)\n14'-0\"×12'-0\"", type: "bedroom", vastu: "South ✓", x: 14.5, y: 10.5, w: 14, h: 12, vent: "Sliding door to South Balcony", notes: "168 sq.ft. bright bedroom; headboard towards South or East wall." },
+              { id: "v2_study", name: "NE Study / Meditation Alcove", short: "NE STUDY\n7'×6'-6\"", type: "living", vastu: "NE (Ishanya) ★ BEST", x: 32.5, y: 0, w: 7, h: 6.5, vent: "Morning light from NE OTS", notes: "Calm study nook stacked directly over 1st Floor Pooja Room — keeps NE sacred & light!" },
+              { id: "v2_ots_ne", name: "NE OTS Daylight Well", short: "NE OTS\n5'-6\"×6'-6\"", type: "ots", vastu: "NE (Ishanya) ★ BEST", x: 39.5, y: 0, w: 5.5, h: 6.5, vent: "Open-to-sky well", notes: "Continuous NE morning light well." },
+              { id: "v2_lounge", name: "East Family Lounge / Home Office", short: "EAST FAMILY LOUNGE\n16'-6\" × 16'-0\"\n(Light & Open East)", type: "living", vastu: "East / SE Open ★ BEST", x: 28.5, y: 6.5, w: 16.5, h: 16, vent: "SE Balcony + NE OTS cross-draft", notes: "264 sq.ft. bright family TV lounge / office keeping the East & NE wing open, airy & toilet-free!" },
+              { id: "v2_bal2", name: "SW Master Balcony 2", short: "SW Balcony (14'-6\"×3'-6\")", type: "balcony", vastu: "SW Front", x: 0, y: 22.5, w: 14.5, h: 3.5, vent: "South road", notes: "Private master sit-out." },
+              { id: "v2_bal3", name: "South Bedroom 3 Balcony", short: "Bed 3 Balcony (14'×3'-6\")", type: "balcony", vastu: "South Front", x: 14.5, y: 22.5, w: 14, h: 3.5, vent: "South road", notes: "Private bedroom sit-out." },
+              { id: "v2_bal_e", name: "East Lounge Balcony", short: "East Lounge Balcony (16'-6\"×3'-6\")", type: "balcony", vastu: "SE Front", x: 28.5, y: 22.5, w: 16.5, h: 3.5, vent: "South road", notes: "Family lounge sit-out." }
+            ]
+          },
+          third: {
+            label: "3rd Floor (Terrace) — Strict Vastu Plan",
+            subtitle: "SW Glass Penthouse + Elevated 2,500L SW Water Tank (Tallest Corner!) · Lush Open Grass Terrace Across East, NE & SE",
+            height: "10'-6\" (+ SW Tank)",
+            rooms: [
+              { id: "v3_bath", name: "Penthouse Bath", short: "PH Bath\n7'×6'-6\"", type: "bathroom", vastu: "NW (Vayavya) ★ BEST", x: 0, y: 0, w: 7, h: 6.5, vent: "NW OTS + skylight", notes: "Stacked on NW plumbing line; gets FULL gravity pressure from the elevated SW Water Tank!" },
+              { id: "v3_ots_nw", name: "NW OTS Skylight Curb", short: "NW\nHood", type: "ots", vastu: "NW ✓", x: 7, y: 0, w: 3, h: 6, vent: "Louvered rain hood", notes: "18\" curb + rain hood venting lower baths." },
+              { id: "v3_closet", name: "Penthouse Store / Closet", short: "Closet\n4'-6\"×6'-6\"", type: "utility", vastu: "NNW ✓", x: 10, y: 0, w: 4.5, h: 6.5, vent: "Internal", notes: "Linen & terrace storage." },
+              { id: "v3_ph", name: "SW Glass Penthouse (+ 2500L Tank Above)", short: "SW PENTHOUSE\n15'-0\" × 16'-0\"\n+ 2500L TANK ABOVE", type: "bedroom", vastu: "SW Tallest & Heaviest ★ BEST", x: 0, y: 6.5, w: 15, h: 16, vent: "Corner sliding glass to East Lawn", notes: "VASTU GOLD: Built Penthouse sits in South-West, and the 2,500L Overhead Water Tank mounts ABOVE its SW roof slab (+3' RCC pedestal) — making SW the tallest & heaviest corner AND delivering high water pressure to all 4 floors!" },
+              { id: "v3_stairs", name: "Stair End (Mumty)", short: "STAIR END\n(MUMTY)", type: "core", vastu: "N-NW ✓", x: 14.5, y: 0, w: 12.5, h: 7, vent: "Mumty door", notes: "Clean low-profile stair headroom (heavy water tank moved to SW!)." },
+              { id: "v3_lift", name: "Lift End (MRL Top)", short: "LIFT\nEND", type: "core", vastu: "North-Center ✓", x: 27, y: 0, w: 5.5, h: 6.5, vent: "MRL shaft vent", notes: "Minimal overhead clearance needed." },
+              { id: "v3_bar", name: "Terrace Bar / Pantry", short: "Terrace Bar", type: "kitchen", vastu: "Center-North ✓", x: 15, y: 7, w: 8, h: 3, vent: "Semi-open counter", notes: "Compact sink, mini-fridge & BBQ serving counter." },
+              { id: "v3_deck", name: "SW Penthouse Front Deck", short: "WPC Deck (15'×3'-6\")", type: "balcony", vastu: "SW Front", x: 0, y: 22.5, w: 15, h: 3.5, vent: "Open sky", notes: "Wood-finish deck." },
+              { id: "v3_lawn", name: "Grass Terrace Lawn", short: "GRASS TERRACE LAWN\n18'-0\" × 16'-0\"", type: "terrace", vastu: "Open South / Center ★ BEST", x: 15, y: 10, w: 18, h: 16, vent: "Open to sky", notes: "288 sq.ft. waterproofed lawn (4-layer elastomeric membrane + root barrier + drainage mat + 1:100 slope toward NE/E drains)." },
+              { id: "v3_pergola", name: "East / SE Pergola Lounge & Lawn", short: "EAST PERGOLA\n& LAWN\n12'×19'-6\"", type: "terrace", vastu: "East / SE Open ★ BEST", x: 33, y: 6.5, w: 12, h: 19.5, vent: "Open slatted wooden pergola", notes: "234 sq.ft. morning-sun pergola dining & lawn deck." },
+              { id: "v3_zen", name: "NE Open Zen Garden", short: "NE ZEN\nGARDEN", type: "terrace", vastu: "NE Lowest & Lightest ★ BEST", x: 32.5, y: 0, w: 7, h: 6.5, vent: "100% open sky", notes: "VASTU GOLD: Keeps North-East completely open, lowest, and lightest!" },
+              { id: "v3_ots_ne", name: "NE OTS Glass Skylight Curb", short: "NE OTS\nHood", type: "ots", vastu: "NE (Ishanya) ✓", x: 39.5, y: 0, w: 5.5, h: 6.5, vent: "Louvered glass hood", notes: "18\" parapet + louvered clear glass bringing daylight down to all floors." }
+            ]
+          }
+        }
+      },
+      baseline: {
+        highlights: [
+          { tag: "Vastu & Vent Defect 1", isWarn: true, text: "No OTS shafts on a 3-side covered plot: rear baths & kitchen have zero natural daylight or exhaust." },
+          { tag: "Vastu Defect 2", isWarn: true, text: "No dedicated North-East Pooja Room or NE Underground Water Sump; rear spaces lack Vastu zoning." },
+          { tag: "Privacy Defect 3", isWarn: true, text: "No Common Guest Powder Room on 1st Floor — visitors must enter Bedroom 1 just to use a washroom." },
+          { tag: "Vastu & Pressure Defect 4", isWarn: true, text: "Water Tank sitting on the 3rd-floor terrace slab gives near-zero shower pressure in Penthouse AND fails to make South-West the tallest corner." },
+          { tag: "Layout Defect 5", isWarn: true, text: "26 ft deep tunnel shops lack a NW staff WC, and 2nd floor wastes a ~92 sq.ft. dark corridor." }
+        ],
+        floors: {
+          ground: {
+            label: "Ground Floor — Initial Concept (Before Vastu)",
+            subtitle: "2 Deep 26' Shops + Tight Parking + No NE Sump or NW WC",
+            height: "11'-0\"",
+            rooms: [
+              { id: "bg_s1", name: "Shop 1 (26 ft deep)", short: "Shop 1\n13'×26'", type: "commercial", vastu: "Unzoned", x: 0, y: 0, w: 13, h: 26, vent: "Front only", notes: "Too deep (26 ft); no rear shop toilet.", warning: "Too deep (26') & no NW shop WC" },
+              { id: "bg_s2", name: "Shop 2 (26 ft deep)", short: "Shop 2\n13'×26'", type: "commercial", vastu: "Unzoned", x: 13, y: 0, w: 13, h: 26, vent: "Front only", notes: "No rear store separation.", warning: "No rear utility/storage" },
+              { id: "bg_park", name: "Car Parking", short: "Car Parking\n19'×17'", type: "parking", vastu: "Right (SE)", x: 26, y: 9, w: 19, h: 17, vent: "Front gate", notes: "Tight 17' depth for SUV + stair access.", warning: "Tight 17' depth" },
+              { id: "bg_lift", name: "Lift (In NE!)", short: "LIFT\n(IN NE!)", type: "core", vastu: "NE — VASTU VIOLATION!", x: 26, y: 0, w: 6, h: 6.5, vent: "Shaft", notes: "Heavy core encroaching toward North-East.", warning: "Heavy lift/stairs in NE corner!" },
+              { id: "bg_stairs", name: "Stairs (In NE Corner!)", short: "STAIRS\n(IN NE!)", type: "core", vastu: "NE — MAJOR VASTU DEFECT!", x: 32, y: 0, w: 13, h: 9, vent: "Enclosed", notes: "Putting heavy RCC staircase in North-East (Ishanya) is a major Vastu defect!", warning: "MAJOR VASTU DEFECT: Heavy stairs in NE!" }
+            ]
+          },
+          first: {
+            label: "1st Floor — Initial Concept (Before Vastu)",
+            subtitle: "Kitchen in North (Wrong!) · Stairs in NE (Wrong!) · No OTS · No Guest Powder Room",
+            height: "10'-6\"",
+            rooms: [
+              { id: "bf1_bath", name: "Attached Bath 1", short: "Bath 1\n(NO VENT!)", type: "bathroom", vastu: "NW (No OTS)", x: 0, y: 0, w: 9, h: 7, vent: "NONE", notes: "Trapped against 3 neighbor walls.", warning: "Zero natural ventilation" },
+              { id: "bf1_bed", name: "Bedroom 1", short: "Bedroom 1\n14'×15'", type: "bedroom", vastu: "SW ✓", x: 0, y: 7, w: 14, h: 15, vent: "Front balcony", notes: "Only toilet on 1st floor is inside this room.", warning: "No Guest Powder Room!" },
+              { id: "bf1_kit", name: "Open Kitchen (In North!)", short: "Kitchen\n(NOT IN SE!)", type: "kitchen", vastu: "North — VASTU DEFECT!", x: 14, y: 0, w: 12, h: 9, vent: "NONE", notes: "Kitchen should be in South-East (Agni), not North!", warning: "Vastu defect: Kitchen in North, no OTS!" },
+              { id: "bf1_din", name: "Dining Area", short: "Dining\n12'×13'", type: "dining", vastu: "Center", x: 14, y: 9, w: 12, h: 13, vent: "Indirect", notes: "Open to hall." },
+              { id: "bf1_hall", name: "Living Hall", short: "Living Hall\n19'×13'", type: "living", vastu: "SE", x: 26, y: 9, w: 19, h: 13, vent: "Front balcony", notes: "Hall in SE instead of Kitchen." },
+              { id: "bf1_lift", name: "Lift", short: "LIFT", type: "core", vastu: "NE Border", x: 26, y: 0, w: 6, h: 6.5, vent: "Shaft", notes: "Core." },
+              { id: "bf1_st", name: "Stairs (In NE!)", short: "STAIRS (NE!)", type: "core", vastu: "NE — VASTU DEFECT!", x: 32, y: 0, w: 13, h: 9, vent: "None", notes: "Heavy staircase blocking North-East Ishanya!", warning: "Heavy stairs in North-East!" },
+              { id: "bf1_bal", name: "Front Balcony", short: "Front Balcony (45'×4')", type: "balcony", vastu: "South", x: 0, y: 22, w: 45, h: 4, vent: "Road", notes: "Balcony." }
+            ]
+          },
+          second: {
+            label: "2nd Floor — Initial Concept (Before Vastu)",
+            subtitle: "Unventilated Baths · Stairs Blocking NE · Wasted Dark Corridor",
+            height: "10'-6\"",
+            rooms: [
+              { id: "bf2_b2", name: "Bath 2 (No Vent)", short: "Bath 2\n(NO VENT)", type: "bathroom", vastu: "NW (No OTS)", x: 0, y: 0, w: 9, h: 7, vent: "NONE", notes: "No OTS shaft.", warning: "Zero natural ventilation" },
+              { id: "bf2_b3", name: "Bath 3 (No Vent)", short: "Bath 3\n(NO VENT)", type: "bathroom", vastu: "North", x: 16, y: 0, w: 10, h: 7, vent: "NONE", notes: "Trapped blind wall.", warning: "Zero ventilation + sits over Kitchen!" },
+              { id: "bf2_cor", name: "Dark Corridor", short: "Wasted Dark Corridor (23'×4')", type: "circulation", vastu: "Dark Passage", x: 9, y: 7, w: 23, h: 4, vent: "Dark", notes: "92 sq.ft. wasted hallway.", warning: "92 sq.ft. wasted corridor" },
+              { id: "bf2_bed2", name: "Bedroom 2", short: "Bedroom 2\n22'-6\"×11'", type: "bedroom", vastu: "SW", x: 0, y: 11, w: 22.5, h: 11, vent: "Balcony", notes: "Shallow 11' depth." },
+              { id: "bf2_bed3", name: "Bedroom 3", short: "Bedroom 3\n22'-6\"×11'", type: "bedroom", vastu: "SE", x: 22.5, y: 11, w: 22.5, h: 11, vent: "Balcony", notes: "Awkward bath access." },
+              { id: "bf2_lift", name: "Lift", short: "LIFT", type: "core", vastu: "NE Border", x: 26, y: 0, w: 6, h: 6.5, vent: "Shaft", notes: "Core." },
+              { id: "bf2_st", name: "Stairs (In NE!)", short: "STAIRS (NE!)", type: "core", vastu: "NE — VASTU DEFECT!", x: 32, y: 0, w: 13, h: 9, vent: "None", notes: "Blocks North-East.", warning: "Heavy stairs in North-East!" },
+              { id: "bf2_bal", name: "Front Balcony", short: "Front Balcony (45'×4')", type: "balcony", vastu: "South", x: 0, y: 22, w: 45, h: 4, vent: "Road", notes: "Balcony." }
+            ]
+          },
+          third: {
+            label: "3rd Floor — Initial Concept (Before Vastu)",
+            subtitle: "Stair Mumty in NE (Tallest in NE — Major Vastu Defect!) + Same-Level Water Tank",
+            height: "10'-6\"",
+            rooms: [
+              { id: "bf3_bath", name: "Penthouse Bath", short: "PH Bath\n(LOW PRES!)", type: "bathroom", vastu: "NW", x: 0, y: 0, w: 9, h: 7, vent: "Skylight", notes: "Near-zero pressure from same-level tank.", warning: "Low water pressure" },
+              { id: "bf3_ph", name: "Penthouse", short: "Penthouse\n16'×15'", type: "bedroom", vastu: "SW ✓", x: 0, y: 7, w: 16, h: 15, vent: "Terrace", notes: "Penthouse." },
+              { id: "bf3_tank", name: "Water Tank (On Slab)", short: "TANK ON\nNORTH SLAB!", type: "utility", vastu: "North — VASTU DEFECT!", x: 16, y: 0, w: 10, h: 8, vent: "Open", notes: "Heavy tank belongs elevated in SW, not on North slab!", warning: "Move tank ABOVE SW Penthouse roof!" },
+              { id: "bf3_lift", name: "Lift End", short: "LIFT", type: "core", vastu: "NE", x: 26, y: 0, w: 6, h: 6.5, vent: "Shaft", notes: "Core." },
+              { id: "bf3_st", name: "Stair Mumty (In NE!)", short: "MUMTY IN NE!\n(TALLEST!)", type: "core", vastu: "NE — SEVERE DEFECT!", x: 32, y: 0, w: 13, h: 9, vent: "Mumty", notes: "Making North-East the tallest part of the house is a severe Vastu defect!", warning: "SEVERE: NE cannot be tallest!" },
+              { id: "bf3_ter", name: "Grass Terrace", short: "Grass Terrace\n29'×17'", type: "terrace", vastu: "SE / Center", x: 16, y: 9, w: 29, h: 17, vent: "Open sky", notes: "Needs 4-layer waterproofing.", warning: "Needs 4-layer waterproofing" },
+              { id: "bf3_deck", name: "Front Strip", short: "Deck", type: "balcony", vastu: "SW", x: 0, y: 22, w: 16, h: 4, vent: "Road", notes: "Deck." }
+            ]
+          }
+        }
+      }
+    };
+
+    let state = { mode: "vastu", floor: "ground", selectedRoomId: null };
+
+    function roomColors(type) {
+      const map = {
+        living:      { fill: "color-mix(in srgb, var(--chart-1) 24%, var(--card))", stroke: "var(--chart-1)" },
+        dining:      { fill: "color-mix(in srgb, var(--chart-3) 22%, var(--card))", stroke: "var(--chart-3)" },
+        kitchen:     { fill: "color-mix(in srgb, var(--chart-3) 36%, var(--card))", stroke: "var(--chart-3)" },
+        bedroom:     { fill: "color-mix(in srgb, var(--chart-2) 24%, var(--card))", stroke: "var(--chart-2)" },
+        bathroom:    { fill: "color-mix(in srgb, var(--chart-4) 26%, var(--card))", stroke: "var(--chart-4)" },
+        commercial:  { fill: "color-mix(in srgb, var(--chart-5) 24%, var(--card))", stroke: "var(--chart-5)" },
+        parking:     { fill: "color-mix(in srgb, var(--muted-foreground) 14%, var(--card))", stroke: "var(--muted-foreground)" },
+        core:        { fill: "color-mix(in srgb, var(--chart-6) 24%, var(--card))", stroke: "var(--chart-6)" },
+        balcony:     { fill: "color-mix(in srgb, var(--success) 16%, var(--card))", stroke: "var(--success)" },
+        terrace:     { fill: "color-mix(in srgb, var(--success) 32%, var(--card))", stroke: "var(--success)" },
+        ots:         { fill: "color-mix(in srgb, var(--warning) 20%, var(--card))", stroke: "var(--warning)" },
+        utility:     { fill: "color-mix(in srgb, var(--muted-foreground) 18%, var(--card))", stroke: "var(--border)" },
+        circulation: { fill: "color-mix(in srgb, var(--accent) 30%, var(--card))", stroke: "var(--border)" },
+        exterior:    { fill: "color-mix(in srgb, var(--muted-foreground) 10%, var(--card))", stroke: "var(--border)" }
+      };
+      return map[type] || map.utility;
+    }
+
+    function fmtFt(val) {
+      const whole = Math.floor(val);
+      const inches = Math.round((val - whole) * 12);
+      return inches === 0 ? `${whole}'-0"` : `${whole}'-${inches}"`;
+    }
+
+    function drawFurniture(r, S, ox, oy) {
+      const x = ox + r.x * S, y = oy + r.y * S, w = r.w * S, h = r.h * S;
+      let svg = `<g opacity="0.45" stroke="var(--foreground)" fill="none" stroke-width="1.1">`;
+
+      if (r.type === "ots") {
+        svg += `<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y+h}" stroke="var(--warning)" stroke-dasharray="5,4"/>`;
+        svg += `<line x1="${x+w}" y1="${y}" x2="${x}" y2="${y+h}" stroke="var(--warning)" stroke-dasharray="5,4"/>`;
+      } else if (r.name.includes("Lift")) {
+        svg += `<rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" rx="3"/>`;
+        svg += `<line x1="${x+8}" y1="${y+8}" x2="${x+w-8}" y2="${y+h-8}"/>`;
+        svg += `<line x1="${x+w-8}" y1="${y+8}" x2="${x+8}" y2="${y+h-8}"/>`;
+      } else if (r.name.includes("Stair")) {
+        const steps = 9;
+        const sw = (w - 38) / steps;
+        for (let i = 0; i <= steps; i++) {
+          const sx = x + 18 + i * sw;
+          svg += `<line x1="${sx}" y1="${y+4}" x2="${sx}" y2="${y+h/2-3}"/>`;
+          svg += `<line x1="${sx}" y1="${y+h/2+3}" x2="${sx}" y2="${y+h-4}"/>`;
+        }
+        svg += `<line x1="${x+18}" y1="${y+h/2}" x2="${x+w-4}" y2="${y+h/2}" stroke-width="2"/>`;
+        // Clockwise arrow: East -> West along bottom, turn North at West landing, go East along top
+        svg += `<path d="M ${x+w-14} ${y+h*0.76} L ${x+12} ${y+h*0.76} L ${x+12} ${y+h*0.24} L ${x+w-14} ${y+h*0.24} L ${x+w-22} ${y+h*0.24-5} M ${x+w-14} ${y+h*0.24} L ${x+w-22} ${y+h*0.24+5}" stroke-width="1.6" stroke="var(--primary)"/>`;
+      } else if (r.type === "parking") {
+        const cw = Math.min(w * 0.34, 92), ch = Math.min(h * 0.58, 175);
+        const gap = (w - cw * 2) / 3;
+        const cy = y + (h - ch) * 0.58;
+        [x + gap, x + gap * 2 + cw].forEach(cx => {
+          svg += `<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="14" stroke-width="1.5"/>`;
+          svg += `<rect x="${cx+10}" y="${cy+28}" width="${cw-20}" height="${ch-62}" rx="6"/>`;
+        });
+      } else if (r.type === "bedroom" && r.w >= 11 && r.h >= 10) {
+        const bw = Math.min(w * 0.46, 105), bh = Math.min(h * 0.44, 102);
+        const bx = x + 12, by = y + (h - bh) / 2;
+        svg += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4"/>`;
+        svg += `<rect x="${bx+6}" y="${by+8}" width="20" height="${bh/2-12}" rx="3"/>`;
+        svg += `<rect x="${bx+6}" y="${by+bh/2+4}" width="20" height="${bh/2-12}" rx="3"/>`;
+      } else if (r.type === "living" && r.w >= 12) {
+        const sw = Math.min(w * 0.5, 145), sh = Math.min(h * 0.42, 88);
+        const sx = x + (w - sw) / 2, sy = y + h * 0.25;
+        svg += `<rect x="${sx}" y="${sy}" width="${sw}" height="22" rx="4"/>`;
+        svg += `<rect x="${sx+sw-22}" y="${sy}" width="22" height="${sh}" rx="4"/>`;
+        svg += `<rect x="${sx+14}" y="${sy+34}" width="${sw-48}" height="30" rx="4"/>`;
+      } else if (r.type === "dining") {
+        const tw = Math.min(w * 0.52, 92), th = Math.min(h * 0.5, 56);
+        const tx = x + (w - tw) / 2, ty = y + (h - th) / 2;
+        svg += `<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="5"/>`;
+        for (let i = 0; i < 3; i++) {
+          const cx = tx + 12 + i * ((tw - 24) / 2);
+          svg += `<circle cx="${cx}" cy="${ty-7}" r="4.5"/><circle cx="${cx}" cy="${ty+th+7}" r="4.5"/>`;
+        }
+      } else if (r.type === "kitchen" && r.h >= 6) {
+        // East wall stove + NE sink + West island
+        svg += `<path d="M ${x+w-24} ${y+6} L ${x+w-6} ${y+6} L ${x+w-6} ${y+h-6} L ${x+22} ${y+h-6} L ${x+22} ${y+h-24} L ${x+w-24} ${y+h-24} Z"/>`;
+        svg += `<circle cx="${x+w-15}" cy="${y+h*0.42}" r="5"/><circle cx="${x+w-15}" cy="${y+h*0.58}" r="5"/>`;
+        svg += `<rect x="${x+16}" y="${y+16}" width="20" height="${Math.max(44, h-54)}" rx="3"/>`;
+      } else if (r.type === "terrace") {
+        if (r.name.includes("Pergola")) {
+          for (let py = y + 14; py < y + h - 10; py += 16) {
+            svg += `<line x1="${x+10}" y1="${py}" x2="${x+w-10}" y2="${py}" stroke="var(--success)" stroke-width="2"/>`;
+          }
+        } else {
+          for (let gx = x + 16; gx < x + w - 12; gx += 26) {
+            for (let gy = y + 16; gy < y + h - 12; gy += 26) {
+              svg += `<path d="M ${gx} ${gy} l 3 -6 m 0 6 l 3 -5" stroke="var(--success)"/>`;
+            }
+          }
+        }
+      } else if (r.type === "commercial") {
+        svg += `<rect x="${x+14}" y="${y+16}" width="${w-28}" height="24" rx="3"/>`;
+        svg += `<line x1="${x+12}" y1="${y+h-6}" x2="${x+w-12}" y2="${y+h-6}" stroke-width="2.5" stroke-dasharray="6,3"/>`;
+      }
+
+      svg += `</g>`;
+      return svg;
+    }
+
+    function buildFloorSVG(floorKey, compact = false) {
+      const plan = PLANS[state.mode];
+      const floor = plan.floors[floorKey];
+      const S = compact ? 11 : 17;
+      const padL = compact ? 36 : 58;
+      const padR = compact ? 36 : 58;
+      const padT = compact ? 34 : 52;
+      const padB = compact ? 48 : 76;
+      const plotW = 45 * S;
+      const plotH = 26 * S;
+      const W = plotW + padL + padR;
+      const H = plotH + padT + padB;
+
+      const showVastu = document.getElementById("toggle-vastu").checked;
+      const showDims  = document.getElementById("toggle-dims").checked;
+      const showFurn  = document.getElementById("toggle-furn").checked;
+      const showCols  = document.getElementById("toggle-cols").checked;
+      const showAir   = document.getElementById("toggle-air").checked;
+
+      let out = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none" role="img" aria-label="${floor.label}">`;
+      out += `<defs>
+        <pattern id="neighborHatch-${floorKey}" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="10" stroke="var(--border)" stroke-width="1.5" />
+        </pattern>
+        <marker id="arrow-${floorKey}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--primary)" />
+        </marker>
+      </defs>`;
+
+      // Adjoining Neighbor Houses (North, West, East)
+      const nBand = compact ? 22 : 34;
+      out += `<rect x="${padL}" y="${padT - nBand}" width="${plotW}" height="${nBand}" fill="url(#neighborHatch-${floorKey})" stroke="var(--border)"/>`;
+      out += `<rect x="${padL - nBand}" y="${padT}" width="${nBand}" height="${plotH}" fill="url(#neighborHatch-${floorKey})" stroke="var(--border)"/>`;
+      out += `<rect x="${padL + plotW}" y="${padT}" width="${nBand}" height="${plotH}" fill="url(#neighborHatch-${floorKey})" stroke="var(--border)"/>`;
+
+      if (!compact) {
+        out += `<text x="${padL + plotW/2}" y="${padT - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted-foreground)">NORTH (N ↑) — COVERED REAR NEIGHBOR (45'-0")</text>`;
+        out += `<text x="${padL - 17}" y="${padT + plotH/2}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted-foreground)" transform="rotate(-90 ${padL - 17} ${padT + plotH/2})">WEST (W ←) NEIGHBOR (26'-0")</text>`;
+        out += `<text x="${padL + plotW + 17}" y="${padT + plotH/2}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted-foreground)" transform="rotate(90 ${padL + plotW + 17} ${padT + plotH/2})">EAST (E →) NEIGHBOR (26'-0")</text>`;
+      }
+
+      // 45 ft South Front Road
+      const roadH = compact ? 34 : 54;
+      out += `<rect x="${padL - nBand}" y="${padT + plotH + 6}" width="${plotW + nBand*2}" height="${roadH}" rx="4" fill="color-mix(in srgb, var(--foreground) 10%, var(--background))" stroke="var(--border)"/>`;
+      out += `<line x1="${padL - nBand + 14}" y1="${padT + plotH + 6 + roadH/2}" x2="${padL + plotW + nBand - 14}" y2="${padT + plotH + 6 + roadH/2}" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="14,10" opacity="0.5"/>`;
+      out += `<text x="${padL + plotW/2}" y="${padT + plotH + 6 + roadH/2 + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">SOUTH (S ↓) — 45'-0" MAIN ROAD  ·  RIGHT ENTRY = EAST (S3–S4 VASTU GATE)</text>`;
+
+      // Outer Plot Frame
+      out += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="var(--card)" stroke="var(--foreground)" stroke-width="3"/>`;
+
+      // Rooms
+      floor.rooms.forEach(r => {
+        const c = roomColors(r.type);
+        const rx = padL + r.x * S;
+        const ry = padT + r.y * S;
+        const rw = r.w * S;
+        const rh = r.h * S;
+        const isSel = state.selectedRoomId === r.id;
+
+        out += `<g class="room-group ${isSel ? 'selected' : ''}" onclick="selectRoom('${floorKey}', '${r.id}')">`;
+        out += `<rect class="room-rect" x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${c.fill}" stroke="${r.warning ? 'var(--error)' : c.stroke}" stroke-width="${r.warning ? '2' : '1.4'}" ${r.type === 'ots' ? 'stroke-dasharray="5,3"' : ''}/>`;
+
+        if (showFurn && !compact) {
+          out += drawFurniture(r, S, padL, padT);
+        }
+
+        const lines = (compact ? r.name : r.short).split("\n");
+        const cx = rx + rw / 2;
+        const cy = ry + rh / 2;
+        const canFit = rw >= (compact ? 42 : 48) && rh >= (compact ? 22 : 28);
+        if (canFit) {
+          const lineH = 14;
+          const startY = cy - ((lines.length - 1) * lineH) / 2 + 4;
+          lines.forEach((ln, idx) => {
+            if (compact && idx > 0) return;
+            const trimmed = compact && ln.length > 14 ? ln.slice(0, 13) + "…" : ln;
+            out += `<text x="${cx}" y="${startY + idx * lineH}" text-anchor="middle" font-size="12" font-weight="${idx === 0 ? '700' : '500'}" fill="${r.warning && idx > 0 ? 'var(--error)' : 'var(--foreground)'}">${trimmed}</text>`;
+          });
+        }
+
+        if (showDims && !compact && rw >= 115 && rh >= 75 && !r.short.includes("×")) {
+          out += `<text x="${cx}" y="${ry + rh - 8}" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--muted-foreground)">${fmtFt(r.w)} × ${fmtFt(r.h)}</text>`;
+        }
+
+        if (r.warning) {
+          out += `<circle cx="${rx + rw - 11}" cy="${ry + 11}" r="8" fill="var(--error)"/>`;
+          out += `<text x="${rx + rw - 11}" y="${ry + 15}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary-foreground)">!</text>`;
+        }
+        out += `</g>`;
+      });
+
+      // Vastu 9-Zone Purusha Mandala Overlay
+      if (showVastu && !compact) {
+        const vx1 = padL + 15 * S, vx2 = padL + 30 * S;
+        const vy1 = padT + (26 / 3) * S, vy2 = padT + (52 / 3) * S;
+        out += `<g pointer-events="none" opacity="0.65">`;
+        out += `<line x1="${vx1}" y1="${padT}" x2="${vx1}" y2="${padT+plotH}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="6,6"/>`;
+        out += `<line x1="${vx2}" y1="${padT}" x2="${vx2}" y2="${padT+plotH}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="6,6"/>`;
+        out += `<line x1="${padL}" y1="${vy1}" x2="${padL+plotW}" y2="${vy1}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="6,6"/>`;
+        out += `<line x1="${padL}" y1="${vy2}" x2="${padL+plotW}" y2="${vy2}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="6,6"/>`;
+        const zones = [
+          { lbl: "NW · VAYAVYA", x: 7.5, y: 1.4 }, { lbl: "NORTH · KUBER", x: 22.5, y: 1.4 }, { lbl: "NE · ISHANYA", x: 37.5, y: 1.4 },
+          { lbl: "WEST", x: 3.2, y: 13.0 }, { lbl: "BRAHMASTHAN", x: 22.5, y: 13.0 }, { lbl: "EAST", x: 41.8, y: 13.0 },
+          { lbl: "SW · NAIRUTYA", x: 7.5, y: 24.8 }, { lbl: "SOUTH · YAMA", x: 22.5, y: 24.8 }, { lbl: "SE · AGNI (ENTRY)", x: 37.5, y: 24.8 }
+        ];
+        zones.forEach(z => {
+          out += `<text x="${padL + z.x * S}" y="${padT + z.y * S}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary)" opacity="0.72">${z.lbl}</text>`;
+        });
+        out += `</g>`;
+      }
+
+      // RCC Column Grid
+      if (showCols && state.mode === "vastu") {
+        COLUMNS.forEach(col => {
+          const cx = padL + col.x * S;
+          const cy = padT + col.y * S;
+          const cs = compact ? 5 : 8;
+          out += `<rect x="${cx - cs/2}" y="${cy - cs/2}" width="${cs}" height="${cs}" fill="var(--foreground)" stroke="var(--card)" stroke-width="1"/>`;
+        });
+      }
+
+      // Daylight & Entry Arrows
+      if (showAir && !compact) {
+        // Right/East Main Entry Arrow on South Road
+        const ex = padL + 36 * S;
+        out += `<line x1="${ex}" y1="${padT + plotH + 14}" x2="${ex}" y2="${padT + plotH - 28}" stroke="var(--success)" stroke-width="3" marker-end="url(#arrow-${floorKey})"/>`;
+        if (state.mode === "vastu" && floorKey !== "ground") {
+          // NW OTS & NE OTS airflow arrows
+          out += `<line x1="${padL + 6.2*S}" y1="${padT + 3.2*S}" x2="${padL + 8.5*S}" y2="${padT + 3.2*S}" stroke="var(--warning)" stroke-width="2.2" marker-end="url(#arrow-${floorKey})"/>`;
+          out += `<line x1="${padL + 42*S}" y1="${padT + 3.5*S}" x2="${padL + 38.5*S}" y2="${padT + 8.5*S}" stroke="var(--primary)" stroke-width="2.2" marker-end="url(#arrow-${floorKey})"/>`;
+        }
+      }
+
+      // Bay dimensions along top
+      if (showDims && !compact) {
+        const ticks = state.mode === "vastu" ? [0, 7, 10, 14.5, 27, 32.5, 39.5, 45] : [0, 13, 26, 32, 45];
+        for (let i = 0; i < ticks.length - 1; i++) {
+          const x1 = padL + ticks[i] * S;
+          const x2 = padL + ticks[i+1] * S;
+          const span = ticks[i+1] - ticks[i];
+          const mid = (x1 + x2) / 2;
+          out += `<line x1="${x1}" y1="${padT - 36}" x2="${x1}" y2="${padT - 44}" stroke="var(--primary)" stroke-width="1.2"/>`;
+          if (x2 - x1 >= 38) {
+            out += `<text x="${mid}" y="${padT - 38}" text-anchor="middle" font-size="12" font-family="monospace" font-weight="600" fill="var(--primary)">${fmtFt(span)}</text>`;
+          }
+        }
+      }
+
+      out += `</svg>`;
+      return out;
+    }
+
+    function selectRoom(floorKey, roomId) {
+      state.selectedRoomId = roomId;
+      const room = PLANS[state.mode].floors[floorKey].rooms.find(r => r.id === roomId);
+      if (!room) return;
+      render();
+
+      const area = Math.round(room.w * room.h);
+      document.getElementById("inspector-badge").textContent = room.type.toUpperCase();
+      document.getElementById("inspector-content").innerHTML = `
+        <div class="space-y-2.5">
+          <div>
+            <div class="text-sm font-bold">${room.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${PLANS[state.mode].floors[floorKey].label}</div>
+          </div>
+          <div class="p-2 rounded-lg border text-xs font-bold" style="background: color-mix(in srgb, ${room.warning ? 'var(--error)' : 'var(--success)'} 14%, var(--card)); border-color: ${room.warning ? 'var(--error)' : 'var(--success)'}; color: ${room.warning ? 'var(--error)' : 'var(--success)'};">
+            Vastu Zone: ${room.vastu}
+          </div>
+          ${room.warning ? `<div class="p-2 rounded-lg border text-xs font-semibold" style="background: color-mix(in srgb, var(--error) 14%, var(--card)); border-color: var(--error); color: var(--error);">⚠ Issue: ${room.warning}</div>` : ''}
+          <div class="grid grid-cols-3 gap-2 font-mono">
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Width</div>
+              <div class="font-bold">${fmtFt(room.w)}</div>
+            </div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Depth</div>
+              <div class="font-bold">${fmtFt(room.h)}</div>
+            </div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">Area</div>
+              <div class="font-bold">${area} sf</div>
+            </div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-semibold mb-0.5">Daylight &amp; Ventilation</div>
+            <div class="text-[var(--muted-foreground)]">${room.vent}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-semibold mb-0.5">Vastu &amp; Architectural Notes</div>
+            <div class="text-[var(--muted-foreground)]">${room.notes}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setPlanMode(mode) { state.mode = mode; state.selectedRoomId = null; render(); }
+    function setFloor(floor) { state.floor = floor; state.selectedRoomId = null; render(); }
+
+    function render() {
+      const btnVastu = document.getElementById("btn-vastu");
+      const btnBase  = document.getElementById("btn-baseline");
+      if (state.mode === "vastu") {
+        btnVastu.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]";
+        btnBase.className  = "px-3 py-1.5 rounded-md text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      } else {
+        btnBase.className  = "px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--error)] text-[var(--primary-foreground)]";
+        btnVastu.className = "px-3 py-1.5 rounded-md text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      }
+
+      document.querySelectorAll(".floor-tab").forEach(btn => {
+        const active = btn.dataset.floor === state.floor;
+        btn.className = active
+          ? "floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--primary)]"
+          : "floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)] hover:text-[var(--foreground)]";
+      });
+
+      const container = document.getElementById("svg-container");
+      const plan = PLANS[state.mode];
+
+      if (state.floor === "all") {
+        document.getElementById("floor-title").textContent = state.mode === "vastu" ? "All 4 Floors — Vastu-Compliant Blueprint" : "All 4 Floors — Initial Concept (Vastu Defects Highlighted)";
+        document.getElementById("floor-subtitle").textContent = "Complete vertical alignment across Ground, 1st, 2nd & 3rd Floors (click any room to inspect)";
+        document.getElementById("floor-height-badge").textContent = "Total Ht: ~42'-6\" + SW Tank";
+        const order = ["ground", "first", "second", "third"];
+        container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${order.map(fk => `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold">${plan.floors[fk].label}</span>
+              <button onclick="setFloor('${fk}')" class="text-xs font-semibold text-[var(--link)] hover:underline">Zoom In →</button>
+            </div>
+            ${buildFloorSVG(fk, true)}
+          </div>
+        `).join("")}</div>`;
+      } else {
+        const f = plan.floors[state.floor];
+        document.getElementById("floor-title").textContent = f.label;
+        document.getElementById("floor-subtitle").textContent = f.subtitle;
+        document.getElementById("floor-height-badge").textContent = `Floor Ht: ${f.height}`;
+        container.innerHTML = buildFloorSVG(state.floor, false);
+      }
+
+      document.getElementById("analysis-heading").textContent = state.mode === "vastu"
+        ? "Vastu Shastra Compliance Scorecard"
+        : "Vastu & Design Defects in Initial Concept";
+      document.getElementById("analysis-list").innerHTML = plan.highlights.map(item => `
+        <li class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <span class="inline-block px-1.5 py-0.5 rounded text-xs font-bold mb-1" style="background: color-mix(in srgb, ${item.isWarn ? 'var(--error)' : 'var(--success)'} 18%, var(--card)); color: ${item.isWarn ? 'var(--error)' : 'var(--success)'};">${item.tag}</span>
+          <div class="text-[var(--muted-foreground)]">${item.text}</div>
+        </li>
+      `).join("");
+
+      if (!state.selectedRoomId) {
+        document.getElementById("inspector-badge").textContent = "Select a room";
+        document.getElementById("inspector-content").innerHTML = `<p class="text-[var(--muted-foreground)]">Click any room on the floor plan to inspect exact dimensions, area, Vastu zone rating, and ventilation notes.</p>`;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
