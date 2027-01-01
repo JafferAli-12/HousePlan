@@ -13,6 +13,18 @@
  *    with 6-seater outdoor dining, hanging swing & Edison string lights, and Open-to-Sky NE Zen Garden Deck!
  */
 
+import {
+  addCupboard,
+  addCrockeryCupboard,
+  addCeilingFan,
+  addSplitAC,
+  addCurtains,
+  addWallArt,
+  addLamp,
+  addBathroomDetails,
+  addTableCenterpiece,
+} from '../interiorDecor.js';
+
 export function buildThirdFloor(THREE, helpers) {
   const group = new THREE.Group();
   group.name = 'thirdFloor';
@@ -215,53 +227,92 @@ export function buildThirdFloor(THREE, helpers) {
   }
 
   // =========================================================================
-  // 3. PENTHOUSE INTERIORS + SHADED BAR + SE WOODEN PERGOLA + NE ZEN GARDEN
+  // 3. PENTHOUSE INTERIORS WITH CUPBOARDS + SHADED BAR + SE PERGOLA + NE ZEN
   // =========================================================================
   // --- A. SW PENTHOUSE MASTER BEDROOM (X: 0..18.0, Z: 10.0..26.0 = 288 sq.ft.) ---
-  // Fluted walnut headboard along West Wall (X = 0.25, Z = 13.5..22.5)
-  box(0.25, yBase, 13.5, 0.2, 5.2, 9.0, M.flutedWood, { collide: false });
-  // Luxury King Bed facing East Terrace Garden Sliders!
-  box(0.45, yBase, 14.8, 7.0, 1.6, 6.6, M.fabricCream, { collide: true });
-  box(0.6, yBase + 1.6, 15.0, 6.7, 0.5, 6.2, M.ceramicWhite, { collide: false });
-  box(0.8, yBase + 2.1, 15.4, 1.3, 0.48, 2.6, M.fabricTaupe, { collide: false });
-  box(0.8, yBase + 2.1, 18.2, 1.3, 0.48, 2.6, M.fabricTaupe, { collide: false });
-  box(0.45, yBase + 1.1, 13.1, 1.6, 0.75, 1.5, M.darkWood, { collide: false });
-  box(0.45, yBase + 1.1, 21.6, 1.6, 0.75, 1.5, M.darkWood, { collide: false });
-  // Cozy Penthouse Reading Sofa & Accent Table near SE corner looking out over Grass Lawn
+  // Built-in 4-Door Luxury Penthouse Wardrobe Cupboard with Loft & Boutique Display (X: 0.35..8.75, Z: 10.22)
+  addCupboard(THREE, group, colliders, helpers, {
+    x: 0.35, y: yBase, z: 10.22, w: 8.4, d: 1.95, height: 9.4,
+    facing: 'south', doors: 4, bodyMat: M.darkWood, doorMat: M.wallWarm, loft: true, openNicheIdx: 1,
+  });
+  // Built-in Penthouse Coffee & Mini-Bar Glass Showcase Cupboard along North-East Penthouse wall (X: 13.0..16.8, Z: 10.22)
+  addCrockeryCupboard(THREE, group, colliders, helpers, {
+    x: 13.0, y: yBase, z: 10.22, w: 3.8, d: 1.3, facing: 'south',
+  });
+  // Fluted walnut headboard + Framed Wall Art along West Wall (X = 0.25, Z = 13.8..22.8)
+  box(0.25, yBase, 13.8, 0.2, 5.2, 9.0, M.flutedWood, { collide: false });
+  addWallArt(THREE, group, helpers, { x: 0.3, y: yBase + 6.4, z: 18.3, w: 3.6, h: 2.2, facing: 'east', accentHex: 0xd97706 });
+  // Plush area rug + Luxury King Bed facing East Terrace Garden Sliders!
+  box(0.5, yBase + 0.02, 13.6, 9.0, 0.06, 9.8, M.fabricTaupe, { collide: false });
+  box(0.45, yBase, 15.0, 7.0, 1.6, 6.6, M.fabricCream, { collide: true });
+  box(0.6, yBase + 1.6, 15.2, 6.7, 0.5, 6.2, M.ceramicWhite, { collide: false });
+  box(5.0, yBase + 2.1, 15.15, 2.3, 0.14, 6.3, M.fabricTaupe, { collide: false });
+  box(0.8, yBase + 2.1, 15.6, 1.3, 0.48, 2.6, M.fabricCream, { collide: false });
+  box(0.8, yBase + 2.1, 18.4, 1.3, 0.48, 2.6, M.fabricCream, { collide: false });
+  box(1.6, yBase + 2.15, 17.2, 0.65, 0.55, 1.6, M.terracotta, { collide: false });
+  box(0.45, yBase + 1.1, 13.3, 1.6, 0.75, 1.5, M.darkWood, { collide: false });
+  box(0.45, yBase + 1.1, 21.8, 1.6, 0.75, 1.5, M.darkWood, { collide: false });
+  addLamp(THREE, group, helpers, 1.15, yBase + 1.85, 14.0, { tall: false });
+  addLamp(THREE, group, helpers, 1.15, yBase + 1.85, 22.5, { tall: false });
+  // Cozy Penthouse Reading Sofa, Throw Pillows, Coffee Table Centerpiece & Brass Floor Lamp
   box(11.6, yBase, 21.2, 4.4, 1.45, 2.8, M.fabricTaupe, { collide: true });
   box(11.6, yBase + 1.45, 23.3, 4.4, 1.4, 0.7, M.fabricTaupe, { collide: true });
   box(12.6, yBase, 18.6, 2.2, 1.1, 1.6, M.oakWood, { collide: true });
-  // Walk-in Closet & NW Luxury Bath (stacked cleanly on NW plumbing stack!)
-  box(11.4, yBase, 2.9, 1.85, 8.8, 6.8, M.oakWood, { collide: true });
+  addTableCenterpiece(THREE, group, helpers, 13.7, yBase + 1.1, 19.4, { isDining: false });
+  addLamp(THREE, group, helpers, 16.5, yBase, 23.0, { tall: true });
+  addCeilingFan(THREE, group, helpers, 9.0, ceilY, 18.0, 2.5);
+  addSplitAC(THREE, group, helpers, { x: 10.8, y: yBase + 8.4, z: 10.24, facing: 'south' });
+  addCurtains(THREE, group, helpers, { x: 9.0, y: yBase, z: 26.0, width: 10.0, height: 8.8, axis: 'x', offset: -0.4 });
+  addCurtains(THREE, group, helpers, { x: 18.0, y: yBase, z: 20.0, width: 10.0, height: 8.8, axis: 'z', offset: 0.4 });
+
+  // Penthouse Walk-in Closet (Detailed 4-Door Hanging Wardrobe with Loft) & NW Luxury Bath with fittings!
+  addCupboard(THREE, group, colliders, helpers, {
+    x: 11.3, y: yBase, z: 2.8, w: 1.95, d: 6.9, height: 9.2,
+    facing: 'west', doors: 4, bodyMat: M.oakWood, doorMat: M.flutedWood, loft: true, openNicheIdx: 1,
+  });
   box(3.8, yBase, 2.8, 0.1, 7.6, 3.4, M.glass, { collide: true });
   box(0.4, yBase + 7.2, 4.5, 1.4, 0.12, 0.8, M.brushedSteel, { collide: false });
   box(1.2, yBase + 0.8, 8.0, 4.6, 2.0, 1.75, M.oakWood, { collide: true });
   box(1.15, yBase + 2.8, 7.95, 4.7, 0.12, 1.85, M.quartz, { collide: false });
   box(1.6, yBase + 3.6, 9.65, 3.8, 3.0, 0.08, M.mirror, { collide: false });
   box(0.4, yBase + 0.5, 6.6, 1.9, 1.25, 1.4, M.ceramicWhite, { collide: true });
+  addBathroomDetails(THREE, group, helpers, {
+    vanityX: 1.2, vanityY: yBase + 2.8, vanityZ: 8.0, vanityW: 4.6,
+    showerX: 0.35, showerZ: 3.9,
+    wcX: 0.32, wcZ: 6.95,
+  });
 
   // --- B. SHADED TERRACE BAR & ARRIVAL VERANDA (X: 18.0..30.5, Z: 10.0..13.5) ---
-  // Shaded horizontal veranda canopy (Y = 40.2)
   box(18.0, yBase + 8.1, 10.0, 12.5, 0.35, 3.8, M.darkWood, { collide: false });
-  // Compact outdoor bar counter + sink along Mumty South wall (X: 19.0..24.0, Z: 10.3..12.1)
+  // Outdoor bar counter with lower cabinet doors, sink, glassware & 3 bar stools
   box(19.0, yBase, 10.3, 5.0, 3.1, 1.8, M.travertine, { collide: true });
   box(18.95, yBase + 3.1, 10.25, 5.1, 0.14, 1.9, M.quartz, { collide: false });
   box(20.0, yBase + 3.2, 10.7, 1.4, 0.06, 1.0, M.brushedSteel, { collide: false });
+  // Bar faucet, ice bucket & cocktail glasses
+  box(20.7, yBase + 3.24, 10.45, 0.1, 0.85, 0.1, M.brushedSteel, { collide: false, castShadow: false });
+  const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 0.45, 10), M.brushedSteel);
+  bucket.position.set(22.6, yBase + 3.45, 11.1);
+  group.add(bucket);
+  for (const sx of [19.8, 21.5, 23.2]) {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 2.2, 8), M.darkMetal);
+    leg.position.set(sx, yBase + 1.1, 12.75);
+    group.add(leg);
+    const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.52, 0.22, 12), M.leatherBrown);
+    seat.position.set(sx, yBase + 2.25, 12.75);
+    group.add(seat);
+  }
 
   // --- C. EAST / SE SLATTED TEAK WOODEN PERGOLA, OUTDOOR DINING & SWING (X: 31.5..44.0, Z: 10.5..26.5) ---
   const pergH = 9.4;
-  // 4 Heavy Teak Pergola Posts
   for (const px of [31.8, 43.4]) {
     for (const pz of [11.2, 25.8]) {
       box(px, yBase, pz, 0.5, pergH, 0.5, M.darkWood, { collide: true });
     }
   }
-  // Main perimeter pergola beams
   box(31.5, yBase + pergH - 0.5, 11.1, 12.6, 0.55, 0.65, M.darkWood, { collide: false });
   box(31.5, yBase + pergH - 0.5, 25.7, 12.6, 0.55, 0.65, M.darkWood, { collide: false });
   box(31.7, yBase + pergH - 0.5, 11.1, 0.65, 0.55, 15.2, M.darkWood, { collide: false });
   box(43.3, yBase + pergH - 0.5, 11.1, 0.65, 0.55, 15.2, M.darkWood, { collide: false });
-  // Overhead slatted wooden rafters + warm glowing Edison string light bulbs
   for (let rz = 12.0; rz <= 25.0; rz += 1.3) {
     box(31.5, yBase + pergH, rz, 12.6, 0.35, 0.25, M.oakWood, { collide: false });
   }
@@ -272,19 +323,21 @@ export function buildThirdFloor(THREE, helpers) {
       group.add(bulb);
     }
   }
-  // 6-Seater Outdoor Teak Dining Table (X: 34.8..40.8, Z: 13.5..17.0)
+  // 6-Seater Outdoor Teak Dining Table with Tableware Centerpiece & Warm Lanterns
   box(34.8, yBase + 2.45, 13.5, 6.0, 0.16, 3.3, M.oakWood, { collide: true });
   box(35.3, yBase, 13.8, 0.32, 2.45, 2.7, M.darkWood, { collide: false });
   box(40.0, yBase, 13.8, 0.32, 2.45, 2.7, M.darkWood, { collide: false });
+  addTableCenterpiece(THREE, group, helpers, 37.8, yBase + 2.61, 15.15, { isDining: true });
   for (const cx of [35.4, 37.3, 39.2]) {
     box(cx, yBase, 12.2, 1.3, 1.5, 1.25, M.fabricCream, { collide: false });
     box(cx, yBase, 17.0, 1.3, 1.5, 1.25, M.fabricCream, { collide: false });
   }
-  // Hanging Wooden Porch Swing on South side of Pergola (X: 35.0..40.6, Z: 21.5..24.2)
+  // Hanging Wooden Porch Swing with Cushions & Throw Pillows
   box(35.2, yBase + 1.5, 21.8, 5.2, 0.25, 2.4, M.darkWood, { collide: true });
   box(35.4, yBase + 1.75, 22.0, 4.8, 0.45, 2.0, M.fabricCream, { collide: false });
   box(35.2, yBase + 1.75, 23.95, 5.2, 1.7, 0.25, M.darkWood, { collide: false });
-  // Brass suspension chains up to pergola beam
+  box(35.8, yBase + 2.2, 23.1, 1.1, 1.0, 0.45, M.terracotta, { collide: false, castShadow: false });
+  box(38.8, yBase + 2.2, 23.1, 1.1, 1.0, 0.45, M.brass, { collide: false, castShadow: false });
   for (const sx of [35.4, 40.2]) {
     for (const sz of [22.0, 24.0]) {
       box(sx, yBase + 1.75, sz, 0.06, pergH - 2.1, 0.06, M.brass, { collide: false });

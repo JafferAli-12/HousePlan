@@ -13,6 +13,15 @@
  *    leading straight to the Locked Main Door + two unobstructed 7'-9" x 17'-6" SUV bays + NE Sump & 2-Wheeler Bay.
  */
 
+import {
+  addCupboard,
+  addBookcaseCupboard,
+  addShoeCupboard,
+  addCeilingFan,
+  addSplitAC,
+  addWallArt,
+} from '../interiorDecor.js';
+
 export function buildGroundFloor(THREE, helpers) {
   const group = new THREE.Group();
   group.name = 'groundFloor';
@@ -200,12 +209,12 @@ export function buildGroundFloor(THREE, helpers) {
   });
 
   // =========================================================================
-  // 3. INTERIORS: LOCKED FOYER, SHOPS, 2 SUVs, NE SUMP & LIGHTING
+  // 3. INTERIORS: LOCKED FOYER, SHOPS WITH CUPBOARDS, 2 SUVs, NE SUMP & LIGHTING
   // =========================================================================
-  // Locked Entry Foyer console & mirror along North wall (Z = 2.8, X = 25.5..29.5)
-  box(25.8, yBase, 2.8, 3.4, 2.4, 1.0, M.oakWood, { collide: true });
-  box(25.75, yBase + 2.4, 2.78, 3.5, 0.1, 1.08, M.quartz, { collide: false });
-  box(26.4, yBase + 3.2, 2.76, 2.2, 3.2, 0.08, M.mirror, { collide: false });
+  // Locked Entry Foyer Shoe Cupboard, Mirror & Artwork along North wall (Z = 2.75, X = 25.6..29.2)
+  addShoeCupboard(THREE, group, colliders, helpers, { x: 25.6, y: yBase, z: 2.75, w: 3.6, d: 1.1 });
+  box(26.3, yBase + 3.4, 2.74, 2.2, 3.2, 0.08, M.mirror, { collide: false });
+  helpers.addPlant(group, 25.05, yBase, 3.3, 0.65);
 
   // Pedestrian walkway wall planters & warm brass sconces
   for (const wz of [13.5, 18.0, 22.5]) {
@@ -214,13 +223,39 @@ export function buildGroundFloor(THREE, helpers) {
     box(25.08, yBase + 5.72, wz - 0.08, 0.1, 0.82, 0.16, M.warmGlow, { collide: false });
   }
 
-  // Shop 1 Retail Boutique Counter & Display Shelving
-  box(1.2, yBase, 14.5, 7.2, 3.0, 2.0, M.oakWood, { collide: true });
-  box(1.15, yBase + 3.0, 14.45, 7.3, 0.12, 2.1, M.quartz, { collide: false });
-  box(0.35, yBase, 11.2, 0.9, 7.5, 11.0, M.flutedWood, { collide: true });
-  // Shop 2 Studio Desk & Shelving
-  box(15.2, yBase, 15.0, 6.2, 2.8, 2.0, M.darkWood, { collide: true });
-  box(22.8, yBase, 11.5, 1.0, 7.5, 10.5, M.oakWood, { collide: true });
+  // Shop 1 Retail Boutique Counter, Glass Display, Espresso Machine & Full-Height Cupboards
+  box(1.8, yBase, 15.0, 7.0, 3.0, 2.0, M.oakWood, { collide: true });
+  box(1.75, yBase + 3.0, 14.95, 7.1, 0.12, 2.1, M.quartz, { collide: false });
+  // Glass pastry/display showcase + POS terminal + coffee machine on Shop 1 counter
+  box(2.1, yBase + 3.12, 15.2, 2.4, 1.35, 1.4, M.glass, { collide: false, castShadow: false });
+  box(5.0, yBase + 3.12, 15.4, 1.1, 1.0, 0.9, M.darkMetal, { collide: false }); // POS register
+  box(6.6, yBase + 3.12, 15.3, 1.6, 1.3, 1.2, M.brushedSteel, { collide: false }); // Espresso machine
+  // Full-height 5-door Retail Storage & Showcase Cupboard along West wall (X: 0.3..1.7, Z: 11.0..23.2)
+  addCupboard(THREE, group, colliders, helpers, {
+    x: 0.3, y: yBase, z: 11.0, w: 1.4, d: 12.2, height: 9.2,
+    facing: 'east', doors: 5, bodyMat: M.oakWood, doorMat: M.wallWarm, loft: true, openNicheIdx: 2,
+  });
+  addCeilingFan(THREE, group, helpers, 7.2, ceilY, 18.0, 2.2);
+  addSplitAC(THREE, group, helpers, { x: 13.25, y: yBase + 8.5, z: 17.5, facing: 'west' });
+  addWallArt(THREE, group, helpers, { x: 13.25, y: yBase + 5.2, z: 18.0, w: 3.4, h: 2.2, facing: 'west', accentHex: 0xb45309 });
+
+  // Shop 2 Design Studio Desk, Monitors & Floor-to-Ceiling File Cupboards
+  box(15.2, yBase, 15.2, 5.8, 2.8, 2.2, M.darkWood, { collide: true });
+  box(15.15, yBase + 2.8, 15.15, 5.9, 0.12, 2.3, M.quartz, { collide: false });
+  // Dual monitors on studio desk
+  box(16.4, yBase + 2.95, 15.9, 1.5, 1.0, 0.1, M.darkMetal, { collide: false });
+  box(18.1, yBase + 2.95, 15.9, 1.5, 1.0, 0.1, M.darkMetal, { collide: false });
+  // Visitor chairs in front of studio desk
+  box(16.2, yBase, 18.2, 1.5, 1.5, 1.5, M.fabricTaupe, { collide: false });
+  box(18.6, yBase, 18.2, 1.5, 1.5, 1.5, M.fabricTaupe, { collide: false });
+  // Floor-to-ceiling Bookcase + Closed Storage Cupboard along East wall (X: 22.5..24.0)
+  addBookcaseCupboard(THREE, group, colliders, helpers, { x: 22.6, y: yBase, z: 11.2, w: 1.4, d: 5.2, height: 8.8, facing: 'west' });
+  addCupboard(THREE, group, colliders, helpers, {
+    x: 22.5, y: yBase, z: 16.6, w: 1.5, d: 6.2, height: 8.8,
+    facing: 'west', doors: 3, bodyMat: M.darkWood, doorMat: M.oakWood, loft: true,
+  });
+  addCeilingFan(THREE, group, helpers, 18.8, ceilY, 18.0, 2.1);
+  addSplitAC(THREE, group, helpers, { x: 13.75, y: yBase + 8.5, z: 17.5, facing: 'east' });
 
   // Shop WC fixtures (NW corner)
   box(0.8, yBase, 3.2, 1.5, 1.5, 2.2, M.ceramicWhite, { collide: true });

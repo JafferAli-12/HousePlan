@@ -13,6 +13,19 @@
  *    Private 9'-0"x6'-0" Sunlit NE Study Alcove overlooking the 2'-6" North Ventilation Passage!
  */
 
+import {
+  addCupboard,
+  addBookcaseCupboard,
+  addShoeCupboard,
+  addCeilingFan,
+  addSplitAC,
+  addCurtains,
+  addWallArt,
+  addLamp,
+  addBathroomDetails,
+  addTableCenterpiece,
+} from '../interiorDecor.js';
+
 export function buildSecondFloor(THREE, helpers) {
   const group = new THREE.Group();
   group.name = 'secondFloor';
@@ -194,72 +207,147 @@ export function buildSecondFloor(THREE, helpers) {
   box(30.42, yBase, 26.05, 0.16, 6.2, 2.75, M.tintedGlass, { collide: true });
 
   // =========================================================================
-  // 3. SPACIOUS 2F INTERIORS
+  // 3. SPACIOUS 2F INTERIORS WITH REALISTIC CUPBOARDS & HOME ITEMS
   // =========================================================================
+  // Enclosed 2F Foyer Console Cupboard & Wall Art
+  addShoeCupboard(THREE, group, colliders, helpers, { x: 25.6, y: yBase, z: 2.75, w: 3.6, d: 1.1 });
+  addWallArt(THREE, group, helpers, { x: 27.4, y: yBase + 5.2, z: 2.76, w: 2.8, h: 2.2, facing: 'south', accentHex: 0x3b6e5c });
+
   // --- A. 17'-0" WIDE CENTRAL FAMILY LOUNGE (X: 13.5..30.5, Z: 10.0..26.0 = 272 sq.ft.) ---
-  // Fluted walnut feature panel along North wall (X: 15.2..23.6, Z = 10.22)
+  // Fluted walnut feature panel + Framed Wall Art along North wall
   box(15.2, yBase, 10.22, 8.4, 9.2, 0.18, M.flutedWood, { collide: false });
-  // Plush Warm Taupe L-Shaped Lounge Sofa facing South Balcony (X: 15.6..24.4, Z: 12.2..16.2)
+  addWallArt(THREE, group, helpers, { x: 19.4, y: yBase + 5.4, z: 10.42, w: 4.0, h: 2.6, facing: 'south', accentHex: 0xd97706 });
+  // Built-in Lounge Bookcase & Linen Cupboard along East wall (X: 29.0..30.25, Z: 11.2..17.2)
+  addBookcaseCupboard(THREE, group, colliders, helpers, { x: 29.05, y: yBase, z: 11.2, w: 1.2, d: 5.8, height: 8.6, facing: 'west' });
+  // Plush Warm Taupe L-Shaped Lounge Sofa with Accent Pillows & Floor Lamp
   box(15.4, yBase + 0.02, 13.8, 9.4, 0.06, 7.6, M.fabricCream, { collide: false });
   box(15.8, yBase, 12.5, 8.6, 1.45, 3.0, M.fabricTaupe, { collide: true });
   box(15.8, yBase + 1.45, 12.5, 8.6, 1.45, 0.7, M.fabricTaupe, { collide: true });
-  // Chaise extension on right side (X: 21.4..24.4, Z: 15.5..18.5)
   box(21.4, yBase, 15.5, 3.0, 1.45, 3.0, M.fabricTaupe, { collide: true });
-  // Low walnut coffee table (X: 17.5..20.5, Z: 17.0..19.5)
+  const loungePillowHex = [0xc26d4a, 0x3b6e5c, 0xd4a348, 0x3b5978];
+  [17.0, 19.0, 21.0, 23.0].forEach((px, idx) => {
+    const pMat = new THREE.MeshStandardMaterial({ color: loungePillowHex[idx], roughness: 0.85 });
+    const p = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.0, 0.42), pMat);
+    p.position.set(px, yBase + 1.95, 13.5);
+    p.rotation.x = -0.22;
+    group.add(p);
+  });
+  addLamp(THREE, group, helpers, 25.4, yBase, 13.6, { tall: true });
+  // Low walnut coffee table with centerpiece tray, vase & books
   box(17.5, yBase, 17.0, 3.2, 1.2, 2.2, M.darkWood, { collide: true });
-  // Sleek Media Console on West wall (X = 13.8, Z = 13.0..19.0)
+  addTableCenterpiece(THREE, group, helpers, 19.1, yBase + 1.2, 18.1, { isDining: false });
+  // Sleek Media Console + Wall TV on West wall (X = 13.8, Z = 13.2..19.0)
   box(13.8, yBase + 0.6, 13.2, 1.35, 1.2, 5.8, M.oakWood, { collide: true });
+  box(13.78, yBase + 3.0, 14.1, 0.14, 2.6, 4.2, M.darkMetal, { collide: false });
+  addCeilingFan(THREE, group, helpers, 22.0, ceilY, 18.0, 2.4);
+  addSplitAC(THREE, group, helpers, { x: 19.4, y: yBase + 8.4, z: 10.24, facing: 'south' });
+  addCurtains(THREE, group, helpers, { x: 22.0, y: yBase, z: 26.0, width: 11.0, height: 8.8, axis: 'x', offset: -0.4 });
+  helpers.addPlant(group, 29.0, yBase, 18.4, 0.82);
 
-  // --- B. COUPLE SUITE A — SW MASTER 2 (X: 0..13.5, Z: 10.0..26.0 = 216 sq.ft.) ---
-  box(0.25, yBase, 14.0, 0.2, 4.4, 8.2, M.flutedWood, { collide: false });
-  box(0.45, yBase, 15.0, 6.75, 1.55, 6.2, M.fabricTaupe, { collide: true });
-  box(0.6, yBase + 1.55, 15.2, 6.45, 0.45, 5.8, M.ceramicWhite, { collide: false });
-  box(0.75, yBase + 2.0, 15.6, 1.2, 0.45, 2.4, M.fabricCream, { collide: false });
-  box(0.75, yBase + 2.0, 18.2, 1.2, 0.45, 2.4, M.fabricCream, { collide: false });
-  box(0.45, yBase + 1.1, 13.4, 1.5, 0.75, 1.4, M.darkWood, { collide: false });
-  box(0.45, yBase + 1.1, 21.4, 1.5, 0.75, 1.4, M.darkWood, { collide: false });
+  // --- B. COUPLE SUITE A — SW MASTER 2 WITH BUILT-IN CUPBOARD & WALK-IN WARDROBE ---
+  // Built-in 4-Door Full-Height Bedroom Cupboard with Loft along North wall (X: 0.35..8.55, Z: 10.22)
+  addCupboard(THREE, group, colliders, helpers, {
+    x: 0.35, y: yBase, z: 10.22, w: 8.2, d: 1.95, height: 9.4,
+    facing: 'south', doors: 4, bodyMat: M.darkWood, doorMat: M.wallWarm, loft: true, openNicheIdx: 1,
+  });
+  box(0.25, yBase, 14.4, 0.2, 4.4, 8.2, M.flutedWood, { collide: false });
+  addWallArt(THREE, group, helpers, { x: 0.3, y: yBase + 6.2, z: 18.5, w: 3.4, h: 2.2, facing: 'east', accentHex: 0xb45309 });
+  box(0.5, yBase + 0.02, 13.6, 8.6, 0.06, 9.6, M.fabricCream, { collide: false });
+  box(0.45, yBase, 15.2, 6.75, 1.55, 6.2, M.fabricTaupe, { collide: true });
+  box(0.6, yBase + 1.55, 15.4, 6.45, 0.45, 5.8, M.ceramicWhite, { collide: false });
+  box(4.8, yBase + 2.0, 15.35, 2.2, 0.14, 5.9, M.fabricGrey, { collide: false });
+  box(0.75, yBase + 2.0, 15.8, 1.2, 0.48, 2.4, M.fabricCream, { collide: false });
+  box(0.75, yBase + 2.0, 18.4, 1.2, 0.48, 2.4, M.fabricCream, { collide: false });
+  box(1.5, yBase + 2.05, 17.2, 0.65, 0.55, 1.6, M.brass, { collide: false });
+  box(0.45, yBase + 1.1, 13.6, 1.5, 0.75, 1.4, M.darkWood, { collide: false });
+  box(0.45, yBase + 1.1, 21.6, 1.5, 0.75, 1.4, M.darkWood, { collide: false });
+  addLamp(THREE, group, helpers, 1.1, yBase + 1.85, 14.3, { tall: false });
+  addLamp(THREE, group, helpers, 1.1, yBase + 1.85, 22.3, { tall: false });
   box(12.0, yBase, 14.8, 1.3, 1.8, 5.6, M.oakWood, { collide: true });
   box(13.15, yBase + 3.0, 15.6, 0.14, 2.6, 4.2, M.darkMetal, { collide: false });
-  // Walk-in Closet 2 & NW Master Bath 2 (stacked directly above 1F!)
-  box(11.4, yBase, 2.9, 1.85, 8.8, 6.8, M.oakWood, { collide: true });
+  addCeilingFan(THREE, group, helpers, 6.8, ceilY, 18.3, 2.25);
+  addSplitAC(THREE, group, helpers, { x: 13.25, y: yBase + 8.4, z: 17.6, facing: 'west' });
+  addCurtains(THREE, group, helpers, { x: 6.5, y: yBase, z: 26.0, width: 8.0, height: 8.6, axis: 'x', offset: -0.4 });
+  helpers.addPlant(group, 1.4, yBase, 24.4, 0.78);
+
+  // Walk-in Closet 2 (4-Door Hanging Wardrobe with Loft) & NW Master Bath 2 with realistic fixtures
+  addCupboard(THREE, group, colliders, helpers, {
+    x: 11.3, y: yBase, z: 2.8, w: 1.95, d: 6.9, height: 9.2,
+    facing: 'west', doors: 4, bodyMat: M.oakWood, doorMat: M.flutedWood, loft: true, openNicheIdx: 2,
+  });
   box(3.8, yBase, 2.8, 0.1, 7.6, 3.4, M.glass, { collide: true });
   box(0.4, yBase + 7.2, 4.5, 1.4, 0.12, 0.8, M.brushedSteel, { collide: false });
   box(1.2, yBase + 0.8, 8.0, 4.6, 2.0, 1.75, M.oakWood, { collide: true });
   box(1.15, yBase + 2.8, 7.95, 4.7, 0.12, 1.85, M.quartz, { collide: false });
   box(1.6, yBase + 3.6, 9.65, 3.8, 3.0, 0.08, M.mirror, { collide: false });
   box(0.4, yBase + 0.5, 6.6, 1.9, 1.25, 1.4, M.ceramicWhite, { collide: true });
+  addBathroomDetails(THREE, group, helpers, {
+    vanityX: 1.2, vanityY: yBase + 2.8, vanityZ: 8.0, vanityW: 4.6,
+    showerX: 0.35, showerZ: 3.9,
+    wcX: 0.32, wcZ: 6.95,
+  });
 
-  // --- C. COUPLE SUITE B — SE/EAST MASTER 3 (X: 30.5..45.0, Z: 14.0..26.0 = 174 sq.ft. + Dressing + Bath + NE Study = 308 sq.ft.!) ---
-  // Headboard along East wall (X = 44.55, Z = 15.5..23.5) with wide 6'-6" open floor clearance West of bed!
-  box(44.52, yBase, 15.5, 0.2, 4.4, 8.0, M.flutedWood, { collide: false });
-  box(37.8, yBase, 16.4, 6.72, 1.55, 6.2, M.fabricGrey, { collide: true });
-  box(37.95, yBase + 1.55, 16.6, 6.4, 0.45, 5.8, M.ceramicWhite, { collide: false });
-  box(43.0, yBase + 2.0, 17.0, 1.2, 0.45, 2.4, M.fabricCream, { collide: false });
-  box(43.0, yBase + 2.0, 19.6, 1.2, 0.45, 2.4, M.fabricCream, { collide: false });
-  box(43.0, yBase + 1.1, 14.8, 1.5, 0.75, 1.4, M.darkWood, { collide: false });
-  box(43.0, yBase + 1.1, 22.8, 1.5, 0.75, 1.4, M.darkWood, { collide: false });
+  // --- C. COUPLE SUITE B — SE/EAST MASTER 3 WITH BUILT-IN CUPBOARD, DRESSING, BATH & STUDY ---
+  // Built-in 4-Door Full-Height Bedroom Cupboard with Loft along North wall of Bed 3 (X: 36.2..44.4, Z: 14.22)
+  addCupboard(THREE, group, colliders, helpers, {
+    x: 36.2, y: yBase, z: 14.22, w: 8.2, d: 1.85, height: 9.4,
+    facing: 'south', doors: 4, bodyMat: M.oakWood, doorMat: M.wallWarm, loft: true, openNicheIdx: 1,
+  });
+  // Headboard + Art along East wall (X = 44.52, Z = 16.4..24.4) with wide open floor clearance West of bed!
+  box(44.52, yBase, 16.4, 0.2, 4.4, 8.0, M.flutedWood, { collide: false });
+  addWallArt(THREE, group, helpers, { x: 44.45, y: yBase + 6.2, z: 20.4, w: 3.4, h: 2.2, facing: 'west', accentHex: 0x1d4ed8 });
+  box(36.2, yBase + 0.02, 16.2, 8.2, 0.06, 8.4, M.fabricCream, { collide: false });
+  box(37.8, yBase, 17.2, 6.72, 1.55, 6.2, M.fabricGrey, { collide: true });
+  box(37.95, yBase + 1.55, 17.4, 6.4, 0.45, 5.8, M.ceramicWhite, { collide: false });
+  box(38.0, yBase + 2.0, 17.35, 2.2, 0.14, 5.9, M.fabricTaupe, { collide: false });
+  box(43.0, yBase + 2.0, 17.8, 1.2, 0.48, 2.4, M.fabricCream, { collide: false });
+  box(43.0, yBase + 2.0, 20.4, 1.2, 0.48, 2.4, M.fabricCream, { collide: false });
+  box(43.0, yBase + 1.1, 16.1, 1.4, 0.75, 1.0, M.darkWood, { collide: false });
+  box(43.0, yBase + 1.1, 23.6, 1.4, 0.75, 1.2, M.darkWood, { collide: false });
+  addLamp(THREE, group, helpers, 43.6, yBase + 1.85, 16.6, { tall: false });
+  addLamp(THREE, group, helpers, 43.6, yBase + 1.85, 24.2, { tall: false });
   // Sleek TV & console on West wall (clear of South entry door Z: 21.1..24.5)
   box(30.8, yBase, 15.2, 1.3, 1.8, 5.2, M.oakWood, { collide: true });
   box(30.72, yBase + 3.0, 15.8, 0.14, 2.6, 4.0, M.darkMetal, { collide: false });
+  addCeilingFan(THREE, group, helpers, 37.8, ceilY, 20.2, 2.2);
+  addSplitAC(THREE, group, helpers, { x: 30.76, y: yBase + 8.4, z: 17.8, facing: 'east' });
+  addCurtains(THREE, group, helpers, { x: 37.75, y: yBase, z: 26.0, width: 8.5, height: 8.6, axis: 'x', offset: -0.4 });
 
-  // Walk-in Dressing 3 (X: 30.5..39.0, Z: 8.5..14.0): Full oak wardrobe along West wall (X: 30.8..32.6, Z: 8.8..13.5)
-  box(30.8, yBase, 8.8, 1.8, 8.8, 4.7, M.oakWood, { collide: true });
+  // Walk-in Dressing 3 (X: 30.5..39.0, Z: 8.5..14.0): Detailed 3-Door Hanging Wardrobe with Loft along West wall!
+  addCupboard(THREE, group, colliders, helpers, {
+    x: 30.75, y: yBase, z: 8.8, w: 1.9, d: 4.8, height: 9.2,
+    facing: 'east', doors: 3, bodyMat: M.oakWood, doorMat: M.flutedWood, loft: true, openNicheIdx: 1,
+  });
 
-  // En-Suite Master Bath 3 (X: 39.0..45.0, Z: 8.5..14.0 = 33 sq.ft.)
-  box(42.2, yBase, 8.8, 0.1, 7.6, 2.8, M.glass, { collide: true }); // Glass shower screen
+  // En-Suite Master Bath 3 (X: 39.0..45.0, Z: 8.5..14.0) with realistic bathroom fittings
+  box(42.2, yBase, 8.8, 0.1, 7.6, 2.8, M.glass, { collide: true });
   box(43.4, yBase + 7.2, 10.0, 1.1, 0.12, 0.7, M.brushedSteel, { collide: false });
   box(40.2, yBase + 0.8, 12.2, 3.8, 2.0, 1.55, M.oakWood, { collide: true });
   box(40.15, yBase + 2.8, 12.15, 3.9, 0.12, 1.65, M.quartz, { collide: false });
   box(40.6, yBase + 3.6, 13.72, 3.0, 2.8, 0.08, M.mirror, { collide: false });
   box(39.4, yBase + 0.5, 9.0, 1.8, 1.25, 1.35, M.ceramicWhite, { collide: true });
+  addBathroomDetails(THREE, group, helpers, {
+    vanityX: 40.2, vanityY: yBase + 2.8, vanityZ: 12.2, vanityW: 3.8,
+    showerX: 44.3, showerZ: 9.5,
+    wcX: 39.25, wcZ: 9.4,
+  });
 
-  // NE Sunlit Study & Reading Alcove (X: 36.0..45.0, Z: 2.5..8.5 = 54 sq.ft., facing North daylight window!)
-  box(38.2, yBase + 2.4, 3.1, 5.4, 0.14, 2.0, M.oakWood, { collide: true });
-  box(38.4, yBase, 3.2, 0.35, 2.4, 1.8, M.darkMetal, { collide: false });
-  box(43.0, yBase, 3.2, 0.35, 2.4, 1.8, M.darkMetal, { collide: false });
-  // Ergonomic study chair & East wall walnut bookshelf
-  box(40.2, yBase, 5.3, 1.6, 1.5, 1.6, M.leatherBrown, { collide: false });
-  box(43.6, yBase, 4.8, 1.1, 7.6, 3.4, M.darkWood, { collide: true });
+  // NE Sunlit Study & Reading Alcove (X: 36.0..45.0, Z: 2.5..8.5) — Bookcase Cupboard + Laptop + Desk Lamp!
+  box(38.0, yBase + 2.4, 3.0, 5.2, 0.14, 2.0, M.oakWood, { collide: true });
+  box(38.2, yBase, 3.1, 0.35, 2.4, 1.8, M.darkMetal, { collide: false });
+  box(42.6, yBase, 3.1, 0.35, 2.4, 1.8, M.darkMetal, { collide: false });
+  // Laptop (base + angled glowing screen), desk lamp & mug on study desk!
+  box(40.1, yBase + 2.54, 3.7, 1.25, 0.06, 0.85, M.brushedSteel, { collide: false, castShadow: false });
+  const lapScreen = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.85, 0.05), M.darkMetal);
+  lapScreen.position.set(40.72, yBase + 2.95, 3.3);
+  lapScreen.rotation.x = -0.18;
+  group.add(lapScreen);
+  addLamp(THREE, group, helpers, 38.7, yBase + 2.54, 3.6, { tall: false });
+  box(40.2, yBase, 5.3, 1.6, 1.5, 1.6, M.leatherBrown, { collide: false }); // Swivel study chair
+  // Full-height Bookcase Cupboard packed with colorful books along East wall
+  addBookcaseCupboard(THREE, group, colliders, helpers, { x: 43.5, y: yBase, z: 4.4, w: 1.15, d: 3.8, height: 8.2, facing: 'west' });
+  addCeilingFan(THREE, group, helpers, 40.5, ceilY, 5.5, 1.8);
+  helpers.addPlant(group, 36.9, yBase, 3.4, 0.72);
 
   // Balcony planters
   helpers.addPlant(group, 1.5, yBase, 27.6, 0.82);
