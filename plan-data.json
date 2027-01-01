@@ -1,32 +1,33 @@
 {
   "project": {
-    "name": "45x26 V2 Spacious & Private Vastu 4-Floor Residence",
-    "version": "2.0",
-    "floorNumberingNote": "Floor 1 = Ground, Floor 2 = 1st Floor (Living), Floor 3 = 2nd Floor (2 Couples Suites), Floor 4 = 3rd Floor (Penthouse & Grass Terrace)",
-    "v2Fixes": [
-      "100% solid full-height masonry wall at X=26'-0\" separating Shops from Car Parking (zero connecting doors/glass).",
-      "Wide luggage-friendly Stair & Lift Lobby (5'-0\" to 6'-0\" deep clear landing in front of BOTH Lift & Clockwise Stairs).",
-      "Dedicated 4'-6\" wide lockable Main Entrance Double Door on Floor 2 (1st Floor) separating Lift/Stair Lobby from Living Hall.",
-      "Removed common bathrooms on Floor 2 and Floor 3 — every bedroom has a true direct en-suite attached bathroom.",
-      "Removed duplicate breakfast island/2nd dining table in Kitchen — ONE spacious 6-seater Dining Table + sleek L-shaped SE Open Kitchen.",
-      "Bedroom 1 door relocated away from stairs with privacy wardrobe screen — bed is never visible from stairs or main door.",
-      "Floor 3 bedrooms separated to OPPOSITE wings (SW Left vs East/SE Right) with a 15'-0\" wide Central Family Lounge buffer between couples.",
-      "Floor 4 upgraded to a proper spacious 17'-6\" x 15'-0\" (262 sq.ft.) Penthouse Master Bedroom Suite with full walls, king bed, sofa, wardrobe & NW attached bath."
+    "name": "45x26 V3 Spacious, Ventilated & 3-Layer Secure Vastu 4-Floor Residence",
+    "version": "3.0",
+    "floorNumberingNote": "Floor 1 = Ground, Floor 2 = 1st Floor (Living & Kitchen), Floor 3 = 2nd Floor (2 Separated Couple Suites), Floor 4 = 3rd Floor (Penthouse & Grass Terrace)",
+    "v3Upgrades": [
+      "Full-length 45'-0\" x 2'-6\" North Rear Open-to-Sky Ventilation Passage (Y=0..2.5) eliminating both cramped OTS shafts and bringing true N-S cross-ventilation to every floor.",
+      "3'-0\" outward cantilevered front balconies (Y=26..29) on Floors 2, 3, and 4 preserving a full 23'-6\" unbroken indoor depth (+3'-6\" deeper than V2!).",
+      "Zero-protrusion compact vertical core strictly inside Y=2.5..10.0: 6'-0\" x 7'-6\" Foyer centered BETWEEN Clockwise Staircase (Left, opening East) and MRL Lift (Right, opening West).",
+      "3-Layer Security Main Doors: Ground Floor Lockable Main Security Door at Y=10'-0\" seals BOTH Lift & Staircase inside away from Parking, plus dedicated Lockable Main Entrance Double Doors on 1F, 2F, and 3F so nobody stepping off the lift ever enters a hall or room directly.",
+      "100% solid 9\" masonry wall at X=24'-6\" separating Shop 2 from Residential 2-Car Parking & 5'-0\" Private Entry Walkway.",
+      "1F Grand Living Hall expanded +40% to 17'-0\" x 16'-0\" (272 sq.ft., +5'-6\" deeper than V2) flowing openly into 14'-6\" x 7'-6\" Dining and 14'-6\" x 10'-0\" SE Open Kitchen (31'-6\" x 16'-0\" Great Room).",
+      "2F Couple Suite A (SW, 318 sq.ft.) and Couple Suite B (SE/East, 308 sq.ft., +2'-0\" deeper bedroom + private NE sunlit study) separated by a 17'-0\" wide Central Family Lounge acoustic buffer.",
+      "3F Penthouse Master Suite expanded to 18'-0\" x 16'-0\" (288 sq.ft.) + NW Luxury Bath & Walk-in Closet + Elevated 2,500L SW Roof Tank + Grass Lawn, SE Wooden Pergola & NE Zen Garden."
     ],
     "vastu": {
       "enabled": true,
       "facing": "South-Facing Plot (Standing on 45 ft Road looking at house: Right = East, Left = West, Rear = North)",
       "compass": {
         "frontRoad": "South",
-        "rearNeighbor": "North",
+        "rearVentilationSetback": "North (2'-6\" Open-to-Sky Passage along full 45' width)",
         "rightNeighbor": "East",
         "leftNeighbor": "West"
       },
       "entryGatePada": "South-East / East Side (S3-S4 Uchcha Pada — Right side when viewing from road)",
+      "mainDoorSecurity": "3-Layer: SE Street Gate -> Ground Locked Main Security Door (enclosing Lift & Stairs) -> Per-Floor Lockable Main Doors (1F/2F/3F)",
       "staircaseDirection": "Clockwise ascent (West -> North -> East)",
       "overheadTankZone": "South-West (above Floor 4 Penthouse roof — heaviest & tallest corner)",
       "undergroundSumpZone": "North-East (Ishanya — rear of East parking)",
-      "poojaZone": "North-East (Ishanya)",
+      "poojaZone": "North-East (Ishanya — pure daylight from North 2'-6\" setback)",
       "kitchenZone": "South-East (Agni — cooking hob along East wall, cook faces East)",
       "masterBedroomZone": "South-West (Nairutya)",
       "zeroToiletsInNE": true
@@ -37,7 +38,9 @@
       "areaSqFt": 1170,
       "roadEdge": "south",
       "roadWidthEdgeFt": 45,
-      "enclosedSides": ["west", "east", "north"],
+      "northVentilationSetbackFt": 2.5,
+      "cantileverBalconyDepthFt": 3.0,
+      "indoorDepthFt": 23.5,
       "units": "feet"
     },
     "structure": {
@@ -47,379 +50,375 @@
         "first": 10.5,
         "second": 10.5,
         "third": 10.5,
-        "mumty": 8.0
+        "mumty": 8.5
       },
-      "columnGridX": [0, 13.0, 26.0, 33.0, 45.0],
-      "columnGridY": [0, 7.5, 22.5],
-      "cantileverBalconyDepthFt": 3.5,
+      "columnGridX": [0.4, 13.5, 24.5, 30.5, 36.0, 44.6],
+      "columnGridY": [2.6, 10.0, 25.6],
       "columns": [
-        { "x": 0.4, "y": 0.4 },
-        { "x": 14.0, "y": 0.4 },
-        { "x": 26.5, "y": 0.4 },
-        { "x": 33.0, "y": 0.4 },
-        { "x": 44.6, "y": 0.4 },
-        { "x": 0.4, "y": 7.5 },
-        { "x": 14.0, "y": 7.5 },
-        { "x": 26.5, "y": 7.5 },
-        { "x": 33.0, "y": 6.5 },
-        { "x": 44.6, "y": 6.5 },
-        { "x": 0.4, "y": 22.5 },
-        { "x": 13.0, "y": 22.5 },
-        { "x": 26.0, "y": 22.5 },
-        { "x": 44.6, "y": 22.5 }
-      ],
-      "otsShafts": [
-        { "id": "ots_nw", "label": "NW OTS Shaft", "x": 7.5, "y": 0.0, "w": 3.5, "h": 6.0 },
-        { "id": "ots_ne", "label": "NE OTS Light Well", "x": 39.5, "y": 0.0, "w": 5.5, "h": 6.5 }
+        { "x": 0.4, "y": 2.6 },
+        { "x": 13.5, "y": 2.6 },
+        { "x": 24.5, "y": 2.6 },
+        { "x": 30.5, "y": 2.6 },
+        { "x": 36.0, "y": 2.6 },
+        { "x": 44.6, "y": 2.6 },
+        { "x": 0.4, "y": 10.0 },
+        { "x": 13.5, "y": 10.0 },
+        { "x": 24.5, "y": 10.0 },
+        { "x": 30.5, "y": 8.5 },
+        { "x": 36.0, "y": 8.5 },
+        { "x": 44.6, "y": 10.0 },
+        { "x": 0.4, "y": 25.6 },
+        { "x": 13.5, "y": 25.6 },
+        { "x": 24.5, "y": 25.6 },
+        { "x": 36.0, "y": 25.6 },
+        { "x": 44.6, "y": 25.6 }
       ]
     }
   },
-  "vastuPlanV2": {
-    "name": "V2 Spacious & Private Vastu Plan (Fixes All 9 Walkthrough Findings)",
+  "vastuPlanV3": {
+    "name": "V3 Spacious, Ventilated & 3-Layer Secure Vastu Plan",
     "floors": [
       {
         "id": "ground",
         "label": "Floor 1 — Ground Floor",
-        "subtitle": "2 Isolated Shops Left (Solid Wall!) · Wide East Entry & 2-Car Parking · Generous Luggage Lobby · NE Sump",
+        "subtitle": "2'-6\" North Ventilation Passage · 2 Isolated Shops (Solid 9\" Wall) · Locked Ground Main Door Enclosing Lift & Stairs · 20'-6\" Wide 2-Car Parking + 5' Walkway · NE Sump",
         "heightFt": 11.0,
         "rooms": [
           {
-            "id": "v2g_wc", "name": "Shop Staff WC (Isolated)", "type": "bathroom", "vastuZone": "NW (Vayavya) ★ BEST",
-            "x": 0, "y": 0, "w": 7.5, "h": 7.5,
-            "ventilation": "Exhaust window to NW OTS Shaft",
+            "id": "v3g_vent", "name": "2'-6\" North Open-to-Sky Ventilation Passage", "type": "vent", "vastuZone": "North Open ★ BEST",
+            "x": 0, "y": 0, "w": 45.0, "h": 2.5,
+            "ventilation": "Full 45' open-to-sky rear airflow duct",
+            "notes": "Eliminates cramped OTS shafts; accessible via lockable NE maintenance gate from Sump Bay."
+          },
+          {
+            "id": "v3g_wc", "name": "Shop Staff WC (Isolated)", "type": "bathroom", "vastuZone": "NW (Vayavya) ★ BEST",
+            "x": 0, "y": 2.5, "w": 5.5, "h": 7.5,
+            "ventilation": "Direct window into 2'-6\" North ventilation passage",
             "notes": "Accessed ONLY from Shop 1/Shop 2 rear zone — completely isolated from residential parking."
           },
           {
-            "id": "v2g_ots_nw", "name": "NW OTS / Plumbing Base", "type": "ots", "vastuZone": "NW ✓",
-            "x": 7.5, "y": 0, "w": 3.5, "h": 7.5,
-            "ventilation": "Vertical plumbing & exhaust duct",
-            "notes": "Single consolidated plumbing shaft for all NW bathrooms."
+            "id": "v3g_stores", "name": "Shop 1 & 2 Back Stores", "type": "utility", "vastuZone": "NNW ✓",
+            "x": 5.5, "y": 2.5, "w": 8.0, "h": 7.5,
+            "ventilation": "Direct North ventilation windows",
+            "notes": "Private commercial back storage accessible only from the shops."
           },
           {
-            "id": "v2g_store", "name": "Shop 2 Back Store", "type": "utility", "vastuZone": "NNW ✓",
-            "x": 11.0, "y": 0, "w": 3.0, "h": 7.5,
-            "ventilation": "Exhaust to NW OTS",
-            "notes": "Private shop storage (accessed only from Shop 2)."
+            "id": "v3g_stairs", "name": "Clockwise Staircase (Enclosed Inside)", "type": "core", "vastuZone": "Clockwise Ascent (W->N->E) ✓",
+            "x": 13.5, "y": 2.5, "w": 11.0, "h": 7.5,
+            "ventilation": "Tall North ventilation window",
+            "notes": "3'-5\" wide comfortable flights opening EAST into the Locked Ground Entry Foyer; solid masonry wall toward Shop 2."
           },
           {
-            "id": "v2g_stairs", "name": "Clockwise Staircase (Wide)", "type": "core", "vastuZone": "Clockwise Ascent (W→N→E) ✓",
-            "x": 14.0, "y": 0, "w": 12.5, "h": 7.5,
-            "ventilation": "Arrival lobby daylight + Mumty vent",
-            "notes": "3'-6\" wide comfortable flights opening directly onto the 6'-0\" wide luggage-friendly arrival lobby (zero tight gap between stairs and lift!)."
+            "id": "v3g_foyer", "name": "Locked Ground Entry Foyer (Main Security Door)", "type": "circulation", "vastuZone": "North-Center Security ★ V3",
+            "x": 24.5, "y": 2.5, "w": 6.0, "h": 7.5,
+            "ventilation": "Direct North ventilation window",
+            "notes": "V3 SECURITY: Closed off from Parking by a lockable 4'-6\" Main Security Double Door at Y=10'-0\" — outsiders in parking CANNOT access the Lift or Staircase!"
           },
           {
-            "id": "v2g_lift", "name": "MRL Lift (6-Pax)", "type": "core", "vastuZone": "North-Center ✓",
-            "x": 27.5, "y": 0, "w": 5.5, "h": 6.5,
-            "ventilation": "Shaft vent",
-            "notes": "1'-0\" clear pillar separation from stairs + 6'-0\" deep open arrival lobby in front for effortless luggage handling."
+            "id": "v3g_lift", "name": "MRL Lift (6-Pax · Opens West Into Locked Foyer)", "type": "core", "vastuZone": "North-Center ✓",
+            "x": 30.5, "y": 2.5, "w": 5.5, "h": 6.0,
+            "ventilation": "Shaft top vent",
+            "notes": "Solid masonry walls facing Parking & NE Sump; sliding doors open ONLY West into the Locked Entry Foyer."
           },
           {
-            "id": "v2g_sump", "name": "NE Underground Sump & Borewell", "type": "utility", "vastuZone": "NE (Ishanya) ★ BEST",
-            "x": 33.0, "y": 0, "w": 6.5, "h": 6.5,
-            "ventilation": "Inspection hatch",
-            "notes": "10,000L Underground Water Sump & Borewell strictly in North-East."
+            "id": "v3g_sump", "name": "NE Underground Sump (10kL) & 2-Wheeler Bay", "type": "utility", "vastuZone": "NE (Ishanya) ★ BEST",
+            "x": 36.0, "y": 2.5, "w": 9.0, "h": 6.0,
+            "ventilation": "Open to Parking + Rear North passage gate",
+            "notes": "10,000L Underground Sump & Borewell strictly in North-East, with paved floor above for 2-wheelers & rear passage gate."
           },
           {
-            "id": "v2g_ots_ne", "name": "NE OTS Open Light Court", "type": "ots", "vastuZone": "NE (Ishanya) ★ BEST",
-            "x": 39.5, "y": 0, "w": 5.5, "h": 6.5,
-            "ventilation": "Open-to-sky light court",
-            "notes": "Rainwater recharge pit + lush vertical greenery."
+            "id": "v3g_shop1", "name": "Shop 1 (Left / SW)", "type": "commercial", "vastuZone": "SW (Solid Mass) ✓",
+            "x": 0, "y": 10.0, "w": 13.5, "h": 14.5,
+            "ventilation": "Full 13'-6\" road-facing glass storefront",
+            "notes": "196 sq.ft. independent retail shop + 1'-6\" South customer apron."
           },
           {
-            "id": "v2g_shop1", "name": "Shop 1 (Left / SW)", "type": "commercial", "vastuZone": "SW (Solid Mass) ✓",
-            "x": 0, "y": 7.5, "w": 13.0, "h": 16.5,
-            "ventilation": "Full 13'-0\" road-facing glass shutter",
-            "notes": "215 sq.ft. independent retail shop; enters ONLY from South street."
+            "id": "v3g_shop2", "name": "Shop 2 (South-Center · Walled Off)", "type": "commercial", "vastuZone": "South-Center ✓",
+            "x": 13.5, "y": 10.0, "w": 11.0, "h": 14.5,
+            "ventilation": "Full 11'-0\" road-facing glass storefront",
+            "notes": "160 sq.ft. retail shop separated from residential parking by a 100% solid 9\" masonry wall along X=24'-6\"."
           },
           {
-            "id": "v2g_ap1", "name": "Shop 1 Apron", "type": "exterior", "vastuZone": "South Front",
-            "x": 0, "y": 24.0, "w": 13.0, "h": 2.0,
-            "ventilation": "Street", "notes": "2'-0\" customer display step."
+            "id": "v3g_apron", "name": "Shops Customer Apron", "type": "exterior", "vastuZone": "South Front",
+            "x": 0, "y": 24.5, "w": 24.5, "h": 1.5,
+            "ventilation": "Street",
+            "notes": "1'-6\" granite entry step along shop fronts."
           },
           {
-            "id": "v2g_shop2", "name": "Shop 2 (South-Center · Walled Off)", "type": "commercial", "vastuZone": "South-Center ✓",
-            "x": 13.0, "y": 7.5, "w": 13.0, "h": 16.5,
-            "ventilation": "Full 13'-0\" road-facing glass shutter",
-            "notes": "V2 FIX: 100% SOLID 9\" masonry wall along X=26'-0\" — ZERO doors or glass connecting Shop 2 to residential car parking!"
-          },
-          {
-            "id": "v2g_ap2", "name": "Shop 2 Apron", "type": "exterior", "vastuZone": "South Front",
-            "x": 13.0, "y": 24.0, "w": 13.0, "h": 2.0,
-            "ventilation": "Street", "notes": "2'-0\" customer display step."
-          },
-          {
-            "id": "v2g_lobby", "name": "Wide Residential Lift & Stair Lobby", "type": "circulation", "vastuZone": "East Arrival ★ UPGRADED",
-            "x": 26.0, "y": 6.5, "w": 19.0, "h": 6.0,
-            "ventilation": "Open to parking & NE OTS",
-            "notes": "V2 FIX: Spacious 6'-0\" deep marble arrival lobby with wide open approach to BOTH Lift & Clockwise Stairs — effortless with large suitcases!"
-          },
-          {
-            "id": "v2g_parking", "name": "Main Entry Gate & 2-Car Parking (Right)", "type": "parking", "vastuZone": "SE / East (S3-S4 Uchcha Pada) ★ BEST",
-            "x": 26.0, "y": 12.5, "w": 19.0, "h": 13.5,
-            "ventilation": "Full 19'-0\" open gate on South-East road",
-            "notes": "19'-0\" wide x 19'-6\" total clear bay (with arrival zone) fits 2 cars + scooter + private walkway; 100% walled off from shops; Electrical DB on SE wall."
+            "id": "v3g_parking", "name": "SE Main Gate, 2-Car Parking & 5' Private Walkway", "type": "parking", "vastuZone": "SE / East (S3-S4 Uchcha Pada) ★ BEST",
+            "x": 24.5, "y": 10.0, "w": 20.5, "h": 16.0,
+            "ventilation": "Full 20'-6\" SE gated frontage",
+            "notes": "20'-6\" wide bay: 5'-0\" clear landscaped walkway straight to Locked Ground Main Door + two full 7'-9\" x 17'-6\" SUV car bays."
           }
         ]
       },
       {
         "id": "first",
         "label": "Floor 2 — 1st Floor (Main Residence)",
-        "subtitle": "Lockable Main Door · Spacious Open Living + Single Dining + Sleek SE Open Kitchen · Private SW Bed 1 (NO Common Bath!)",
+        "subtitle": "Locked 1F Main Teak Double Door · 31'-6\"×16' Open Great Room (Living + Dining + SE Kitchen) · 13'-6\"×16' Private SW Suite · NE Pooja · 3' Cantilever Balconies",
         "heightFt": 10.5,
         "rooms": [
           {
-            "id": "v2f1_bath1", "name": "Attached Bath 1 (En-Suite)", "type": "bathroom", "vastuZone": "NW (Vayavya) ★ BEST",
-            "x": 0, "y": 0, "w": 7.5, "h": 7.5,
-            "ventilation": "Exhaust window into NW OTS Shaft",
-            "notes": "Spacious 7'-6\"x7'-6\" luxury attached bath inside Bedroom 1 (NO extra common bath needed!)."
+            "id": "v3f1_vent", "name": "2'-6\" North Ventilation Passage (Open Sky)", "type": "vent", "vastuZone": "North Open ★ BEST",
+            "x": 0, "y": 0, "w": 45.0, "h": 2.5,
+            "ventilation": "Open-to-sky rear cross-ventilation strip",
+            "notes": "Provides direct natural daylight & N-S airflow to NW Bath 1, Stairs, Foyer, and NE Pooja Mandir."
           },
           {
-            "id": "v2f1_ots_nw", "name": "NW OTS Shaft", "type": "ots", "vastuZone": "NW ✓",
-            "x": 7.5, "y": 0, "w": 3.5, "h": 6.0,
-            "ventilation": "Open-to-sky ventilation well",
-            "notes": "Natural light & exhaust for Attached Bath 1."
+            "id": "v3f1_bath1", "name": "En-Suite Attached Bath 1 (NW)", "type": "bathroom", "vastuZone": "NW (Vayavya) ★ BEST",
+            "x": 0, "y": 2.5, "w": 8.5, "h": 7.5,
+            "ventilation": "Full North ventilation window",
+            "notes": "Spacious 64 sq.ft. luxury attached bath inside Bedroom 1 with natural North daylight."
           },
           {
-            "id": "v2f1_ward1", "name": "Walk-in Wardrobe 1", "type": "bedroom", "vastuZone": "NNW / West ✓",
-            "x": 11.0, "y": 0, "w": 3.0, "h": 7.5,
-            "ventilation": "Private closet",
-            "notes": "Reclaimed from removing common bath — gives Bedroom 1 a dedicated full-height walk-in wardrobe!"
+            "id": "v3f1_ward1", "name": "Walk-in Wardrobe 1", "type": "bedroom", "vastuZone": "NNW ✓",
+            "x": 8.5, "y": 2.5, "w": 5.0, "h": 7.5,
+            "ventilation": "Private dressing closet",
+            "notes": "37.5 sq.ft. walk-in closet acting as an acoustic buffer between Bedroom 1 and Staircase."
           },
           {
-            "id": "v2f1_bed1", "name": "Bedroom 1 (Private SW Suite)", "type": "bedroom", "vastuZone": "SW (Nairutya) ★ BEST",
-            "x": 0, "y": 7.5, "w": 14.5, "h": 15.0,
-            "ventilation": "Wide sliding glass door to SW Balcony",
-            "notes": "V2 FIX: Huge 14'-6\"x15'-0\" (217 sq.ft.) suite! Entry door placed near front-South (X=14'-6\", Y=18'-21') AWAY from stairs, with headboard tucked in SW behind wardrobe screen so bed is NEVER visible from stairs or main door!"
+            "id": "v3f1_stairs", "name": "Clockwise Staircase", "type": "core", "vastuZone": "Clockwise Ascent ✓",
+            "x": 13.5, "y": 2.5, "w": 11.0, "h": 7.5,
+            "ventilation": "Tall North window",
+            "notes": "Lands East into Enclosed 1F Lift/Stair Foyer outside the Main Entrance Door."
           },
           {
-            "id": "v2f1_stairs", "name": "Clockwise Staircase", "type": "core", "vastuZone": "Clockwise Ascent ✓",
-            "x": 14.0, "y": 0, "w": 12.5, "h": 7.5,
-            "ventilation": "Lobby + Mumty",
-            "notes": "Lands cleanly onto the wide 5'-0\" deep external Lift & Stair Lobby."
+            "id": "v3f1_foyer", "name": "Enclosed 1F Lift/Stair Foyer + 4'-6\" Main Door", "type": "circulation", "vastuZone": "North-Center Security ★ V3",
+            "x": 24.5, "y": 2.5, "w": 6.0, "h": 7.5,
+            "ventilation": "Tall North window",
+            "notes": "6'-0\" x 7'-6\" luggage-friendly foyer sealed from the Living Hall by a grand 4'-6\" Lockable Teak Main Double Door at Y=10'-0\"."
           },
           {
-            "id": "v2f1_lift", "name": "MRL Lift", "type": "core", "vastuZone": "North-Center ✓",
-            "x": 27.5, "y": 0, "w": 5.5, "h": 6.5,
+            "id": "v3f1_lift", "name": "MRL Lift (Opens West Into Foyer)", "type": "core", "vastuZone": "North-Center ✓",
+            "x": 30.5, "y": 2.5, "w": 5.5, "h": 6.0,
             "ventilation": "Shaft",
-            "notes": "Opens onto the generous external Lift & Stair Lobby outside the Main Door."
+            "notes": "Never opens directly into Living Hall — exits strictly into Enclosed Foyer."
           },
           {
-            "id": "v2f1_lobby", "name": "Lift/Stair Lobby + 4'-6\" MAIN DOOR", "type": "circulation", "vastuZone": "North-East Arrival ★ V2 FIX",
-            "x": 14.5, "y": 7.5, "w": 18.5, "h": 4.5,
-            "ventilation": "Bright arrival lobby",
-            "notes": "V2 FIX: 4'-6\" deep x 18'-6\" wide luggage-friendly landing OUTSIDE the house, featuring a grand lockable 4'-6\" Double Teak MAIN ENTRANCE DOOR (at Y=12'-0\", X=26'-30'-6\") opening into the Living Hall!"
+            "id": "v3f1_pooja", "name": "NE Pooja / Sacred Mandir", "type": "living", "vastuZone": "NE (Ishanya) ★ BEST",
+            "x": 36.0, "y": 2.5, "w": 9.0, "h": 6.0,
+            "ventilation": "Direct North morning daylight window",
+            "notes": "54 sq.ft. carved teak Pooja sanctuary in pure North-East, 100% toilet-free."
           },
           {
-            "id": "v2f1_hall", "name": "Grand Spacious Living Hall", "type": "living", "vastuZone": "Open Brahmasthan ★ BEST",
-            "x": 14.5, "y": 12.0, "w": 18.5, "h": 10.5,
-            "ventilation": "Full 18'-6\" South balcony glass + NE OTS breeze",
-            "notes": "V2 FIX: Open, airy, completely unobstructed Living Hall flowing seamlessly into Dining & SE Open Kitchen (30'-6\" total open social width!)."
+            "id": "v3f1_bed1", "name": "SW Bedroom 1 (Master / Parents Suite)", "type": "bedroom", "vastuZone": "SW (Nairutya) ★ BEST",
+            "x": 0, "y": 10.0, "w": 13.5, "h": 16.0,
+            "ventilation": "Wide sliding glass door to 3' SW Cantilever Balcony + N-S airflow",
+            "notes": "216 sq.ft. spacious suite (+ 64 sq.ft. bath + 38 sq.ft. walk-in = 318 sq.ft.) with discreet South-side door hidden from Main Door."
           },
           {
-            "id": "v2f1_pooja", "name": "NE Pooja / Sacred Mandir", "type": "living", "vastuZone": "NE (Ishanya) ★ BEST",
-            "x": 33.0, "y": 0, "w": 6.5, "h": 6.5,
-            "ventilation": "Morning daylight from NE OTS Well",
-            "notes": "Carved teak Pooja Mandir in pure North-East facing East/North."
+            "id": "v3f1_hall", "name": "Grand Open Living Hall", "type": "living", "vastuZone": "Open Brahmasthan ★ BEST",
+            "x": 13.5, "y": 10.0, "w": 17.0, "h": 16.0,
+            "ventilation": "Full 17' South cantilevered balcony sliders + North foyer cross-breeze",
+            "notes": "272 sq.ft. (+40% larger & +5'-6\" deeper than V2!) flowing seamlessly into Open Dining & SE Kitchen."
           },
           {
-            "id": "v2f1_ots_ne", "name": "NE OTS Daylight Well", "type": "ots", "vastuZone": "NE (Ishanya) ★ BEST",
-            "x": 39.5, "y": 0, "w": 5.5, "h": 6.5,
-            "ventilation": "Open-to-sky light well",
-            "notes": "Floods Pooja, Dining, and Living Hall with natural NE morning light."
+            "id": "v3f1_dining", "name": "Open Dining Area (6-8 Seater)", "type": "dining", "vastuZone": "East ★ BEST",
+            "x": 30.5, "y": 8.5, "w": 14.5, "h": 7.5,
+            "ventilation": "North Pooja window + South balcony cross-breeze",
+            "notes": "109 sq.ft. airy dining area open on West side to Living Hall with generous clearance."
           },
           {
-            "id": "v2f1_dining", "name": "Dining Area (Single 6-Seater)", "type": "dining", "vastuZone": "East ★ V2 FIX",
-            "x": 33.0, "y": 6.5, "w": 12.0, "h": 7.5,
-            "ventilation": "NE OTS cross-ventilation",
-            "notes": "V2 FIX: ONE clean 6-seater Dining Table with generous open walking space all around (NO duplicate 2nd dining/island table!)."
+            "id": "v3f1_kitchen", "name": "Spacious L-Shaped SE Open Kitchen", "type": "kitchen", "vastuZone": "SE (Agni Corner) ★ BEST",
+            "x": 30.5, "y": 16.0, "w": 14.5, "h": 10.0,
+            "ventilation": "SE Utility Balcony sliders + East-wall Chimney",
+            "notes": "145 sq.ft. open kitchen with East-wall hob (cook faces East), NE sink, tall pantry & zero cramped island."
           },
           {
-            "id": "v2f1_kitchen", "name": "Sleek L-Shaped SE Open Kitchen", "type": "kitchen", "vastuZone": "SE (Agni Corner) ★ BEST",
-            "x": 33.0, "y": 14.0, "w": 12.0, "h": 8.5,
-            "ventilation": "SE Utility Balcony + East-wall Chimney",
-            "notes": "V2 FIX: Clean open L-shaped kitchen (stove along East wall so cook faces EAST; sink on NE side) with NO bulky island obstructing the floor!"
+            "id": "v3f1_bal1", "name": "SW Bedroom 1 Balcony (3' Cantilever)", "type": "balcony", "vastuZone": "SW Front",
+            "x": 0, "y": 26.0, "w": 13.5, "h": 3.0,
+            "ventilation": "South road",
+            "notes": "Outward 3'-0\" cantilevered balcony preserving full indoor depth."
           },
           {
-            "id": "v2f1_bal1", "name": "SW Bedroom 1 Balcony", "type": "balcony", "vastuZone": "SW Front",
-            "x": 0, "y": 22.5, "w": 14.5, "h": 3.5, "ventilation": "South road", "notes": "Private 3'-6\" deep sit-out balcony."
+            "id": "v3f1_bal_h", "name": "Living Hall Balcony (3' Cantilever)", "type": "balcony", "vastuZone": "South Front",
+            "x": 13.5, "y": 26.0, "w": 17.0, "h": 3.0,
+            "ventilation": "South road",
+            "notes": "Sunlit 17'-0\" x 3'-0\" cantilevered balcony with glass railing."
           },
           {
-            "id": "v2f1_bal_h", "name": "Living Hall Balcony", "type": "balcony", "vastuZone": "South Front",
-            "x": 14.5, "y": 22.5, "w": 18.5, "h": 3.5, "ventilation": "South road", "notes": "Spacious South balcony with glass railing."
-          },
-          {
-            "id": "v2f1_bal_u", "name": "SE Kitchen Utility Balcony", "type": "balcony", "vastuZone": "SE Front",
-            "x": 33.0, "y": 22.5, "w": 12.0, "h": 3.5, "ventilation": "Louvered utility", "notes": "Washing machine & dish wash hidden behind sleek front vertical louvers."
+            "id": "v3f1_bal_u", "name": "SE Kitchen Utility Balcony (3' Cantilever)", "type": "balcony", "vastuZone": "SE Front",
+            "x": 30.5, "y": 26.0, "w": 14.5, "h": 3.0,
+            "ventilation": "Louvered utility screen",
+            "notes": "Washing machine & wet utility neatly screened behind SE vertical wooden louvers."
           }
         ]
       },
       {
         "id": "second",
-        "label": "Floor 3 — 2nd Floor (2 Separated Couples Suites)",
-        "subtitle": "SW Master Suite A (Left) · 15' Wide Central Family Lounge Buffer · East/SE Master Suite B (Right) · ZERO Shared Wall · NO Common Bath!",
+        "label": "Floor 3 — 2nd Floor (2 Separated Couple Suites)",
+        "subtitle": "Locked 2F Floor Main Door · Couple Suite A (SW, 318 sq.ft.) · 17' Wide Central Family Lounge Buffer · Couple Suite B (SE/E, 308 sq.ft. + NE Study)",
         "heightFt": 10.5,
         "rooms": [
           {
-            "id": "v2f2_bath2", "name": "Master Bath 2 (En-Suite)", "type": "bathroom", "vastuZone": "NW (Vayavya) ★ BEST",
-            "x": 0, "y": 0, "w": 7.5, "h": 7.5,
-            "ventilation": "Exhaust window into NW OTS Shaft",
-            "notes": "Direct en-suite bathroom inside Couple Suite A; stacked 100% over Floor 2 Bath 1."
+            "id": "v3f2_vent", "name": "2'-6\" North Ventilation Passage (Open Sky)", "type": "vent", "vastuZone": "North Open ★ BEST",
+            "x": 0, "y": 0, "w": 45.0, "h": 2.5,
+            "ventilation": "Open-to-sky rear airflow strip",
+            "notes": "Ventilates NW Bath 2, Stairs, Foyer, and Suite B NE Study."
           },
           {
-            "id": "v2f2_ots_nw", "name": "NW OTS Shaft", "type": "ots", "vastuZone": "NW ✓",
-            "x": 7.5, "y": 0, "w": 3.5, "h": 6.0,
-            "ventilation": "Open-to-sky well",
-            "notes": "Naturally ventilates Master Bath 2."
+            "id": "v3f2_bath2", "name": "Master Bath 2 (Suite A En-Suite)", "type": "bathroom", "vastuZone": "NW (Vayavya) ★ BEST",
+            "x": 0, "y": 2.5, "w": 8.5, "h": 7.5,
+            "ventilation": "Direct North ventilation window",
+            "notes": "64 sq.ft. stacked directly over 1F Bath 1."
           },
           {
-            "id": "v2f2_ward2", "name": "Walk-in Wardrobe 2", "type": "bedroom", "vastuZone": "NNW / West ✓",
-            "x": 11.0, "y": 0, "w": 3.0, "h": 7.5,
-            "ventilation": "Private closet",
-            "notes": "Dedicated walk-in dressing closet for Couple Suite A."
+            "id": "v3f2_ward2", "name": "Walk-in Wardrobe 2 (Suite A)", "type": "bedroom", "vastuZone": "NNW ✓",
+            "x": 8.5, "y": 2.5, "w": 5.0, "h": 7.5,
+            "ventilation": "Private dressing closet",
+            "notes": "37.5 sq.ft. walk-in closet insulating Couple Suite A from stairs."
           },
           {
-            "id": "v2f2_bed2", "name": "Master Suite 2 (Couple A · Left Wing)", "type": "bedroom", "vastuZone": "SW (Nairutya) ★ BEST",
-            "x": 0, "y": 7.5, "w": 15.0, "h": 15.0,
-            "ventilation": "Wide sliding glass door to SW Balcony",
-            "notes": "V2 FIX: Huge 15'-0\"x15'-0\" (225 sq.ft.) private couple suite on the FAR LEFT (SW) — 15 FULL FEET away from Master Suite 3! Headboard against West/South wall."
+            "id": "v3f2_stairs", "name": "Clockwise Staircase", "type": "core", "vastuZone": "Clockwise Ascent ✓",
+            "x": 13.5, "y": 2.5, "w": 11.0, "h": 7.5,
+            "ventilation": "Tall North window",
+            "notes": "Lands East into Enclosed 2F Foyer outside 2F Floor Entry Door."
           },
           {
-            "id": "v2f2_stairs", "name": "Clockwise Staircase", "type": "core", "vastuZone": "Clockwise Ascent ✓",
-            "x": 14.0, "y": 0, "w": 12.5, "h": 7.5,
-            "ventilation": "Central Lounge + Mumty",
-            "notes": "Lands directly into the wide central Family Lounge & Lobby."
+            "id": "v3f2_foyer", "name": "Enclosed 2F Lift/Stair Foyer + Lockable Door", "type": "circulation", "vastuZone": "North-Center Security ★ V3",
+            "x": 24.5, "y": 2.5, "w": 6.0, "h": 7.5,
+            "ventilation": "Tall North window",
+            "notes": "V3 SECURITY: Lockable 4'-6\" Frosted-Glass & Teak Double Door at Y=10'-0\" keeps 2F completely private from Lift/Stairs."
           },
           {
-            "id": "v2f2_lift", "name": "MRL Lift", "type": "core", "vastuZone": "North-Center ✓",
-            "x": 27.5, "y": 0, "w": 5.5, "h": 6.5,
+            "id": "v3f2_lift", "name": "MRL Lift (Opens West Into Foyer)", "type": "core", "vastuZone": "North-Center ✓",
+            "x": 30.5, "y": 2.5, "w": 5.5, "h": 6.0,
             "ventilation": "Shaft",
-            "notes": "Wide open arrival directly into the 15'x15' Central Family Lounge!"
+            "notes": "Exits strictly into Enclosed 2F Foyer."
           },
           {
-            "id": "v2f2_lounge", "name": "Central Family Lounge (15' Privacy Buffer!)", "type": "living", "vastuZone": "Open Brahmasthan ★ V2 FIX",
-            "x": 15.0, "y": 7.5, "w": 15.0, "h": 15.0,
-            "ventilation": "15' South Balcony glazing + NE OTS light",
-            "notes": "V2 FIX: 225 sq.ft. sunlit central lounge & wide luggage-friendly lobby creating a 15-FOOT acoustic privacy buffer separating Couple Suite A (Left) and Couple Suite B (Right)!"
+            "id": "v3f2_study_ne", "name": "NE Sunlit Study / Reading Alcove (Suite B)", "type": "living", "vastuZone": "NE (Ishanya) ★ BEST",
+            "x": 36.0, "y": 2.5, "w": 9.0, "h": 6.0,
+            "ventilation": "Direct North morning light window",
+            "notes": "54 sq.ft. sunlit private study stacked above NE Pooja — keeps NE pure & 100% toilet-free."
           },
           {
-            "id": "v2f2_study_ne", "name": "NE Meditation / Study Alcove", "type": "living", "vastuZone": "NE (Ishanya) ★ BEST",
-            "x": 33.0, "y": 0, "w": 6.5, "h": 6.5,
-            "ventilation": "Direct morning light from NE OTS Well",
-            "notes": "Stacked cleanly above Floor 2 NE Pooja — keeps NE sacred & 100% toilet-free!"
+            "id": "v3f2_bed2", "name": "Couple Suite A — SW Master Bedroom 2", "type": "bedroom", "vastuZone": "SW (Nairutya) ★ BEST",
+            "x": 0, "y": 10.0, "w": 13.5, "h": 16.0,
+            "ventilation": "Wide sliding glass door to SW Cantilever Balcony",
+            "notes": "216 sq.ft. luxury bedroom (+ 64 sq.ft. bath + 38 sq.ft. walk-in = 318 sq.ft. total); 17 full feet away from Couple Suite B!"
           },
           {
-            "id": "v2f2_ots_ne", "name": "NE OTS Daylight Well", "type": "ots", "vastuZone": "NE (Ishanya) ★ BEST",
-            "x": 39.5, "y": 0, "w": 5.5, "h": 6.5,
-            "ventilation": "Open-to-sky daylight well",
-            "notes": "Continuous daylight & ventilation shaft."
+            "id": "v3f2_lounge", "name": "Central Family Lounge (17' Privacy Buffer!)", "type": "living", "vastuZone": "Open Brahmasthan ★ V3",
+            "x": 13.5, "y": 10.0, "w": 17.0, "h": 16.0,
+            "ventilation": "17' South cantilevered balcony sliders",
+            "notes": "272 sq.ft. sunlit family lounge behind 2F Lockable Main Door — ZERO shared walls between Couple Suite A & B!"
           },
           {
-            "id": "v2f2_bath3", "name": "Master Bath 3 (En-Suite · East)", "type": "bathroom", "vastuZone": "East (Outside NE & Off Kitchen Stove) ✓",
-            "x": 38.5, "y": 6.5, "w": 6.5, "h": 6.0,
-            "ventilation": "Exhaust window directly into NE/East OTS",
-            "notes": "V2 FIX: Direct en-suite attached bath INSIDE Couple Suite B (NO common bath!). Sits over Floor 2 Dining (NOT in NE corner Y=0..6.5, NOT over Pooja, NOT over SE Kitchen stove Y=14..22.5)!"
+            "id": "v3f2_dress3", "name": "Walk-in Dressing 3 (Inside Suite B)", "type": "bedroom", "vastuZone": "East ✓",
+            "x": 30.5, "y": 8.5, "w": 8.0, "h": 5.5,
+            "ventilation": "Private dressing foyer",
+            "notes": "44 sq.ft. walk-in dressing linking Master Bed 3, Master Bath 3, and NE Study."
           },
           {
-            "id": "v2f2_bed3", "name": "Master Suite 3 (Couple B · Right Wing)", "type": "bedroom", "vastuZone": "East / SE ★ V2 FIX",
-            "x": 30.0, "y": 12.5, "w": 15.0, "h": 10.0,
-            "ventilation": "Wide sliding glass door to SE Balcony",
-            "notes": "V2 FIX: Private Couple Suite B on the FAR RIGHT (15'x10' sleeping zone + 8'-6\"x6' dressing alcove = 201 sq.ft.) with direct attached bath & zero shared wall with Master Suite 2!"
+            "id": "v3f2_bath3", "name": "Master Bath 3 (Suite B En-Suite · ESE)", "type": "bathroom", "vastuZone": "East / ESE (Off NE & Off Stove) ✓",
+            "x": 38.5, "y": 8.5, "w": 6.5, "h": 5.5,
+            "ventilation": "Ducted exhaust to 2'-6\" North ventilation passage",
+            "notes": "36 sq.ft. en-suite above 1F Dining (NOT in NE corner, NOT over Pooja, NOT over Kitchen stove)."
           },
           {
-            "id": "v2f2_dress3", "name": "Dressing Alcove 3 (Inside Suite B)", "type": "bedroom", "vastuZone": "East ✓",
-            "x": 30.0, "y": 6.5, "w": 8.5, "h": 6.0,
-            "ventilation": "Part of Master Suite 3",
-            "notes": "Walk-in wardrobe & study nook inside Master Suite 3 leading privately into Master Bath 3."
+            "id": "v3f2_bed3", "name": "Couple Suite B — SE Master Bedroom 3", "type": "bedroom", "vastuZone": "SE / East ★ V3",
+            "x": 30.5, "y": 14.0, "w": 14.5, "h": 12.0,
+            "ventilation": "Wide sliding glass door to SE Cantilever Balcony",
+            "notes": "174 sq.ft. master bedroom (+2'-0\" deeper than V2!) + Dressing + Bath + NE Study = 308 sq.ft. total resort suite!"
           },
           {
-            "id": "v2f2_bal2", "name": "SW Master Balcony 2", "type": "balcony", "vastuZone": "SW Front",
-            "x": 0, "y": 22.5, "w": 15.0, "h": 3.5, "ventilation": "South road", "notes": "Private balcony for Couple Suite A."
+            "id": "v3f2_bal2", "name": "SW Suite A Balcony (3' Cantilever)", "type": "balcony", "vastuZone": "SW Front",
+            "x": 0, "y": 26.0, "w": 13.5, "h": 3.0,
+            "ventilation": "South road",
+            "notes": "Private cantilevered balcony for Couple Suite A."
           },
           {
-            "id": "v2f2_bal_c", "name": "Central Lounge Balcony", "type": "balcony", "vastuZone": "South Front",
-            "x": 15.0, "y": 22.5, "w": 15.0, "h": 3.5, "ventilation": "South road", "notes": "Shared family sit-out."
+            "id": "v3f2_bal_c", "name": "Central Lounge Balcony (3' Cantilever)", "type": "balcony", "vastuZone": "South Front",
+            "x": 13.5, "y": 26.0, "w": 17.0, "h": 3.0,
+            "ventilation": "South road",
+            "notes": "Shared family sit-out."
           },
           {
-            "id": "v2f2_bal3", "name": "SE Master Balcony 3", "type": "balcony", "vastuZone": "SE Front",
-            "x": 30.0, "y": 22.5, "w": 15.0, "h": 3.5, "ventilation": "South road", "notes": "Private balcony for Couple Suite B."
+            "id": "v3f2_bal3", "name": "SE Suite B Balcony (3' Cantilever)", "type": "balcony", "vastuZone": "SE Front",
+            "x": 30.5, "y": 26.0, "w": 14.5, "h": 3.0,
+            "ventilation": "South road",
+            "notes": "Private cantilevered balcony for Couple Suite B."
           }
         ]
       },
       {
         "id": "third",
-        "label": "Floor 4 — 3rd Floor (Proper Penthouse & Grass Terrace)",
-        "subtitle": "Proper 262 sq.ft. SW Penthouse Master Bedroom + Attached Bath + Elevated SW Water Tank · Lush Grass Terrace & Pergola",
+        "label": "Floor 4 — 3rd Floor (Penthouse & Terrace Garden)",
+        "subtitle": "Locked 3F Terrace Door · 288 sq.ft. SW Penthouse Master (+2,500L Roof Tank) · NW Bath & Closet · Grass Lawn, SE Wooden Pergola & NE Zen Deck",
         "heightFt": 10.5,
         "rooms": [
           {
-            "id": "v2f3_bath", "name": "Penthouse Attached Bath", "type": "bathroom", "vastuZone": "NW (Vayavya) ★ BEST",
-            "x": 0, "y": 0, "w": 7.5, "h": 7.5,
-            "ventilation": "NW OTS + skylight",
-            "notes": "Full 7'-6\"x7'-6\" luxury attached bath stacked on NW plumbing stack; gets strong gravity water pressure from elevated SW Tank!"
+            "id": "v3f3_vent", "name": "2'-6\" North Ventilation Passage (Open Sky)", "type": "vent", "vastuZone": "North Open ★ BEST",
+            "x": 0, "y": 0, "w": 45.0, "h": 2.5,
+            "ventilation": "Open sky",
+            "notes": "Unobstructed rear sky shaft."
           },
           {
-            "id": "v2f3_ots_nw", "name": "NW OTS Skylight Curb", "type": "ots", "vastuZone": "NW ✓",
-            "x": 7.5, "y": 0, "w": 3.5, "h": 6.0,
-            "ventilation": "18\" curb + louvered rain hood",
-            "notes": "Rain-protected ventilation shaft hood."
+            "id": "v3f3_bath", "name": "Penthouse Luxury Bath (NW)", "type": "bathroom", "vastuZone": "NW (Vayavya) ★ BEST",
+            "x": 0, "y": 2.5, "w": 8.5, "h": 7.5,
+            "ventilation": "Direct North window + skylight",
+            "notes": "64 sq.ft. luxury bath stacked on NW plumbing stack with strong gravity pressure from SW roof tank."
           },
           {
-            "id": "v2f3_closet", "name": "Penthouse Walk-in Closet", "type": "bedroom", "vastuZone": "NNW ✓",
-            "x": 11.0, "y": 0, "w": 3.0, "h": 7.5,
+            "id": "v3f3_closet", "name": "Penthouse Walk-in Closet", "type": "bedroom", "vastuZone": "NNW ✓",
+            "x": 8.5, "y": 2.5, "w": 5.0, "h": 7.5,
             "ventilation": "Private closet",
-            "notes": "Full walk-in wardrobe inside the Penthouse suite."
+            "notes": "37.5 sq.ft. full walk-in wardrobe inside the Penthouse."
           },
           {
-            "id": "v2f3_ph", "name": "Proper SW Penthouse Bedroom (+ 2500L Tank Above)", "type": "bedroom", "vastuZone": "SW Tallest & Heaviest ★ V2 FIX",
-            "x": 0, "y": 7.5, "w": 17.5, "h": 15.0,
-            "ventilation": "Solid insulated walls + South deck slider + East terrace glass doors",
-            "notes": "V2 FIX: A REAL, spacious 17'-6\"x15'-0\" (262 sq.ft.) enclosed Penthouse Master Bedroom with King bed, reading sofa, TV unit, proper lockable entry door, and elevated 2,500L SW Water Tank mounted on its roof!"
+            "id": "v3f3_stairs", "name": "Staircase Mumty", "type": "core", "vastuZone": "N-NW ✓",
+            "x": 13.5, "y": 2.5, "w": 11.0, "h": 7.5,
+            "ventilation": "North window",
+            "notes": "Weather-enclosed stair headroom opening East into 3F Foyer."
           },
           {
-            "id": "v2f3_stairs", "name": "Stair End (Mumty)", "type": "core", "vastuZone": "N-NW ✓",
-            "x": 14.0, "y": 0, "w": 12.5, "h": 7.5,
-            "ventilation": "Mumty door",
-            "notes": "Clean low-profile stair headroom opening onto the wide covered terrace lobby."
+            "id": "v3f3_foyer", "name": "Enclosed 3F Arrival Foyer + Terrace Door", "type": "circulation", "vastuZone": "North-Center Security ★ V3",
+            "x": 24.5, "y": 2.5, "w": 6.0, "h": 7.5,
+            "ventilation": "North window",
+            "notes": "Weather-sealed lockable 4'-6\" Glass & Teak Double Door at Y=10'-0\" separating Lift/Stairs from open Terrace & Penthouse."
           },
           {
-            "id": "v2f3_lift", "name": "Lift End (MRL Top)", "type": "core", "vastuZone": "North-Center ✓",
-            "x": 27.5, "y": 0, "w": 5.5, "h": 6.5,
+            "id": "v3f3_lift", "name": "MRL Lift Top", "type": "core", "vastuZone": "North-Center ✓",
+            "x": 30.5, "y": 2.5, "w": 5.5, "h": 6.0,
             "ventilation": "MRL top vent",
-            "notes": "Opens onto the wide 5' covered arrival terrace deck."
+            "notes": "Opens West strictly into Enclosed 3F Foyer."
           },
           {
-            "id": "v2f3_bar", "name": "Terrace Bar & Covered Arrival Deck", "type": "kitchen", "vastuZone": "Center-North ✓",
-            "x": 17.5, "y": 7.5, "w": 15.5, "h": 3.5,
-            "ventilation": "Open shaded deck",
-            "notes": "Wide luggage-friendly arrival deck from Lift/Stairs + compact outdoor bar sink & mini-fridge."
-          },
-          {
-            "id": "v2f3_deck", "name": "SW Penthouse Front Deck", "type": "balcony", "vastuZone": "SW Front",
-            "x": 0, "y": 22.5, "w": 17.5, "h": 3.5, "ventilation": "Open sky", "notes": "Private WPC deck."
-          },
-          {
-            "id": "v2f3_lawn", "name": "Lush Grass Terrace Lawn", "type": "terrace", "vastuZone": "Open South / Center ★ BEST",
-            "x": 17.5, "y": 11.0, "w": 15.5, "h": 15.0,
-            "ventilation": "Open to sky",
-            "notes": "232 sq.ft. waterproofed green lawn with stone stepping pavers."
-          },
-          {
-            "id": "v2f3_pergola", "name": "East / SE Wooden Pergola & Lawn", "type": "terrace", "vastuZone": "East / SE Open ★ BEST",
-            "x": 33.0, "y": 6.5, "w": 12.0, "h": 19.5,
-            "ventilation": "Open slatted pergola",
-            "notes": "234 sq.ft. shaded outdoor teak dining, hanging swing & Edison string lights."
-          },
-          {
-            "id": "v2f3_zen", "name": "NE Open Zen Garden Deck", "type": "terrace", "vastuZone": "NE Lowest & Lightest ★ BEST",
-            "x": 33.0, "y": 0, "w": 6.5, "h": 6.5,
+            "id": "v3f3_zen", "name": "NE Open Zen Garden Deck", "type": "terrace", "vastuZone": "NE Lowest & Lightest ★ BEST",
+            "x": 36.0, "y": 2.5, "w": 9.0, "h": 6.0,
             "ventilation": "100% open sky",
             "notes": "Keeps North-East completely open, lowest & lightest!"
           },
           {
-            "id": "v2f3_ots_ne", "name": "NE OTS Glass Skylight Curb", "type": "ots", "vastuZone": "NE (Ishanya) ✓",
-            "x": 39.5, "y": 0, "w": 5.5, "h": 6.5,
-            "ventilation": "Louvered glass rain-hood",
-            "notes": "18\" curb + clear louvered glass skylight."
+            "id": "v3f3_ph", "name": "SW Penthouse Master Suite (+ 2500L Roof Tank)", "type": "bedroom", "vastuZone": "SW Tallest & Heaviest ★ V3",
+            "x": 0, "y": 10.0, "w": 18.0, "h": 16.0,
+            "ventilation": "Wide South deck sliders + East terrace glass sliders",
+            "notes": "288 sq.ft. spacious enclosed Penthouse Master Bedroom with King bed, reading sofa, lockable door, and elevated 2,500L SW Water Tank on roof."
+          },
+          {
+            "id": "v3f3_deck", "name": "SW Penthouse Front Deck (3' Cantilever)", "type": "balcony", "vastuZone": "SW Front",
+            "x": 0, "y": 26.0, "w": 18.0, "h": 3.0,
+            "ventilation": "Open sky",
+            "notes": "Private 18'-0\" x 3'-0\" WPC deck."
+          },
+          {
+            "id": "v3f3_bar", "name": "Shaded Terrace Bar & Arrival Veranda", "type": "kitchen", "vastuZone": "Center ✓",
+            "x": 18.0, "y": 10.0, "w": 12.5, "h": 3.5,
+            "ventilation": "Open shaded veranda",
+            "notes": "Covered arrival veranda & outdoor bar counter outside 3F Terrace Entry Door."
+          },
+          {
+            "id": "v3f3_lawn", "name": "Lush Grass Terrace Lawn", "type": "terrace", "vastuZone": "Open South / Center ★ BEST",
+            "x": 18.0, "y": 13.5, "w": 12.5, "h": 15.5,
+            "ventilation": "Open to sky",
+            "notes": "194 sq.ft. waterproofed green lawn with white stone stepping pavers."
+          },
+          {
+            "id": "v3f3_pergola", "name": "East / SE Wooden Pergola & Outdoor Dining", "type": "terrace", "vastuZone": "East / SE Open ★ BEST",
+            "x": 30.5, "y": 8.5, "w": 14.5, "h": 20.5,
+            "ventilation": "Open slatted wooden pergola",
+            "notes": "297 sq.ft. shaded outdoor teak dining, hanging swing & Edison string lights."
           }
         ]
       }

@@ -22,12 +22,12 @@ const ELEV_BADGE = {
   third: '3',
 };
 
-// Clear showcase teleport destinations per floor (V2 layout)
+// Clear showcase teleport destinations per floor (V3 Spacious & Secure Layout)
 const TELEPORT_SPOTS = {
-  ground: { x: 34.0, y: FLOOR_Y.ground, z: 9.5, yaw: 0.15 },
-  first: { x: 28.25, y: FLOOR_Y.first, z: 14.5, yaw: 0.15 },
-  second: { x: 22.5, y: FLOOR_Y.second, z: 10.0, yaw: 0.0 },
-  third: { x: 25.0, y: FLOOR_Y.third, z: 14.0, yaw: 0.45 },
+  ground: { x: 27.0, y: FLOOR_Y.ground, z: 16.0, yaw: 0.0 },
+  first: { x: 21.0, y: FLOOR_Y.first, z: 16.5, yaw: -0.45 },
+  second: { x: 21.5, y: FLOOR_Y.second, z: 17.5, yaw: 0.0 },
+  third: { x: 24.5, y: FLOOR_Y.third, z: 18.0, yaw: 0.35 },
 };
 
 // === 1. Renderer & Scene Setup ===
@@ -50,7 +50,7 @@ scene.background = new THREE.Color(0xc9dff2);
 scene.fog = new THREE.Fog(0xd8e6f2, 95, 260);
 
 const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.25, 420);
-camera.position.set(34.5, 6.2, 37.5);
+camera.position.set(27.0, 6.2, 37.5);
 
 // === 2. Procedural Gradient Sky Dome (Zero External Assets) ===
 const skyUniforms = {
@@ -604,7 +604,7 @@ function getCurrentRoom() {
     return {
       name: 'Front Sidewalk & Main Entry',
       floor: 'ground',
-      vastu: x >= 26 ? 'SE Entry (S3-S4 Uchcha Pada) ★' : 'South Commercial Frontage',
+      vastu: x >= 24.5 ? 'SE Entry (S3-S4 Uchcha Pada) ★' : 'South Commercial Frontage',
       x: 0,
       z: 26.0,
       w: 45,

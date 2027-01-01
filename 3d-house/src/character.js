@@ -148,8 +148,8 @@ export function createCharacterController({
   const avatar = createAvatarMesh(THREE);
   scene.add(avatar.root);
 
-  // Spawn right outside the open SE Main Driveway Gate on the South sidewalk, facing North (-Z) into the house!
-  const pos = new THREE.Vector3(34.5, 0.0, 29.0);
+  // Spawn right outside the open SE Pedestrian Entry Gate on South sidewalk, facing North (-Z) straight toward Locked Ground Main Security Door!
+  const pos = new THREE.Vector3(27.0, 0.0, 29.0);
   let vy = 0;
   let yaw = 0.0; // 0 = facing North (-Z), +PI/2 = facing West (-X), -PI/2 = facing East (+X)
   let pitch = -0.14;
@@ -160,15 +160,15 @@ export function createCharacterController({
   let cameraMode = 'third'; // 'third' | 'first' | 'orbit'
   let maxVisibleFloorIdx = 3;
   let thirdDist = 8.4;
-  const smoothCamPos = new THREE.Vector3(34.5, 6.2, 37.5);
-  const smoothCamLook = new THREE.Vector3(34.5, 4.2, 27.0);
+  const smoothCamPos = new THREE.Vector3(27.0, 6.2, 37.5);
+  const smoothCamLook = new THREE.Vector3(27.0, 4.2, 26.5);
 
   // Dollhouse Orbit camera state
-  const orbitTarget = new THREE.Vector3(22.5, 19.0, 13.0);
-  const orbitTargetGoal = new THREE.Vector3(22.5, 19.0, 13.0);
+  const orbitTarget = new THREE.Vector3(22.5, 19.0, 14.5);
+  const orbitTargetGoal = new THREE.Vector3(22.5, 19.0, 14.5);
   let orbitAzimuth = 0.42; // radians around Y from +Z (South-East 3/4 view)
   let orbitElevation = 0.44;
-  let orbitRadius = 69.0;
+  let orbitRadius = 70.0;
 
   // Animation accumulators
   let stridePhase = 0;
@@ -195,13 +195,10 @@ export function createCharacterController({
     // World outer bounds
     if (nx < -24 || nx > 69 || nz < -2 || nz > 68) return true;
 
-    // Upper floor boundary guard so player doesn't accidentally walk off edges/voids
+    // V3 Upper floor boundary guard: Z >= 2.85 (protects 2'-6" North open-to-sky ventilation passage)
+    // and Z <= 28.65 (allows full walking onto 3'-0" outward cantilevered South balconies!). Zero OTS voids!
     if (ny > 3.5) {
-      if (nx < 0.35 || nx > 44.65 || nz < 0.35 || nz > 25.65) return true;
-      // Guard V2 NW OTS void (X: 7.5..11.0, Z: 0..6.0) on 1st/2nd/3rd floors
-      if (nx > 7.6 && nx < 10.9 && nz > 0.1 && nz < 5.9) return true;
-      // Guard V2 NE OTS void (X: 39.5..45.0, Z: 0..6.5) on 1st/2nd/3rd floors
-      if (nx > 39.6 && nx < 44.9 && nz > 0.1 && nz < 6.4) return true;
+      if (nx < 0.35 || nx > 44.65 || nz < 2.85 || nz > 28.65) return true;
     }
 
     const pMinX = nx - PLAYER_RADIUS;
@@ -233,12 +230,12 @@ export function createCharacterController({
   }
 
   function getSupportY(x, z, curY) {
-    // 1. Inside V2 Elevator Shaft (X: 27.5..33.0, Z: 0..4.95)
-    if (x >= 27.65 && x <= 32.85 && z >= 0.35 && z <= 4.95) {
+    // 1. Inside V3 Elevator Shaft (X: 30.65..35.85, Z: 2.65..8.35)
+    if (x >= 30.65 && x <= 35.85 && z >= 2.65 && z <= 8.35) {
       return elevator.getCabY();
     }
 
-    // 2. Inside Clockwise Staircase
+    // 2. Inside V3 Clockwise Staircase
     const stairY = getStairSupportY(x, z, curY);
     if (stairY !== null) {
       return stairY;
@@ -610,14 +607,14 @@ export function createCharacterController({
       }
     }
 
-    // Check if riding inside moving elevator
+    // Check if riding inside moving elevator (or standing inside the Enclosed Lift/Stair Foyer)
     const insideLift = elevator.isPlayerInside(pos.x, pos.y, pos.z);
     const nearLift =
       !insideLift &&
-      pos.x >= 26.5 &&
-      pos.x <= 34.0 &&
-      pos.z >= 4.7 &&
-      pos.z <= 9.5 &&
+      pos.x >= 24.5 &&
+      pos.x <= 30.85 &&
+      pos.z >= 2.6 &&
+      pos.z <= 9.9 &&
       Math.abs(pos.y - FLOOR_Y[getFloorNameFromY(pos.y)]) < 2.0;
 
     if (typeof onElevatorPrompt === 'function') {

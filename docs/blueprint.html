@@ -3,66 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>45' × 26' V2 Spacious &amp; Private Vastu Blueprint</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <title>45' × 26' V3 Spacious, Ventilated &amp; 3-Layer Secure Vastu Blueprint</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
+    :root {
+      --background: #0f141c;
+      --card: #161d28;
+      --border: #2a3446;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #e5b869;
+      --primary-foreground: #111827;
+      --success: #34d399;
+      --error: #f87171;
+      --chart-1: #f59e0b;
+      --chart-2: #8b5cf6;
+      --chart-3: #fb923c;
+      --chart-4: #0ea5e9;
+      --chart-5: #ec4899;
+    }
     .room-group { cursor: pointer; transition: opacity 0.15s ease; }
-    .room-group:hover .room-rect { filter: brightness(1.06); stroke-width: 2.5; }
-    .room-group.selected .room-rect { stroke: var(--primary); stroke-width: 3.5; }
+    .room-group:hover .room-rect { filter: brightness(1.1); stroke-width: 2.4; }
+    .room-group.selected .room-rect { stroke: var(--primary); stroke-width: 3.4; }
     .cad-grid-bg {
       background-image:
-        linear-gradient(to right, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px),
-        linear-gradient(to bottom, color-mix(in srgb, var(--border) 45%, transparent) 1px, transparent 1px);
+        linear-gradient(to right, rgba(148,163,184,0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148,163,184,0.09) 1px, transparent 1px);
       background-size: 20px 20px;
     }
   </style>
-<style>
-  :root {
-    --background: #0f172a; --card: #1e293b; --border: #334155; --card-border: #334155;
-    --foreground: #f8fafc; --muted-foreground: #94a3b8; --code-foreground: #e2e8f0;
-    --primary: #38bdf8; --primary-foreground: #0f172a; --accent: #334155; --link: #38bdf8;
-    --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
-    --chart-1: #38bdf8; --chart-2: #a78bfa; --chart-3: #f59e0b; --chart-4: #2dd4bf; --chart-5: #f472b6; --chart-6: #94a3b8;
-  }
-</style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
 
-    <!-- Header -->
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div class="space-y-1">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">V2 Spacious &amp; Private Vastu Plan</span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">South Road (45') · Right = East Entry</span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">All 9 Walkthrough Fixes Applied</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">V3 Spacious &amp; Secure Vastu Plan</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">2'-6" North Ventilation Strip (Full 45')</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">3'-0" Cantilever Balconies · 3-Layer Locked Main Doors</span>
         </div>
-        <h1 class="text-lg sm:text-xl font-bold tracking-tight">45' × 26' V2 Vastu 4-Floor Plan — Spacious, Private &amp; Couples-Friendly</h1>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight">45' × 26' V3 Vastu 4-Floor Blueprint — Zero Congestion &amp; Full Cross-Ventilation</h1>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-          Floor 1 = Ground · Floor 2 = Living/Kitchen/Bed 1 · Floor 3 = 2 Separated Couples Suites · Floor 4 = Proper Penthouse &amp; Grass Terrace
+          Floor 1 = Ground (Shops + Parking + Locked Main Door) · Floor 2 = 31'-6" Great Room + SW Suite · Floor 3 = 2 Separated Couple Suites · Floor 4 = 288 sq.ft. Penthouse &amp; Terrace
         </p>
       </div>
-
-      <div class="flex items-center gap-1.5 bg-[var(--background)] border border-[var(--border)] rounded-lg p-1 self-start lg:self-center">
-        <button id="btn-v2" onclick="setPlanMode('v2')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">
-          V2 Improved Plan
-        </button>
-        <button id="btn-v1" onclick="setPlanMode('v1')" class="px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">
-          V1 (Issues Found)
-        </button>
-      </div>
+      <a href="./index.html" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] self-start lg:self-center whitespace-nowrap">
+        Walk Inside 3D House →
+      </a>
     </header>
 
-    <!-- Floor Tabs + Toggles -->
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 lg:pb-0">
         <button data-floor="ground" onclick="setFloor('ground')" class="floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">Floor 1 (Ground)</button>
-        <button data-floor="first" onclick="setFloor('first')" class="floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">Floor 2 (Living)</button>
-        <button data-floor="second" onclick="setFloor('second')" class="floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">Floor 3 (2 Couples)</button>
+        <button data-floor="first" onclick="setFloor('first')" class="floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">Floor 2 (1st Floor)</button>
+        <button data-floor="second" onclick="setFloor('second')" class="floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">Floor 3 (2nd Floor)</button>
         <button data-floor="third" onclick="setFloor('third')" class="floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">Floor 4 (Penthouse)</button>
         <button data-floor="all" onclick="setFloor('all')" class="floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors">All 4 Floors</button>
       </div>
-
       <div class="flex flex-wrap items-center gap-3 text-xs border-t lg:border-t-0 pt-2 lg:pt-0 border-[var(--border)]">
         <label class="flex items-center gap-1.5 cursor-pointer select-none font-semibold" style="color: var(--primary);">
           <input type="checkbox" id="toggle-vastu" checked onchange="render()" class="accent-[var(--primary)]" />
@@ -73,480 +71,297 @@
           <span>Dimensions</span>
         </label>
         <label class="flex items-center gap-1.5 cursor-pointer select-none">
-          <input type="checkbox" id="toggle-furn" checked onchange="render()" class="accent-[var(--primary)]" />
-          <span>Furniture &amp; Doors</span>
-        </label>
-        <label class="flex items-center gap-1.5 cursor-pointer select-none">
           <input type="checkbox" id="toggle-cols" checked onchange="render()" class="accent-[var(--primary)]" />
           <span>RCC Columns</span>
         </label>
       </div>
     </div>
 
-    <!-- Main Workspace -->
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-
-      <!-- Blueprint Canvas -->
       <div class="xl:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden">
         <div class="px-4 py-3 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 id="floor-title" class="text-sm sm:text-base font-bold">Floor 1 — Ground Floor</h2>
+            <h2 id="floor-title" class="text-sm sm:text-base font-bold"></h2>
             <p id="floor-subtitle" class="text-xs text-[var(--muted-foreground)]"></p>
           </div>
           <div class="flex items-center gap-2 text-xs font-mono">
             <span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">N↑ · E→ · S↓ · W←</span>
-            <span id="floor-height-badge" class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">Ht: 11'-0"</span>
+            <span id="floor-height-badge" class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]"></span>
           </div>
         </div>
-
         <div id="svg-container" class="cad-grid-bg p-3 sm:p-4 overflow-x-auto"></div>
-
         <div class="px-4 py-2.5 border-t border-[var(--border)] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--muted-foreground)]">
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--chart-1) 35%, var(--card)); border: 1px solid var(--chart-1);"></span>Living / Lounge / Pooja</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--chart-2) 35%, var(--card)); border: 1px solid var(--chart-2);"></span>Master Bedroom / Penthouse</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--chart-3) 35%, var(--card)); border: 1px solid var(--chart-3);"></span>Single Dining / SE Kitchen</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--chart-4) 35%, var(--card)); border: 1px solid var(--chart-4);"></span>Attached Bath (En-Suite)</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--chart-5) 35%, var(--card)); border: 1px solid var(--chart-5);"></span>Isolated Shops</span>
-          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background: color-mix(in srgb, var(--success) 32%, var(--card)); border: 1px solid var(--success);"></span>Grass Terrace / Balcony</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:rgba(56,189,248,0.25);border:1px solid #38bdf8;"></span>2'-6" North Ventilation</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:rgba(245,158,11,0.25);border:1px solid #f59e0b;"></span>Living / Lounge / Pooja</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:rgba(139,92,246,0.25);border:1px solid #8b5cf6;"></span>Master Suites / Closet</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:rgba(239,68,68,0.22);border:1px solid #ef4444;"></span>SE Kitchen / Dining</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:rgba(16,185,129,0.22);border:1px solid #10b981;"></span>Cantilever Balcony / Lawn</span>
+          <span class="flex items-center gap-1.5"><span class="w-4 h-1.5 rounded-sm inline-block" style="background:#f59e0b;"></span>Lockable Main Security Door</span>
         </div>
       </div>
 
-      <!-- Right Sidebar -->
       <div class="xl:col-span-4 space-y-4">
-
-        <!-- Inspector -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
           <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
             <h3 class="text-sm font-bold">Room &amp; Vastu Inspector</h3>
             <span id="inspector-badge" class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">Select a room</span>
           </div>
           <div id="inspector-content" class="space-y-2.5 text-xs">
-            <p class="text-[var(--muted-foreground)]">Click any room on the floor plan to inspect exact dimensions, area, Vastu zone, and V2 walkthrough fixes.</p>
+            <p class="text-[var(--muted-foreground)]">Click any room on the floor plan to inspect exact dimensions, area, Vastu zone, and V3 design notes.</p>
           </div>
         </div>
-
-        <!-- V2 Fixes Checklist -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
-          <h3 id="analysis-heading" class="text-sm font-bold border-b border-[var(--border)] pb-2">All 9 Walkthrough Fixes in V2</h3>
+          <h3 class="text-sm font-bold border-b border-[var(--border)] pb-2">V3 Key Architectural Upgrades</h3>
           <ul id="analysis-list" class="space-y-2 text-xs leading-relaxed"></ul>
         </div>
-
       </div>
     </div>
   </div>
 
   <script>
     const COLUMNS = [
-      { x: 0.4, y: 0.4 }, { x: 14.0, y: 0.4 }, { x: 26.5, y: 0.4 }, { x: 33.0, y: 0.4 }, { x: 44.6, y: 0.4 },
-      { x: 0.4, y: 7.5 }, { x: 14.0, y: 7.5 }, { x: 26.5, y: 7.5 }, { x: 33.0, y: 6.5 }, { x: 44.6, y: 6.5 },
-      { x: 0.4, y: 22.5 }, { x: 13.0, y: 22.5 }, { x: 26.0, y: 22.5 }, { x: 44.6, y: 22.5 }
+      {x:0.4,y:2.6},{x:13.5,y:2.6},{x:24.5,y:2.6},{x:30.5,y:2.6},{x:36.0,y:2.6},{x:44.6,y:2.6},
+      {x:0.4,y:10.0},{x:13.5,y:10.0},{x:24.5,y:10.0},{x:30.5,y:8.5},{x:36.0,y:8.5},{x:44.6,y:10.0},
+      {x:0.4,y:25.6},{x:13.5,y:25.6},{x:24.5,y:25.6},{x:36.0,y:25.6},{x:44.6,y:25.6}
     ];
 
-    const PLANS = {
-      v2: {
-        highlights: [
-          { tag: "1 · Shops Walled Off", text: "100% solid 9\" masonry wall at X=26'-0\" between Shop 2 and Car Parking — ZERO doors, windows, or glass connecting shops to residential parking." },
-          { tag: "2 · Luggage-Friendly Lobby", text: "1'-0\" separation + generous 5'-0\" to 6'-0\" deep open Lift & Stair Arrival Lobby on EVERY floor — walk easily into stairs or lift with big suitcases!" },
-          { tag: "3 · Lockable Main Door", text: "Grand 4'-6\" wide carved teak Double Main Entrance Door on Floor 2 cleanly separates the Lift/Stair Arrival Lobby from your Living Hall." },
-          { tag: "4 · No Extra Common Baths", text: "Removed common bathrooms on Floor 2 and Floor 3 — every bedroom has a true private en-suite attached bath, freeing up huge living & wardrobe space!" },
-          { tag: "5 · Single Dining + Open Kitchen", text: "Removed the duplicate breakfast island / 2nd dining table — ONE spacious 6-seater Dining Table + sleek L-shaped SE Open Kitchen (East-facing stove)." },
-          { tag: "6 · Bed 1 Complete Privacy", text: "Floor 2 Bedroom 1 door sits near the South front (away from stairs) with headboard tucked behind a wardrobe screen — bed is NEVER visible from stairs or main door!" },
-          { tag: "7 · Couples Separated (15' Buffer!)", text: "Floor 3 puts Master Suite 2 on the FAR LEFT (SW) and Master Suite 3 on the FAR RIGHT (East/SE), separated by a 15'-0\" wide Family Lounge — ZERO shared bedroom wall!" },
-          { tag: "8 · Proper Floor 4 Penthouse", text: "Full 17'-6\" × 15'-0\" (262 sq.ft.) enclosed SW Master Penthouse Bedroom with King bed, reading sofa, walk-in closet & NW attached bath (+ elevated SW 2,500L Water Tank above roof)." }
-        ],
-        floors: {
-          ground: {
-            label: "Floor 1 — Ground Floor (V2)",
-            subtitle: "2 Isolated Shops Left (Solid Masonry Wall!) · Wide East Entry & 2-Car Parking · 6' Luggage Lobby · NE Sump",
-            height: "11'-0\"",
-            solidWallX: { x: 26.0, y1: 7.5, y2: 26.0, label: "SOLID WALL (NO SHOP CONNECTION)" },
-            rooms: [
-              { id: "v2g_wc", name: "Shop Staff WC (Isolated)", short: "Shop WC\n7'-6\"×7'-6\"", type: "bathroom", vastu: "NW (Vayavya) ★ BEST", x: 0, y: 0, w: 7.5, h: 7.5, vent: "Exhaust to NW OTS", notes: "Accessed ONLY from Shop 1/2 rear zone — never connected to residential parking." },
-              { id: "v2g_ots_nw", name: "NW OTS / Plumbing Base", short: "NW\nOTS", type: "ots", vastu: "NW ✓", x: 7.5, y: 0, w: 3.5, h: 7.5, vent: "Vertical shaft", notes: "Consolidated plumbing duct." },
-              { id: "v2g_store", name: "Shop 2 Store", short: "Store", type: "utility", vastu: "NNW ✓", x: 11, y: 0, w: 3, h: 7.5, vent: "NW OTS", notes: "Private shop storage." },
-              { id: "v2g_stairs", name: "Clockwise Staircase (Wide)", short: "CLOCKWISE STAIRS\n12'-6\"×7'-6\"", type: "core", vastu: "Clockwise (W→N→E) ✓", x: 14, y: 0, w: 12.5, h: 7.5, vent: "Lobby daylight", notes: "3'-6\" flights opening straight onto the 6'-0\" deep luggage-friendly arrival lobby." },
-              { id: "v2g_lift", name: "MRL Lift (6-Pax)", short: "LIFT\n5'-6\"×6'-6\"", type: "core", vastu: "North-Center ✓", x: 27.5, y: 0, w: 5.5, h: 6.5, vent: "Shaft vent", notes: "1'-0\" column gap from stairs + wide 6'-0\" front lobby for easy luggage movement." },
-              { id: "v2g_sump", name: "NE Sump & Borewell", short: "NE SUMP &\nBOREWELL", type: "utility", vastu: "NE (Ishanya) ★ BEST", x: 33, y: 0, w: 6.5, h: 6.5, vent: "Hatch", notes: "10,000L Underground Sump & Borewell in pure North-East." },
-              { id: "v2g_ots_ne", name: "NE OTS Light Court", short: "NE OTS\n5'-6\"×6'-6\"", type: "ots", vastu: "NE (Ishanya) ★ BEST", x: 39.5, y: 0, w: 5.5, h: 6.5, vent: "Open sky", notes: "Rainwater pit & greenery." },
-              { id: "v2g_shop1", name: "Shop 1 (Left / SW)", short: "Shop 1 (SW)\n13'-0\"×16'-6\"", type: "commercial", vastu: "SW Solid Mass ✓", x: 0, y: 7.5, w: 13, h: 16.5, vent: "South road front", notes: "215 sq.ft. independent retail shop." },
-              { id: "v2g_ap1", name: "Shop 1 Apron", short: "Apron", type: "exterior", vastu: "South", x: 0, y: 24, w: 13, h: 2, vent: "Street", notes: "2' front step." },
-              { id: "v2g_shop2", name: "Shop 2 (Completely Walled Off)", short: "Shop 2 (South)\n13'-0\"×16'-6\"\n(SOLID WALL →)", type: "commercial", vastu: "South-Center ✓", x: 13, y: 7.5, w: 13, h: 16.5, vent: "South road front", notes: "V2 FIX: 100% SOLID full-height masonry wall at X=26'-0\" — zero doors or glass connecting to car parking!" },
-              { id: "v2g_ap2", name: "Shop 2 Apron", short: "Apron", type: "exterior", vastu: "South", x: 13, y: 24, w: 13, h: 2, vent: "Street", notes: "2' front step." },
-              { id: "v2g_lobby", name: "Wide Luggage-Friendly Arrival Lobby", short: "WIDE ARRIVAL LOBBY (19'-0\" × 6'-0\")\nEasy Luggage Access to Lift & Stairs", type: "circulation", vastu: "East Arrival ★ V2 FIX", x: 26, y: 6.5, w: 19, h: 6, vent: "Open to parking", notes: "V2 FIX: Wide 6'-0\" deep marble lobby giving spacious, obstruction-free luggage entry to BOTH Lift & Clockwise Stairs!" },
-              { id: "v2g_park", name: "Main Entry Gate & 2-Car Parking (Right)", short: "MAIN ENTRY & 2-CAR PARKING\n19'-0\" × 13'-6\" (+ 6' Lobby = 19'-6\" Clear)", type: "parking", vastu: "SE / East (S3-S4) ★ BEST", x: 26, y: 12.5, w: 19, h: 13.5, vent: "Full 19' South-East gate", notes: "Right-side Vastu entry (S3-S4); fits 2 cars side-by-side + scooter; completely isolated from shops." }
-            ]
-          },
-          first: {
-            label: "Floor 2 — 1st Floor Main Residence (V2)",
-            subtitle: "4'-6\" Lockable Main Door · Spacious Living + Single Dining + Sleek SE Open Kitchen · Private SW Bed 1 · NO Common Bath!",
-            height: "10'-6\"",
-            mainDoor: { x: 26.0, y: 12.0, w: 4.5, label: "4'-6\" MAIN DOUBLE DOOR" },
-            rooms: [
-              { id: "v2f1_bath1", name: "Attached Bath 1 (En-Suite)", short: "Attached\nBath 1\n7'-6\"×7'-6\"", type: "bathroom", vastu: "NW (Vayavya) ★ BEST", x: 0, y: 0, w: 7.5, h: 7.5, vent: "Window to NW OTS", notes: "Luxury 56 sq.ft. en-suite bath inside Bedroom 1. Common bath removed per your request!" },
-              { id: "v2f1_ots_nw", name: "NW OTS Shaft", short: "NW\nOTS", type: "ots", vastu: "NW ✓", x: 7.5, y: 0, w: 3.5, h: 6, vent: "Open sky", notes: "Natural ventilation for Bath 1." },
-              { id: "v2f1_ward1", name: "Walk-in Wardrobe 1", short: "Walk-in\nCloset", type: "bedroom", vastu: "NNW ✓", x: 11, y: 0, w: 3, h: 7.5, vent: "Private", notes: "Space reclaimed from removing common bath — now a dedicated walk-in closet!" },
-              { id: "v2f1_bed1", name: "Bedroom 1 (Private SW Suite)", short: "Bedroom 1 (SW)\n14'-6\" × 15'-0\"\n(Private South Entry)", type: "bedroom", vastu: "SW (Nairutya) ★ BEST", x: 0, y: 7.5, w: 14.5, h: 15, vent: "SW Balcony slider", notes: "V2 FIX: Huge 217 sq.ft. suite! Door moved to X=14'-6\", Y=18'-21' (away from stairs) and bed tucked behind privacy wardrobe screen so bed is NEVER visible from stairs or main door!" },
-              { id: "v2f1_stairs", name: "Clockwise Staircase", short: "STAIRS (CW)", type: "core", vastu: "Clockwise ✓", x: 14, y: 0, w: 12.5, h: 7.5, vent: "Lobby", notes: "Opens onto wide external Lift/Stair Lobby." },
-              { id: "v2f1_lift", name: "MRL Lift", short: "LIFT", type: "core", vastu: "North-Center ✓", x: 27.5, y: 0, w: 5.5, h: 6.5, vent: "Shaft", notes: "Opens onto wide external Lift/Stair Lobby." },
-              { id: "v2f1_lobby", name: "External Lift/Stair Lobby + Main Door", short: "WIDE LIFT & STAIR LOBBY (18'-6\"×4'-6\")\n[ 4'-6\" LOCKABLE MAIN DOOR ↓ ]", type: "circulation", vastu: "NE/East Arrival ★ V2 FIX", x: 14.5, y: 7.5, w: 18.5, h: 4.5, vent: "Bright lobby", notes: "V2 FIX: Proper lockable 4'-6\" Double Teak MAIN ENTRANCE DOOR separates the public stair/lift landing from your Living Hall, with spacious room for luggage!" },
-              { id: "v2f1_hall", name: "Grand Spacious Living Hall", short: "SPACIOUS LIVING HALL\n18'-6\" × 10'-6\"\n(Flows Open to Dining!)", type: "living", vastu: "Open Brahmasthan ★ BEST", x: 14.5, y: 12, w: 18.5, h: 10.5, vent: "18'-6\" South balcony glass", notes: "V2 FIX: Wide, uncluttered Living Hall flowing completely open into Dining & L-shaped SE Kitchen (30'-6\" open social expanse!)." },
-              { id: "v2f1_pooja", name: "NE Pooja / Mandir", short: "NE POOJA\n6'-6\"×6'-6\"", type: "living", vastu: "NE (Ishanya) ★ BEST", x: 33, y: 0, w: 6.5, h: 6.5, vent: "NE OTS light", notes: "Sacred Pooja room facing East/North." },
-              { id: "v2f1_ots_ne", name: "NE OTS Daylight Well", short: "NE OTS\n5'-6\"×6'-6\"", type: "ots", vastu: "NE (Ishanya) ★ BEST", x: 39.5, y: 0, w: 5.5, h: 6.5, vent: "Open sky", notes: "Morning sunlight court." },
-              { id: "v2f1_dining", name: "Dining Area (ONE 6-Seater Table)", short: "SINGLE DINING\n12'-0\" × 7'-6\"\n(Spacious!)", type: "dining", vastu: "East ★ V2 FIX", x: 33, y: 6.5, w: 12, h: 7.5, vent: "NE OTS cross-breeze", notes: "V2 FIX: ONE clean 6-seater dining table with wide open walking clearance all around (duplicate 2nd table/island removed!)." },
-              { id: "v2f1_kitchen", name: "Sleek L-Shaped SE Open Kitchen", short: "L-SHAPED SE KITCHEN\n12'-0\" × 8'-6\"\n(No Cluttered Island!)", type: "kitchen", vastu: "SE (Agni Corner) ★ BEST", x: 33, y: 14, w: 12, h: 8.5, vent: "SE Utility + East Chimney", notes: "V2 FIX: Clean open L-shaped kitchen with East-wall stove (cook faces EAST), NE sink, and wide open floor space!" },
-              { id: "v2f1_bal1", name: "SW Balcony 1", short: "SW Balcony (14'-6\"×3'-6\")", type: "balcony", vastu: "SW Front", x: 0, y: 22.5, w: 14.5, h: 3.5, vent: "South road", notes: "Private balcony." },
-              { id: "v2f1_bal_h", name: "South Living Balcony", short: "Living Balcony (18'-6\"×3'-6\")", type: "balcony", vastu: "South Front", x: 14.5, y: 22.5, w: 18.5, h: 3.5, vent: "South road", notes: "Spacious family sit-out." },
-              { id: "v2f1_bal_u", name: "SE Kitchen Utility Balcony", short: "Louvered Utility (12'×3'-6\")", type: "balcony", vastu: "SE Front", x: 33, y: 22.5, w: 12, h: 3.5, vent: "Louvered", notes: "Washing machine & utility sink behind sleek louvers." }
-            ]
-          },
-          second: {
-            label: "Floor 3 — 2nd Floor (2 Separated Couples Suites · V2)",
-            subtitle: "Couple Suite A (Far Left SW) · 15'-0\" Wide Family Lounge Privacy Buffer · Couple Suite B (Far Right East/SE) · NO Common Bath!",
-            height: "10'-6\"",
-            rooms: [
-              { id: "v2f2_bath2", name: "Master Bath 2 (En-Suite)", short: "Attached\nBath 2\n7'-6\"×7'-6\"", type: "bathroom", vastu: "NW (Vayavya) ★ BEST", x: 0, y: 0, w: 7.5, h: 7.5, vent: "Window to NW OTS", notes: "Private direct en-suite bath for Couple Suite A." },
-              { id: "v2f2_ots_nw", name: "NW OTS Shaft", short: "NW\nOTS", type: "ots", vastu: "NW ✓", x: 7.5, y: 0, w: 3.5, h: 6, vent: "Open sky", notes: "Natural ventilation." },
-              { id: "v2f2_ward2", name: "Walk-in Wardrobe 2", short: "Closet 2", type: "bedroom", vastu: "NNW ✓", x: 11, y: 0, w: 3, h: 7.5, vent: "Private", notes: "Walk-in dressing for Couple Suite A." },
-              { id: "v2f2_bed2", name: "Master Suite 2 (Couple A · Far Left)", short: "COUPLE SUITE A (SW)\n15'-0\" × 15'-0\"\n(225 sq.ft. · Private!)", type: "bedroom", vastu: "SW (Nairutya) ★ V2 FIX", x: 0, y: 7.5, w: 15, h: 15, vent: "SW Balcony slider", notes: "V2 FIX: Huge 225 sq.ft. Master Suite on the FAR LEFT — separated by 15 FULL FEET of Family Lounge from Couple Suite B! Zero shared bedroom walls!" },
-              { id: "v2f2_stairs", name: "Clockwise Staircase", short: "STAIRS (CW)", type: "core", vastu: "Clockwise ✓", x: 14, y: 0, w: 12.5, h: 7.5, vent: "Central Lounge", notes: "Opens straight into the spacious 15'×15' Central Family Lounge!" },
-              { id: "v2f2_lift", name: "MRL Lift", short: "LIFT", type: "core", vastu: "North-Center ✓", x: 27.5, y: 0, w: 5.5, h: 6.5, vent: "Shaft", notes: "Wide luggage-friendly arrival straight into the Central Family Lounge!" },
-              { id: "v2f2_lounge", name: "Central Family Lounge (15' Couples Buffer!)", short: "15'-0\" WIDE\nFAMILY LOUNGE\n(Acoustic Privacy Buffer!)", type: "living", vastu: "Open Brahmasthan ★ V2 FIX", x: 15, y: 7.5, w: 15, h: 15, vent: "15' South Balcony glazing", notes: "V2 FIX: 225 sq.ft. bright central Family Lounge completely separates Couple Suite A (Left) and Couple Suite B (Right) with zero shared wall!" },
-              { id: "v2f2_study", name: "NE Study / Meditation Alcove", short: "NE STUDY\n6'-6\"×6'-6\"", type: "living", vastu: "NE (Ishanya) ★ BEST", x: 33, y: 0, w: 6.5, h: 6.5, vent: "NE OTS light", notes: "Stacked cleanly over Floor 2 NE Pooja — keeps NE sacred & 100% toilet-free!" },
-              { id: "v2f2_ots_ne", name: "NE OTS Daylight Well", short: "NE OTS\n5'-6\"×6'-6\"", type: "ots", vastu: "NE (Ishanya) ★ BEST", x: 39.5, y: 0, w: 5.5, h: 6.5, vent: "Open sky", notes: "Daylight & exhaust court." },
-              { id: "v2f2_dress3", name: "Dressing Alcove 3 (Inside Suite B)", short: "Dressing 3\n8'-6\"×6'-0\"", type: "bedroom", vastu: "East ✓", x: 30, y: 6.5, w: 8.5, h: 6, vent: "Inside Suite B", notes: "Walk-in wardrobe & entry foyer inside Master Suite 3 leading privately to Master Bath 3." },
-              { id: "v2f2_bath3", name: "Master Bath 3 (En-Suite · East)", short: "Attached\nBath 3\n6'-6\"×6'-0\"", type: "bathroom", vastu: "East (Outside NE & Off Stove) ✓", x: 38.5, y: 6.5, w: 6.5, h: 6, vent: "Exhaust window into NE/East OTS", notes: "V2 FIX: Direct en-suite attached bath INSIDE Couple Suite B (NO common bath!). Sits over Floor 2 Dining (NOT in NE corner, NOT over Pooja, NOT over Kitchen stove!)." },
-              { id: "v2f2_bed3", name: "Master Suite 3 (Couple B · Far Right)", short: "COUPLE SUITE B (E/SE)\n15'-0\" × 10'-0\" + Dressing\n(201 sq.ft. · Private!)", type: "bedroom", vastu: "East / SE ★ V2 FIX", x: 30, y: 12.5, w: 15, h: 10, vent: "SE Balcony slider", notes: "V2 FIX: Completely private 201 sq.ft. Couple Suite B on the FAR RIGHT with en-suite bath & private balcony — 15 ft away from Couple Suite A!" },
-              { id: "v2f2_bal2", name: "SW Master Balcony 2", short: "Couple A Balcony (15'×3'-6\")", type: "balcony", vastu: "SW Front", x: 0, y: 22.5, w: 15, h: 3.5, vent: "South road", notes: "Private balcony." },
-              { id: "v2f2_bal_c", name: "Central Lounge Balcony", short: "Lounge Balcony (15'×3'-6\")", type: "balcony", vastu: "South Front", x: 15, y: 22.5, w: 15, h: 3.5, vent: "South road", notes: "Central sit-out." },
-              { id: "v2f2_bal3", name: "SE Master Balcony 3", short: "Couple B Balcony (15'×3'-6\")", type: "balcony", vastu: "SE Front", x: 30, y: 22.5, w: 15, h: 3.5, vent: "South road", notes: "Private balcony." }
-            ]
-          },
-          third: {
-            label: "Floor 4 — 3rd Floor (Proper Penthouse & Grass Terrace · V2)",
-            subtitle: "Proper 262 sq.ft. Enclosed SW Master Penthouse Bedroom + Attached Bath + Elevated SW Tank · Lush Grass Terrace & Pergola",
-            height: "10'-6\" (+ SW Tank)",
-            rooms: [
-              { id: "v2f3_bath", name: "Penthouse Attached Bath", short: "PH Bath\n7'-6\"×7'-6\"", type: "bathroom", vastu: "NW (Vayavya) ★ BEST", x: 0, y: 0, w: 7.5, h: 7.5, vent: "NW OTS + skylight", notes: "Full 56 sq.ft. luxury attached bath with strong gravity water pressure from elevated SW Tank." },
-              { id: "v2f3_ots_nw", name: "NW OTS Skylight Curb", short: "NW\nHood", type: "ots", vastu: "NW ✓", x: 7.5, y: 0, w: 3.5, h: 6, vent: "Louvered rain hood", notes: "18\" curb + rain hood." },
-              { id: "v2f3_closet", name: "Penthouse Walk-in Closet", short: "Closet", type: "bedroom", vastu: "NNW ✓", x: 11, y: 0, w: 3, h: 7.5, vent: "Private", notes: "Full walk-in wardrobe." },
-              { id: "v2f3_ph", name: "Proper SW Penthouse Master Bedroom", short: "PROPER PENTHOUSE SUITE\n17'-6\" × 15'-0\" (262 sq.ft.)\nKing Bed + Sofa + 2500L SW Tank Above", type: "bedroom", vastu: "SW Tallest & Heaviest ★ V2 FIX", x: 0, y: 7.5, w: 17.5, h: 15, vent: "Solid walls + East & South sliders", notes: "V2 FIX: A REAL, spacious 262 sq.ft. enclosed Master Bedroom with solid insulated walls, lockable door, King bed, reading sofa, TV unit, attached bath, and 2,500L Overhead Water Tank mounted cleanly on its SW roof!" },
-              { id: "v2f3_stairs", name: "Stair End (Mumty)", short: "STAIR END\n(MUMTY)", type: "core", vastu: "N-NW ✓", x: 14, y: 0, w: 12.5, h: 7.5, vent: "Mumty door", notes: "Opens onto wide covered arrival terrace deck." },
-              { id: "v2f3_lift", name: "Lift End (MRL Top)", short: "LIFT\nEND", type: "core", vastu: "North-Center ✓", x: 27.5, y: 0, w: 5.5, h: 6.5, vent: "MRL vent", notes: "Wide luggage-friendly landing onto covered terrace deck." },
-              { id: "v2f3_bar", name: "Covered Arrival Deck & Terrace Bar", short: "WIDE ARRIVAL DECK & BAR (15'-6\"×3'-6\")", type: "kitchen", vastu: "Center-North ✓", x: 17.5, y: 7.5, w: 15.5, h: 3.5, vent: "Shaded open deck", notes: "Wide clear space from Lift & Stairs + compact outdoor sink & mini-fridge." },
-              { id: "v2f3_deck", name: "SW Penthouse Front Deck", short: "Penthouse Deck (17'-6\"×3'-6\")", type: "balcony", vastu: "SW Front", x: 0, y: 22.5, w: 17.5, h: 3.5, vent: "Open sky", notes: "Private WPC front deck." },
-              { id: "v2f3_lawn", name: "Lush Grass Terrace Lawn", short: "GRASS TERRACE LAWN\n15'-6\" × 15'-0\"", type: "terrace", vastu: "Open South / Center ★ BEST", x: 17.5, y: 11, w: 15.5, h: 15, vent: "Open sky", notes: "232 sq.ft. waterproofed green lawn with stepping pavers." },
-              { id: "v2f3_pergola", name: "East / SE Wooden Pergola & Lawn", short: "WOODEN PERGOLA\n& LAWN\n12'-0\"×19'-6\"", type: "terrace", vastu: "East / SE Open ★ BEST", x: 33, y: 6.5, w: 12, h: 19.5, vent: "Open wooden pergola", notes: "234 sq.ft. outdoor teak dining, hanging swing & Edison string lights." },
-              { id: "v2f3_zen", name: "NE Open Zen Garden", short: "NE ZEN\nGARDEN", type: "terrace", vastu: "NE Lowest & Lightest ★ BEST", x: 33, y: 0, w: 6.5, h: 6.5, vent: "Open sky", notes: "100% open & serene North-East garden." },
-              { id: "v2f3_ots_ne", name: "NE OTS Glass Skylight Curb", short: "NE OTS\nHood", type: "ots", vastu: "NE (Ishanya) ✓", x: 39.5, y: 0, w: 5.5, h: 6.5, vent: "Louvered glass", notes: "Rain-hood over NE daylight well." }
-            ]
-          }
-        }
+    const HIGHLIGHTS = [
+      { tag: "1 · 2'-6\" North Ventilation", text: "Full-length 45'-0\" × 2'-6\" open-to-sky rear airflow passage eliminates both cramped OTS shafts and gives direct North daylight & cross-breeze to every floor." },
+      { tag: "2 · 3'-0\" Cantilever Balconies", text: "Upper-floor balconies cantilever outward (Y=26'→29'), reclaiming +3'-6\" of indoor depth across all 45' for spacious, uncluttered rooms." },
+      { tag: "3 · 3-Layer Main Door Security", text: "Ground Floor Lockable Main Door seals BOTH Lift & Stairs inside from Parking, plus dedicated Lockable Main Doors on 1F, 2F & 3F — lift users never exit straight into a room." },
+      { tag: "4 · Zero-Protrusion Core", text: "6'-0\"×7'-6\" Foyer sits between Clockwise Stairs (Left, opens East) and MRL Lift (Right, opens West) — confining the core strictly to Y=2.5..10.0." },
+      { tag: "5 · +40% Larger 1F Great Room", text: "17'-0\"×16'-0\" Grand Living Hall (+5'-6\" deeper than V2) flows seamlessly into 14'-6\"×7'-6\" Dining and 14'-6\"×10'-0\" SE Open Kitchen." },
+      { tag: "6 · 17' Couples Buffer (2F)", text: "Couple Suite A (318 sq.ft. SW) and Couple Suite B (308 sq.ft. SE/E + NE Study) are separated by a 17'-0\"×16'-0\" Central Family Lounge." },
+      { tag: "7 · 288 sq.ft. SW Penthouse", text: "18'-0\"×16'-0\" enclosed Penthouse Master + NW Luxury Bath + elevated 2,500L SW Roof Tank opening onto Grass Lawn, SE Pergola & NE Zen Garden." }
+    ];
+
+    const FLOORS = {
+      ground: {
+        label: "Floor 1 — Ground Floor (V3)",
+        subtitle: "2'-6\" North Ventilation · 2 Isolated Shops (Solid 9\" Wall) · Locked Ground Main Door · 20'-6\" Wide 2-Car Parking + 5' Walkway",
+        height: "11'-0\"",
+        hasCantilever: false,
+        solidWallX: { x: 24.5, y1: 10.0, y2: 26.0 },
+        mainDoor: { x: 25.25, y: 10.0, w: 4.5, label: "🔒 GROUND MAIN DOOR" },
+        rooms: [
+          { id:"g_vent", name:"2'-6\" North Open-to-Sky Ventilation Passage", short:"2'-6\" NORTH VENTILATION PASSAGE (OPEN SKY · FULL 45')", type:"vent", vastu:"North Open ★", x:0, y:0, w:45, h:2.5, vent:"Full 45' open sky", notes:"Accessible via NE maintenance gate; removes all cramped OTS shafts." },
+          { id:"g_wc", name:"Shop Staff WC (Isolated)", short:"Shop WC\n5'-6\"×7'-6\"", type:"bathroom", vastu:"NW Vayavya ★", x:0, y:2.5, w:5.5, h:7.5, vent:"North window", notes:"Isolated to shops only; direct ventilation to North passage." },
+          { id:"g_st", name:"Shop 1 & 2 Back Stores", short:"Shop Stores\n8'-0\"×7'-6\"", type:"utility", vastu:"NNW ✓", x:5.5, y:2.5, w:8, h:7.5, vent:"North windows", notes:"Private commercial rear storage." },
+          { id:"g_stairs", name:"Clockwise Staircase (Enclosed Inside)", short:"STAIRS (CW →)\n11'-0\"×7'-6\"", type:"core", vastu:"Clockwise ✓", x:13.5, y:2.5, w:11, h:7.5, vent:"North window", notes:"100% enclosed behind Ground Main Security Door; opens East into Locked Foyer." },
+          { id:"g_foyer", name:"Locked Ground Entry Foyer", short:"LOCKED\nFOYER\n6'×7'-6\"", type:"foyer", vastu:"N-Center ★", x:24.5, y:2.5, w:6, h:7.5, vent:"North window", notes:"Sealed from Parking by a 4'-6\" Lockable Security Main Door at Y=10'-0\"." },
+          { id:"g_lift", name:"MRL Lift (Opens West Into Foyer)", short:"MRL LIFT\n5'-6\"×6'", type:"core", vastu:"N-Center ✓", x:30.5, y:2.5, w:5.5, h:6, vent:"Shaft", notes:"Solid walls facing Parking & Sump; doors open ONLY West inside Locked Foyer." },
+          { id:"g_sump", name:"NE Underground Sump (10kL) & 2-Wheeler Bay", short:"NE SUMP &\nSCOOTERS\n9'-0\"×6'-0\"", type:"pooja", vastu:"NE Ishanya ★", x:36, y:2.5, w:9, h:6, vent:"Open + NE gate", notes:"10,000L sump & borewell strictly in North-East + scooter bay + rear gate." },
+          { id:"g_s1", name:"Shop 1 (Left / SW)", short:"SHOP 1 (SW)\n13'-6\" × 14'-6\"", type:"commercial", vastu:"SW Mass ✓", x:0, y:10, w:13.5, h:14.5, vent:"South storefront", notes:"196 sq.ft. independent retail shop + 1'-6\" apron." },
+          { id:"g_s2", name:"Shop 2 (Walled Off)", short:"SHOP 2\n11'-0\" × 14'-6\"\n(SOLID WALL →)", type:"commercial", vastu:"S-Center ✓", x:13.5, y:10, w:11, h:14.5, vent:"South storefront", notes:"160 sq.ft. retail shop separated from parking by solid 9\" wall at X=24'-6\"." },
+          { id:"g_ap", name:"Shops Apron", short:"1'-6\" Customer Apron", type:"exterior", vastu:"South", x:0, y:24.5, w:24.5, h:1.5, vent:"Street", notes:"Granite step." },
+          { id:"g_pk", name:"SE Main Gate, 2-Car Parking & 5' Walkway", short:"2-CAR PARKING + 5' PRIVATE WALKWAY\n20'-6\" × 16'-0\" (17'-6\" Car Bays)", type:"parking", vastu:"SE S3-S4 ★", x:24.5, y:10, w:20.5, h:16, vent:"Full 20'-6\" gate", notes:"5'-0\" clear pedestrian lane straight to Locked Main Door + two 7'-9\"×17'-6\" car bays." },
+          { id:"g_pk2", name:"Parking Rear Bay Extension", short:"", type:"parking", vastu:"East", x:30.5, y:8.5, w:14.5, h:1.5, vent:"Open", notes:"Extends both SUV bays to 17'-6\"." }
+        ]
       },
-      v1: {
-        highlights: [
-          { tag: "V1 Issue 1", isWarn: true, text: "Shop 2 had a glass door connecting straight into residential car parking." },
-          { tag: "V1 Issue 2", isWarn: true, text: "Tiny cramped clearance between Lift and Stairs made carrying luggage difficult." },
-          { tag: "V1 Issue 3", isWarn: true, text: "Floor 2 (1st Floor) had no lockable Main Entrance Door separating stairs/lift from the living hall." },
-          { tag: "V1 Issue 4", isWarn: true, text: "Extra common bathrooms on Floor 2 & Floor 3 ate valuable living/bedroom space unnecessarily." },
-          { tag: "V1 Issue 5", isWarn: true, text: "Kitchen breakfast island + Dining Table created 2 dining tables crowding the hall." },
-          { tag: "V1 Issue 6", isWarn: true, text: "Floor 2 Bedroom 1 bed was directly visible/accessible when the door opened from stairs." },
-          { tag: "V1 Issue 7", isWarn: true, text: "Floor 3 bedrooms sat side-by-side sharing a wall — poor acoustic privacy for two couples." },
-          { tag: "V1 Issue 8", isWarn: true, text: "Floor 4 Penthouse felt like a small open lounge rather than a proper spacious Master Bedroom." }
-        ],
-        floors: {
-          ground: {
-            label: "Floor 1 — Ground (V1 · Issues Flagged)",
-            subtitle: "Shop connected to parking · Tight stair/lift gap",
-            height: "11'-0\"",
-            rooms: [
-              { id: "o1_s1", name: "Shop 1", short: "Shop 1\n13'-6\"×17'", type: "commercial", vastu: "SW", x: 0, y: 7, w: 13.5, h: 17, vent: "Front", notes: "Shop 1." },
-              { id: "o1_s2", name: "Shop 2 (Connected to Parking!)", short: "Shop 2\n(DOOR TO PARKING!)", type: "commercial", vastu: "South", x: 13.5, y: 7, w: 13.5, h: 17, vent: "Front", notes: "Had glass door opening into parking.", warning: "Shops shouldn't connect to parking!" },
-              { id: "o1_st", name: "Stairs (Tight Gap!)", short: "STAIRS (TIGHT!)", type: "core", vastu: "NW", x: 14.5, y: 0, w: 12.5, h: 7, vent: "Lobby", notes: "Tight entrance next to lift with luggage.", warning: "Too tight between stairs & lift!" },
-              { id: "o1_li", name: "Lift", short: "LIFT", type: "core", vastu: "N", x: 27, y: 0, w: 5.5, h: 6.5, vent: "Shaft", notes: "Tight beside stairs.", warning: "Hard to maneuver luggage" },
-              { id: "o1_pk", name: "Car Parking", short: "Car Parking\n18'×19'-6\"", type: "parking", vastu: "SE", x: 27, y: 6.5, w: 18, h: 19.5, vent: "Front", notes: "Parking." }
-            ]
-          },
-          first: {
-            label: "Floor 2 — Living (V1 · Issues Flagged)",
-            subtitle: "No Main Door · Extra Common Bath · 2 Dining Tables · Bed Visible from Stairs",
-            height: "10'-6\"",
-            rooms: [
-              { id: "o2_b1", name: "Bath 1", short: "Bath 1", type: "bathroom", vastu: "NW", x: 0, y: 0, w: 7, h: 6.5, vent: "NW OTS", notes: "Bath." },
-              { id: "o2_pw", name: "Common Powder Room (Not Needed!)", short: "COMMON BATH\n(NOT NEEDED!)", type: "bathroom", vastu: "NW", x: 10, y: 0, w: 4.5, h: 7, vent: "NW OTS", notes: "Took away space.", warning: "Not needed — wastes space" },
-              { id: "o2_bed", name: "Bedroom 1 (Exposed to Stairs!)", short: "Bedroom 1\n(BED VISIBLE!)", type: "bedroom", vastu: "SW", x: 0, y: 10, w: 14, h: 12.5, vent: "Balcony", notes: "Door opened right beside stairs facing bed.", warning: "Bed directly accessible from stairs!" },
-              { id: "o2_hal", name: "Living Hall (No Main Door!)", short: "Living Hall\n(NO MAIN DOOR!)", type: "living", vastu: "Center", x: 14, y: 7, w: 18.5, h: 15.5, vent: "Balcony", notes: "Open straight to stairs/lift without lockable main door.", warning: "Missing lockable Main Entrance Door!" },
-              { id: "o2_din", name: "Dining Table #1", short: "Dining #1", type: "dining", vastu: "East", x: 32.5, y: 6.5, w: 12.5, h: 7, vent: "OTS", notes: "Table 1." },
-              { id: "o2_kit", name: "Kitchen + Dining Island #2 (Crowded!)", short: "Kitchen +\n2ND DINING!", type: "kitchen", vastu: "SE", x: 32.5, y: 13.5, w: 12.5, h: 9, vent: "SE", notes: "Island + Dining Table felt like 2 dining tables.", warning: "2 dining tables occupied space!" }
-            ]
-          },
-          second: {
-            label: "Floor 3 — 2 Bedrooms (V1 · Issues Flagged)",
-            subtitle: "Both Bedrooms Side-by-Side (No Couples Privacy!) + Detached Common Bath",
-            height: "10'-6\"",
-            rooms: [
-              { id: "o3_b2", name: "Bath 2", short: "Bath 2", type: "bathroom", vastu: "NW", x: 0, y: 0, w: 7, h: 6.5, vent: "OTS", notes: "Bath 2." },
-              { id: "o3_b3", name: "Common Bath 3 (Detached!)", short: "COMMON BATH\n(DETACHED!)", type: "bathroom", vastu: "NW", x: 10, y: 0, w: 4.5, h: 7, vent: "OTS", notes: "Detached across hallway.", warning: "Should be attached inside Bed 3!" },
-              { id: "o3_m2", name: "Master Bed 2 (Side-by-Side!)", short: "Bedroom 2\n(SHARED WALL →)", type: "bedroom", vastu: "SW", x: 0, y: 10.5, w: 14.5, h: 12, vent: "Balcony", notes: "Shared wall directly with Bedroom 3.", warning: "Side-by-side couples rooms!" },
-              { id: "o3_m3", name: "Bedroom 3 (Side-by-Side!)", short: "Bedroom 3\n(← SHARED WALL)", type: "bedroom", vastu: "South", x: 14.5, y: 10.5, w: 14, h: 12, vent: "Balcony", notes: "Shared wall directly with Bedroom 2.", warning: "Poor acoustic privacy for couples!" },
-              { id: "o3_lg", name: "East Lounge", short: "East Lounge", type: "living", vastu: "East", x: 28.5, y: 6.5, w: 16.5, h: 16, vent: "Balcony", notes: "Lounge sat on right instead of buffering between bedrooms." }
-            ]
-          },
-          third: {
-            label: "Floor 4 — Penthouse (V1 · Issues Flagged)",
-            subtitle: "Penthouse lacked a proper full-size bedroom room",
-            height: "10'-6\"",
-            rooms: [
-              { id: "o4_ph", name: "Open Glass Studio (Not a Proper Room!)", short: "Glass Studio\n(NO PROPER BEDROOM!)", type: "bedroom", vastu: "SW", x: 0, y: 6.5, w: 15, h: 16, vent: "Glass", notes: "Felt like a small open lounge instead of a real bedroom.", warning: "Needs a proper spacious bedroom!" },
-              { id: "o4_tr", name: "Grass Terrace", short: "Grass Terrace", type: "terrace", vastu: "East", x: 15, y: 10, w: 30, h: 16, vent: "Open", notes: "Terrace." }
-            ]
-          }
-        }
+      first: {
+        label: "Floor 2 — 1st Floor Main Residence (V3)",
+        subtitle: "Locked 1F Teak Main Door · 31'-6\"×16' Open Great Room · 13'-6\"×16' SW Suite · NE Pooja · 3' Cantilever Balconies",
+        height: "10'-6\"",
+        hasCantilever: true,
+        mainDoor: { x: 25.25, y: 10.0, w: 4.5, label: "🔒 1F MAIN TEAK DOOR" },
+        rooms: [
+          { id:"f1_vent", name:"2'-6\" North Ventilation Passage", short:"2'-6\" NORTH VENTILATION PASSAGE (OPEN SKY)", type:"vent", vastu:"North Open ★", x:0, y:0, w:45, h:2.5, vent:"Open sky", notes:"Direct daylight & cross-breeze to Bath 1, Stairs, Foyer & NE Pooja." },
+          { id:"f1_bath", name:"En-Suite Bath 1 (NW)", short:"Bath 1\n8'-6\"×7'-6\"", type:"bathroom", vastu:"NW Vayavya ★", x:0, y:2.5, w:8.5, h:7.5, vent:"North window", notes:"64 sq.ft. luxury attached bath inside Bed 1." },
+          { id:"f1_ward", name:"Walk-in Wardrobe 1", short:"Walk-in\n5'×7'-6\"", type:"wardrobe", vastu:"NNW ✓", x:8.5, y:2.5, w:5, h:7.5, vent:"Private", notes:"Insulates Bed 1 from stairs." },
+          { id:"f1_st", name:"Clockwise Staircase", short:"STAIRS (CW)\n11'×7'-6\"", type:"core", vastu:"Clockwise ✓", x:13.5, y:2.5, w:11, h:7.5, vent:"North window", notes:"Lands into Enclosed 1F Foyer." },
+          { id:"f1_foy", name:"Enclosed 1F Foyer + Main Door", short:"ENCLOSED\nFOYER\n6'×7'-6\"", type:"foyer", vastu:"N-Center ★", x:24.5, y:2.5, w:6, h:7.5, vent:"North window", notes:"Sealed from Living Hall by 4'-6\" Lockable Teak Main Door." },
+          { id:"f1_lift", name:"MRL Lift", short:"LIFT\n5'-6\"×6'", type:"core", vastu:"N-Center ✓", x:30.5, y:2.5, w:5.5, h:6, vent:"Shaft", notes:"Opens West into Foyer." },
+          { id:"f1_pooja", name:"NE Pooja Mandir", short:"NE POOJA\n9'-0\"×6'-0\"", type:"pooja", vastu:"NE Ishanya ★", x:36, y:2.5, w:9, h:6, vent:"North window", notes:"54 sq.ft. sacred Pooja room, 100% toilet-free." },
+          { id:"f1_bed1", name:"SW Bedroom 1 (Master/Parents)", short:"BEDROOM 1 (SW)\n13'-6\" × 16'-0\"\n(216 sq.ft.)", type:"bedroom", vastu:"SW Nairutya ★", x:0, y:10, w:13.5, h:16, vent:"South slider + N-S airflow", notes:"Discreet South entry hidden from Main Door; total suite = 318 sq.ft." },
+          { id:"f1_hall", name:"Grand Open Living Hall", short:"GRAND LIVING HALL\n17'-0\" × 16'-0\"\n(272 sq.ft. · +40%!)", type:"living", vastu:"Brahmasthan ★", x:13.5, y:10, w:17, h:16, vent:"17' South sliders", notes:"Flows completely open into Dining & SE Kitchen (31'-6\" wide Great Room)." },
+          { id:"f1_din", name:"Open Dining Area (6–8 Seater)", short:"OPEN DINING\n14'-6\" × 7'-6\"", type:"dining", vastu:"East ★", x:30.5, y:8.5, w:14.5, h:7.5, vent:"Cross-breeze", notes:"109 sq.ft. spacious dining flowing into Living & Pooja." },
+          { id:"f1_kit", name:"SE Open Kitchen (L-Shape)", short:"SE OPEN KITCHEN\n14'-6\" × 10'-0\"\n(145 sq.ft.)", type:"kitchen", vastu:"SE Agni ★", x:30.5, y:16, w:14.5, h:10, vent:"SE Utility + Chimney", notes:"East-wall stove (cook faces East), NE sink, wide open floor." },
+          { id:"f1_b1", name:"SW Bed 1 Balcony (3' Cantilever)", short:"SW Balcony (3' Cant.)", type:"balcony", vastu:"SW Front", x:0, y:26, w:13.5, h:3, vent:"South road", notes:"Outward 3'-0\" cantilever." },
+          { id:"f1_b2", name:"Living Balcony (3' Cantilever)", short:"Living Hall Balcony (3' Cant.)", type:"balcony", vastu:"South Front", x:13.5, y:26, w:17, h:3, vent:"South road", notes:"Outward 3'-0\" cantilever." },
+          { id:"f1_b3", name:"SE Utility Balcony (3' Cantilever)", short:"SE Louvered Utility (3' Cant.)", type:"balcony", vastu:"SE Front", x:30.5, y:26, w:14.5, h:3, vent:"Louvered", notes:"Washer & wet sink behind vertical wood louvers." }
+        ]
+      },
+      second: {
+        label: "Floor 3 — 2nd Floor (2 Separated Couple Suites · V3)",
+        subtitle: "Locked 2F Floor Door · Couple Suite A (318 sq.ft. SW) · 17' Family Lounge Buffer · Couple Suite B (308 sq.ft. SE/E + NE Study)",
+        height: "10'-6\"",
+        hasCantilever: true,
+        mainDoor: { x: 25.25, y: 10.0, w: 4.5, label: "🔒 2F LOCKABLE DOOR" },
+        rooms: [
+          { id:"f2_vent", name:"2'-6\" North Ventilation Passage", short:"2'-6\" NORTH VENTILATION PASSAGE (OPEN SKY)", type:"vent", vastu:"North Open ★", x:0, y:0, w:45, h:2.5, vent:"Open sky", notes:"Ventilates Bath 2, Stairs, Foyer & Suite B NE Study." },
+          { id:"f2_bath2", name:"Master Bath 2 (Suite A)", short:"Bath 2\n8'-6\"×7'-6\"", type:"bathroom", vastu:"NW Vayavya ★", x:0, y:2.5, w:8.5, h:7.5, vent:"North window", notes:"Stacked over 1F Bath 1." },
+          { id:"f2_ward2", name:"Walk-in Wardrobe 2", short:"Walk-in 2\n5'×7'-6\"", type:"wardrobe", vastu:"NNW ✓", x:8.5, y:2.5, w:5, h:7.5, vent:"Private", notes:"Suite A dressing closet." },
+          { id:"f2_st", name:"Clockwise Staircase", short:"STAIRS (CW)\n11'×7'-6\"", type:"core", vastu:"Clockwise ✓", x:13.5, y:2.5, w:11, h:7.5, vent:"North window", notes:"Lands into Enclosed 2F Foyer." },
+          { id:"f2_foy", name:"Enclosed 2F Foyer + Lockable Door", short:"ENCLOSED\nFOYER\n6'×7'-6\"", type:"foyer", vastu:"N-Center ★", x:24.5, y:2.5, w:6, h:7.5, vent:"North window", notes:"Sealed from 2F Family Lounge by a 4'-6\" Lockable Floor Entry Door." },
+          { id:"f2_lift", name:"MRL Lift", short:"LIFT\n5'-6\"×6'", type:"core", vastu:"N-Center ✓", x:30.5, y:2.5, w:5.5, h:6, vent:"Shaft", notes:"Opens West into Enclosed Foyer." },
+          { id:"f2_study", name:"NE Sunlit Study (Suite B)", short:"NE STUDY\n9'-0\"×6'-0\"", type:"pooja", vastu:"NE Ishanya ★", x:36, y:2.5, w:9, h:6, vent:"North window", notes:"Stacked over NE Pooja — keeps NE pure & toilet-free." },
+          { id:"f2_bed2", name:"Couple Suite A — SW Master 2", short:"COUPLE SUITE A\n13'-6\" × 16'-0\"\n(318 sq.ft. Suite)", type:"bedroom", vastu:"SW Nairutya ★", x:0, y:10, w:13.5, h:16, vent:"SW sliders", notes:"17 full feet away from Couple Suite B — zero shared walls." },
+          { id:"f2_lng", name:"Central Family Lounge (17' Buffer!)", short:"FAMILY LOUNGE\n17'-0\" × 16'-0\"\n(17' Privacy Buffer!)", type:"living", vastu:"Brahmasthan ★", x:13.5, y:10, w:17, h:16, vent:"17' South sliders", notes:"272 sq.ft. private lounge behind 2F Lockable Door." },
+          { id:"f2_dr3", name:"Walk-in Dressing 3 (Suite B)", short:"Dressing 3\n8'-0\"×5'-6\"", type:"wardrobe", vastu:"East ✓", x:30.5, y:8.5, w:8, h:5.5, vent:"Private", notes:"Links Master Bed 3, Bath 3 & NE Study." },
+          { id:"f2_bth3", name:"Master Bath 3 (Suite B · ESE)", short:"Bath 3\n6'-6\"×5'-6\"", type:"bathroom", vastu:"ESE ✓", x:38.5, y:8.5, w:6.5, h:5.5, vent:"Ducted to North", notes:"Above 1F Dining (NOT in NE, NOT over Pooja/Kitchen stove)." },
+          { id:"f2_bed3", name:"Couple Suite B — SE Master 3", short:"COUPLE SUITE B\n14'-6\" × 12'-0\"\n(308 sq.ft. Suite)", type:"bedroom", vastu:"SE / East ★", x:30.5, y:14, w:14.5, h:12, vent:"SE sliders", notes:"+2'-0\" deeper than V2 with private NE Study, Dressing & Bath 3." },
+          { id:"f2_b1", name:"SW Suite A Balcony", short:"Suite A Balcony (3' Cant.)", type:"balcony", vastu:"SW", x:0, y:26, w:13.5, h:3, vent:"South", notes:"Private cantilevered balcony." },
+          { id:"f2_b2", name:"Lounge Balcony", short:"Family Lounge Balcony (3' Cant.)", type:"balcony", vastu:"South", x:13.5, y:26, w:17, h:3, vent:"South", notes:"Shared sit-out." },
+          { id:"f2_b3", name:"SE Suite B Balcony", short:"Suite B Balcony (3' Cant.)", type:"balcony", vastu:"SE", x:30.5, y:26, w:14.5, h:3, vent:"South", notes:"Private cantilevered balcony." }
+        ]
+      },
+      third: {
+        label: "Floor 4 — 3rd Floor Penthouse & Grass Terrace (V3)",
+        subtitle: "Locked 3F Terrace Door · 288 sq.ft. SW Penthouse (+2500L Roof Tank) · Grass Lawn, SE Wooden Pergola & NE Zen Garden",
+        height: "10'-6\" (+ SW Tank)",
+        hasCantilever: true,
+        mainDoor: { x: 25.25, y: 10.0, w: 4.5, label: "🔒 3F TERRACE DOOR" },
+        rooms: [
+          { id:"f3_vent", name:"2'-6\" North Ventilation Passage", short:"2'-6\" NORTH VENTILATION PASSAGE (OPEN SKY)", type:"vent", vastu:"North Open ★", x:0, y:0, w:45, h:2.5, vent:"Open sky", notes:"Rear ventilation sky duct." },
+          { id:"f3_bath", name:"Penthouse Luxury Bath (NW)", short:"PH Bath\n8'-6\"×7'-6\"", type:"bathroom", vastu:"NW Vayavya ★", x:0, y:2.5, w:8.5, h:7.5, vent:"North window", notes:"Stacked on NW stack with strong pressure from SW tank." },
+          { id:"f3_ward", name:"Penthouse Walk-in Closet", short:"PH Closet\n5'×7'-6\"", type:"wardrobe", vastu:"NNW ✓", x:8.5, y:2.5, w:5, h:7.5, vent:"Private", notes:"Walk-in closet." },
+          { id:"f3_st", name:"Staircase Mumty", short:"MUMTY\n11'×7'-6\"", type:"core", vastu:"N-NW ✓", x:13.5, y:2.5, w:11, h:7.5, vent:"North window", notes:"Weather-enclosed stair top." },
+          { id:"f3_foy", name:"Enclosed 3F Arrival Foyer", short:"ENCLOSED\nFOYER\n6'×7'-6\"", type:"foyer", vastu:"N-Center ★", x:24.5, y:2.5, w:6, h:7.5, vent:"North window", notes:"Weather-sealed lockable 4'-6\" Terrace Door at Y=10'." },
+          { id:"f3_lift", name:"MRL Lift Top", short:"LIFT\n5'-6\"×6'", type:"core", vastu:"N-Center ✓", x:30.5, y:2.5, w:5.5, h:6, vent:"Shaft", notes:"Opens West into Foyer." },
+          { id:"f3_zen", name:"NE Open Zen Garden Deck", short:"NE ZEN\n9'-0\"×6'-0\"", type:"pooja", vastu:"NE Lowest ★", x:36, y:2.5, w:9, h:6, vent:"Open sky", notes:"100% open sky — keeps NE lowest & lightest." },
+          { id:"f3_ph", name:"SW Penthouse Master (+2500L Roof Tank)", short:"PENTHOUSE MASTER (SW)\n18'-0\" × 16'-0\" (288 sq.ft.)\n+ 2,500L SW Tank Above", type:"bedroom", vastu:"SW Tallest ★", x:0, y:10, w:18, h:16, vent:"South + East sliders", notes:"Spacious enclosed penthouse with private locked door, King bed & sofa." },
+          { id:"f3_dk", name:"Penthouse Front Deck", short:"Penthouse Private Deck (18'×3' Cant.)", type:"balcony", vastu:"SW Front", x:0, y:26, w:18, h:3, vent:"Open sky", notes:"Private WPC deck." },
+          { id:"f3_bar", name:"Shaded Bar & Arrival Veranda", short:"Bar & Veranda (12'-6\"×3'-6\")", type:"dining", vastu:"Center ✓", x:18, y:10, w:12.5, h:3.5, vent:"Covered deck", notes:"Outdoor bar counter outside 3F Terrace Door." },
+          { id:"f3_lawn", name:"Lush Grass Terrace Lawn", short:"GRASS LAWN\n12'-6\" × 15'-6\"", type:"terrace", vastu:"South Open ★", x:18, y:13.5, w:12.5, h:15.5, vent:"Open sky", notes:"194 sq.ft. waterproofed green lawn with white stone pavers." },
+          { id:"f3_perg", name:"East / SE Wooden Pergola & Swing", short:"WOODEN PERGOLA\n& OUTDOOR DINING\n14'-6\" × 20'-6\"", type:"terrace", vastu:"East / SE ★", x:30.5, y:8.5, w:14.5, h:20.5, vent:"Slatted pergola", notes:"297 sq.ft. shaded teak dining, hanging swing & Edison lights." }
+        ]
       }
     };
 
-    let state = { mode: "v2", floor: "second", selectedRoomId: null };
+    const COLORS = {
+      vent:       { fill: "rgba(56,189,248,0.18)", stroke: "#38bdf8" },
+      balcony:    { fill: "rgba(16,185,129,0.16)", stroke: "#10b981" },
+      terrace:    { fill: "rgba(16,185,129,0.20)", stroke: "#34d399" },
+      living:     { fill: "rgba(245,158,11,0.18)", stroke: "#f59e0b" },
+      dining:     { fill: "rgba(251,146,60,0.18)", stroke: "#fb923c" },
+      kitchen:    { fill: "rgba(239,68,68,0.16)",  stroke: "#ef4444" },
+      bedroom:    { fill: "rgba(139,92,246,0.18)", stroke: "#8b5cf6" },
+      wardrobe:   { fill: "rgba(168,85,247,0.14)", stroke: "#a855f7" },
+      bathroom:   { fill: "rgba(14,165,233,0.20)", stroke: "#0ea5e9" },
+      pooja:      { fill: "rgba(234,179,8,0.22)",  stroke: "#eab308" },
+      core:       { fill: "rgba(148,163,184,0.22)",stroke: "#94a3b8" },
+      foyer:      { fill: "rgba(245,158,11,0.12)", stroke: "#f59e0b" },
+      commercial: { fill: "rgba(236,72,153,0.15)", stroke: "#ec4899" },
+      parking:    { fill: "rgba(100,116,139,0.18)",stroke: "#64748b" },
+      utility:    { fill: "rgba(148,163,184,0.14)",stroke: "#64748b" },
+      exterior:   { fill: "rgba(100,116,139,0.12)",stroke: "#475569" }
+    };
 
-    function roomColors(type) {
-      const map = {
-        living:      { fill: "color-mix(in srgb, var(--chart-1) 24%, var(--card))", stroke: "var(--chart-1)" },
-        dining:      { fill: "color-mix(in srgb, var(--chart-3) 22%, var(--card))", stroke: "var(--chart-3)" },
-        kitchen:     { fill: "color-mix(in srgb, var(--chart-3) 34%, var(--card))", stroke: "var(--chart-3)" },
-        bedroom:     { fill: "color-mix(in srgb, var(--chart-2) 24%, var(--card))", stroke: "var(--chart-2)" },
-        bathroom:    { fill: "color-mix(in srgb, var(--chart-4) 26%, var(--card))", stroke: "var(--chart-4)" },
-        commercial:  { fill: "color-mix(in srgb, var(--chart-5) 24%, var(--card))", stroke: "var(--chart-5)" },
-        parking:     { fill: "color-mix(in srgb, var(--muted-foreground) 14%, var(--card))", stroke: "var(--muted-foreground)" },
-        core:        { fill: "color-mix(in srgb, var(--chart-6) 24%, var(--card))", stroke: "var(--chart-6)" },
-        balcony:     { fill: "color-mix(in srgb, var(--success) 16%, var(--card))", stroke: "var(--success)" },
-        terrace:     { fill: "color-mix(in srgb, var(--success) 32%, var(--card))", stroke: "var(--success)" },
-        ots:         { fill: "color-mix(in srgb, var(--warning) 20%, var(--card))", stroke: "var(--warning)" },
-        utility:     { fill: "color-mix(in srgb, var(--muted-foreground) 18%, var(--card))", stroke: "var(--border)" },
-        circulation: { fill: "color-mix(in srgb, var(--accent) 30%, var(--card))", stroke: "var(--border)" },
-        exterior:    { fill: "color-mix(in srgb, var(--muted-foreground) 10%, var(--card))", stroke: "var(--border)" }
-      };
-      return map[type] || map.utility;
-    }
-
-    function fmtFt(val) {
-      const whole = Math.floor(val);
-      const inches = Math.round((val - whole) * 12);
-      return inches === 0 ? `${whole}'-0"` : `${whole}'-${inches}"`;
-    }
-
-    function drawFurniture(r, S, ox, oy) {
-      const x = ox + r.x * S, y = oy + r.y * S, w = r.w * S, h = r.h * S;
-      let svg = `<g opacity="0.45" stroke="var(--foreground)" fill="none" stroke-width="1.1">`;
-      if (r.type === "ots") {
-        svg += `<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y+h}" stroke="var(--warning)" stroke-dasharray="5,4"/>`;
-        svg += `<line x1="${x+w}" y1="${y}" x2="${x}" y2="${y+h}" stroke="var(--warning)" stroke-dasharray="5,4"/>`;
-      } else if (r.name.includes("Lift")) {
-        svg += `<rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" rx="3"/>`;
-        svg += `<line x1="${x+8}" y1="${y+8}" x2="${x+w-8}" y2="${y+h-8}"/>`;
-        svg += `<line x1="${x+w-8}" y1="${y+8}" x2="${x+8}" y2="${y+h-8}"/>`;
-      } else if (r.name.includes("Stair")) {
-        const steps = 9, sw = (w - 38) / steps;
-        for (let i = 0; i <= steps; i++) {
-          const sx = x + 18 + i * sw;
-          svg += `<line x1="${sx}" y1="${y+4}" x2="${sx}" y2="${y+h/2-3}"/>`;
-          svg += `<line x1="${sx}" y1="${y+h/2+3}" x2="${sx}" y2="${y+h-4}"/>`;
-        }
-        svg += `<line x1="${x+18}" y1="${y+h/2}" x2="${x+w-4}" y2="${y+h/2}" stroke-width="2"/>`;
-        svg += `<path d="M ${x+w-14} ${y+h*0.76} L ${x+12} ${y+h*0.76} L ${x+12} ${y+h*0.24} L ${x+w-14} ${y+h*0.24}" stroke-width="1.6" stroke="var(--primary)"/>`;
-      } else if (r.type === "parking") {
-        const cw = Math.min(w * 0.34, 92), ch = Math.min(h * 0.72, 165);
-        const gap = (w - cw * 2) / 3, cy = y + (h - ch) * 0.52;
-        [x + gap, x + gap * 2 + cw].forEach(cx => {
-          svg += `<rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="14" stroke-width="1.5"/>`;
-          svg += `<rect x="${cx+10}" y="${cy+26}" width="${cw-20}" height="${ch-58}" rx="6"/>`;
-        });
-      } else if (r.type === "bedroom" && r.w >= 11 && r.h >= 9.5) {
-        const bw = Math.min(w * 0.44, 102), bh = Math.min(h * 0.46, 98);
-        const bx = r.x > 20 ? x + w - bw - 12 : x + 12, by = y + (h - bh) / 2;
-        svg += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4"/>`;
-      } else if (r.type === "dining") {
-        const tw = Math.min(w * 0.52, 92), th = Math.min(h * 0.48, 56);
-        const tx = x + (w - tw) / 2, ty = y + (h - th) / 2;
-        svg += `<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="5"/>`;
-      } else if (r.type === "kitchen" && r.h >= 6) {
-        // Pure L-shaped counter ONLY (no cluttered 2nd island!)
-        svg += `<path d="M ${x+w-24} ${y+6} L ${x+w-6} ${y+6} L ${x+w-6} ${y+h-6} L ${x+18} ${y+h-6} L ${x+18} ${y+h-24} L ${x+w-24} ${y+h-24} Z"/>`;
-        svg += `<circle cx="${x+w-15}" cy="${y+h*0.42}" r="5"/><circle cx="${x+w-15}" cy="${y+h*0.58}" r="5"/>`;
-      } else if (r.type === "terrace") {
-        if (r.name.includes("Pergola")) {
-          for (let py = y + 14; py < y + h - 10; py += 16) svg += `<line x1="${x+10}" y1="${py}" x2="${x+w-10}" y2="${py}" stroke="var(--success)" stroke-width="2"/>`;
-        } else {
-          for (let gx = x + 16; gx < x + w - 12; gx += 26)
-            for (let gy = y + 16; gy < y + h - 12; gy += 26)
-              svg += `<path d="M ${gx} ${gy} l 3 -6 m 0 6 l 3 -5" stroke="var(--success)"/>`;
-        }
-      }
-      svg += `</g>`;
-      return svg;
-    }
+    const state = { floor: "first", selectedRoomId: null };
+    const fmtFt = v => { const f = Math.floor(v), i = Math.round((v - f) * 12); return i === 0 ? `${f}'-0"` : `${f}'-${i}"`; };
 
     function buildFloorSVG(floorKey, compact = false) {
-      const plan = PLANS[state.mode];
-      const floor = plan.floors[floorKey];
-      const S = compact ? 11 : 17;
-      const padL = compact ? 36 : 58, padR = compact ? 36 : 58, padT = compact ? 34 : 52, padB = compact ? 48 : 76;
-      const plotW = 45 * S, plotH = 26 * S, W = plotW + padL + padR, H = plotH + padT + padB;
-
+      const floor = FLOORS[floorKey];
+      const S = compact ? 10.5 : 16.5;
+      const padL = compact ? 28 : 54, padR = compact ? 28 : 54, padT = compact ? 30 : 48, padB = compact ? 44 : 64;
+      const totalD = floor.hasCantilever ? 29 : 26;
+      const plotW = 45 * S, plotH = totalD * S, W = plotW + padL + padR, H = plotH + padT + padB;
       const showVastu = document.getElementById("toggle-vastu").checked;
-      const showDims  = document.getElementById("toggle-dims").checked;
-      const showFurn  = document.getElementById("toggle-furn").checked;
-      const showCols  = document.getElementById("toggle-cols").checked;
+      const showDims = document.getElementById("toggle-dims").checked;
+      const showCols = document.getElementById("toggle-cols").checked;
 
       let out = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block select-none">`;
-      out += `<defs><pattern id="nh-${floorKey}" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--border)" stroke-width="1.5" /></pattern></defs>`;
-
-      const nBand = compact ? 22 : 34;
-      out += `<rect x="${padL}" y="${padT - nBand}" width="${plotW}" height="${nBand}" fill="url(#nh-${floorKey})" stroke="var(--border)"/>`;
-      out += `<rect x="${padL - nBand}" y="${padT}" width="${nBand}" height="${plotH}" fill="url(#nh-${floorKey})" stroke="var(--border)"/>`;
-      out += `<rect x="${padL + plotW}" y="${padT}" width="${nBand}" height="${plotH}" fill="url(#nh-${floorKey})" stroke="var(--border)"/>`;
-
-      if (!compact) {
-        out += `<text x="${padL + plotW/2}" y="${padT - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted-foreground)">NORTH (N ↑) — COVERED NEIGHBOR (45'-0")</text>`;
-        out += `<text x="${padL - 17}" y="${padT + plotH/2}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted-foreground)" transform="rotate(-90 ${padL - 17} ${padT + plotH/2})">WEST (W ←) NEIGHBOR</text>`;
-        out += `<text x="${padL + plotW + 17}" y="${padT + plotH/2}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted-foreground)" transform="rotate(90 ${padL + plotW + 17} ${padT + plotH/2})">EAST (E →) NEIGHBOR</text>`;
-      }
-
-      const roadH = compact ? 34 : 54;
-      out += `<rect x="${padL - nBand}" y="${padT + plotH + 6}" width="${plotW + nBand*2}" height="${roadH}" rx="4" fill="color-mix(in srgb, var(--foreground) 10%, var(--background))" stroke="var(--border)"/>`;
-      out += `<text x="${padL + plotW/2}" y="${padT + plotH + 6 + roadH/2 + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">SOUTH (S ↓) — 45'-0" MAIN ROAD · RIGHT ENTRY = EAST (S3–S4 VASTU GATE)</text>`;
-      out += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="var(--card)" stroke="var(--foreground)" stroke-width="3"/>`;
+      out += `<rect x="${padL}" y="${padT}" width="${plotW}" height="${26 * S}" fill="none" stroke="var(--foreground)" stroke-width="2" stroke-dasharray="6,4" opacity="0.6"/>`;
 
       floor.rooms.forEach(r => {
-        const c = roomColors(r.type);
+        const c = COLORS[r.type] || COLORS.living;
         const rx = padL + r.x * S, ry = padT + r.y * S, rw = r.w * S, rh = r.h * S;
-        const isSel = state.selectedRoomId === r.id;
-        out += `<g class="room-group ${isSel ? 'selected' : ''}" onclick="selectRoom('${floorKey}', '${r.id}')">`;
-        out += `<rect class="room-rect" x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${c.fill}" stroke="${r.warning ? 'var(--error)' : c.stroke}" stroke-width="${r.warning ? '2' : '1.4'}" ${r.type === 'ots' ? 'stroke-dasharray="5,3"' : ''}/>`;
-        if (showFurn && !compact) out += drawFurniture(r, S, padL, padT);
-
-        const lines = (compact ? r.name : r.short).split("\n");
-        const cx = rx + rw / 2, cy = ry + rh / 2;
-        if (rw >= (compact ? 42 : 48) && rh >= (compact ? 22 : 28)) {
-          const lineH = 14, startY = cy - ((lines.length - 1) * lineH) / 2 + 4;
-          lines.forEach((ln, idx) => {
-            if (compact && idx > 0) return;
-            const trimmed = compact && ln.length > 14 ? ln.slice(0, 13) + "…" : ln;
-            out += `<text x="${cx}" y="${startY + idx * lineH}" text-anchor="middle" font-size="12" font-weight="${idx === 0 ? '700' : '500'}" fill="${r.warning && idx > 0 ? 'var(--error)' : 'var(--foreground)'}">${trimmed}</text>`;
-          });
-        }
-        if (r.warning) {
-          out += `<circle cx="${rx + rw - 11}" cy="${ry + 11}" r="8" fill="var(--error)"/>`;
-          out += `<text x="${rx + rw - 11}" y="${ry + 15}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary-foreground)">!</text>`;
+        const sel = state.selectedRoomId === r.id;
+        out += `<g class="room-group ${sel ? 'selected' : ''}" onclick="selectRoom('${floorKey}','${r.id}')">`;
+        out += `<rect class="room-rect" x="${rx+0.6}" y="${ry+0.6}" width="${Math.max(0,rw-1.2)}" height="${Math.max(0,rh-1.2)}" rx="3" fill="${c.fill}" stroke="${c.stroke}" stroke-width="1.4"/>`;
+        if (r.short) {
+          const lines = (compact ? r.name : r.short).split("\n");
+          const cx = rx + rw / 2, cy = ry + rh / 2;
+          if (rw >= (compact ? 40 : 46) && rh >= (compact ? 18 : 22)) {
+            const lh = 14, sy = cy - ((lines.length - 1) * lh) / 2 + 4;
+            lines.forEach((ln, idx) => {
+              if (compact && idx > 0) return;
+              const txt = compact && ln.length > 14 ? ln.slice(0, 13) + "…" : ln;
+              out += `<text x="${cx}" y="${sy + idx * lh}" text-anchor="middle" font-size="12" font-weight="${idx===0?'700':'500'}" fill="var(--foreground)">${txt}</text>`;
+            });
+          }
         }
         out += `</g>`;
       });
 
-      // Highlight solid separation wall on Ground Floor V2
-      if (floor.solidWallX && !compact) {
+      if (floor.solidWallX) {
         const sw = floor.solidWallX;
         out += `<line x1="${padL + sw.x * S}" y1="${padT + sw.y1 * S}" x2="${padL + sw.x * S}" y2="${padT + sw.y2 * S}" stroke="var(--error)" stroke-width="5"/>`;
       }
-      // Highlight lockable Main Double Door on Floor 2 V2
-      if (floor.mainDoor && !compact) {
+      if (floor.mainDoor) {
         const md = floor.mainDoor;
-        out += `<rect x="${padL + md.x * S}" y="${padT + md.y * S - 4}" width="${md.w * S}" height="8" rx="2" fill="var(--success)" stroke="var(--foreground)" stroke-width="1.2"/>`;
-      }
-
-      if (showVastu && !compact) {
-        const vx1 = padL + 15 * S, vx2 = padL + 30 * S, vy1 = padT + (26/3) * S, vy2 = padT + (52/3) * S;
-        out += `<g pointer-events="none" opacity="0.55">`;
-        out += `<line x1="${vx1}" y1="${padT}" x2="${vx1}" y2="${padT+plotH}" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="6,6"/>`;
-        out += `<line x1="${vx2}" y1="${padT}" x2="${vx2}" y2="${padT+plotH}" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="6,6"/>`;
-        out += `<line x1="${padL}" y1="${vy1}" x2="${padL+plotW}" y2="${vy1}" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="6,6"/>`;
-        out += `<line x1="${padL}" y1="${vy2}" x2="${padL+plotW}" y2="${vy2}" stroke="var(--primary)" stroke-width="1.4" stroke-dasharray="6,6"/>`;
-        out += `</g>`;
-      }
-
-      if (showCols && state.mode === "v2") {
-        COLUMNS.forEach(col => {
-          const cs = compact ? 5 : 8;
-          out += `<rect x="${padL + col.x * S - cs/2}" y="${padT + col.y * S - cs/2}" width="${cs}" height="${cs}" fill="var(--foreground)" stroke="var(--card)" stroke-width="1"/>`;
-        });
-      }
-
-      if (showDims && !compact) {
-        const ticks = state.mode === "v2" ? [0, 7.5, 11, 14, 26.5, 33, 39.5, 45] : [0, 14, 27, 32.5, 45];
-        for (let i = 0; i < ticks.length - 1; i++) {
-          const x1 = padL + ticks[i] * S, x2 = padL + ticks[i+1] * S, span = ticks[i+1] - ticks[i];
-          out += `<line x1="${x1}" y1="${padT - 36}" x2="${x1}" y2="${padT - 44}" stroke="var(--primary)" stroke-width="1.2"/>`;
-          if (x2 - x1 >= 36) out += `<text x="${(x1+x2)/2}" y="${padT - 38}" text-anchor="middle" font-size="12" font-family="monospace" font-weight="600" fill="var(--primary)">${fmtFt(span)}</text>`;
+        out += `<line x1="${padL + 24.5 * S}" y1="${padT + md.y * S}" x2="${padL + 30.5 * S}" y2="${padT + md.y * S}" stroke="var(--foreground)" stroke-width="3.5"/>`;
+        out += `<line x1="${padL + md.x * S}" y1="${padT + md.y * S}" x2="${padL + (md.x + md.w) * S}" y2="${padT + md.y * S}" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>`;
+        out += `<line x1="${padL + 30.5 * S}" y1="${padT + 3.8 * S}" x2="${padL + 30.5 * S}" y2="${padT + 7.2 * S}" stroke="#38bdf8" stroke-width="4"/>`;
+        if (!compact) {
+          const bx = padL + (md.x + md.w / 2) * S, by = padT + md.y * S + 18;
+          out += `<rect x="${bx - 88}" y="${by - 12}" width="176" height="17" rx="4" fill="#f59e0b"/>`;
+          out += `<text x="${bx}" y="${by}" text-anchor="middle" font-size="12" font-weight="800" fill="#111827">${md.label}</text>`;
         }
       }
-
+      if (showVastu && !compact) {
+        const vx1 = padL + 15 * S, vx2 = padL + 30 * S, vy1 = padT + (26/3) * S, vy2 = padT + (52/3) * S;
+        out += `<g pointer-events="none" opacity="0.45"><line x1="${vx1}" y1="${padT}" x2="${vx1}" y2="${padT+26*S}" stroke="var(--primary)" stroke-dasharray="6,6"/><line x1="${vx2}" y1="${padT}" x2="${vx2}" y2="${padT+26*S}" stroke="var(--primary)" stroke-dasharray="6,6"/><line x1="${padL}" y1="${vy1}" x2="${padL+plotW}" y2="${vy1}" stroke="var(--primary)" stroke-dasharray="6,6"/><line x1="${padL}" y1="${vy2}" x2="${padL+plotW}" y2="${vy2}" stroke="var(--primary)" stroke-dasharray="6,6"/></g>`;
+      }
+      if (showCols) {
+        COLUMNS.forEach(col => {
+          const cs = compact ? 5 : 7;
+          out += `<rect x="${padL + col.x * S - cs/2}" y="${padT + col.y * S - cs/2}" width="${cs}" height="${cs}" fill="var(--foreground)" opacity="0.8"/>`;
+        });
+      }
+      if (showDims && !compact) {
+        const ticks = [0, 8.5, 13.5, 24.5, 30.5, 36.0, 45.0];
+        for (let i = 0; i < ticks.length - 1; i++) {
+          const x1 = padL + ticks[i] * S, x2 = padL + ticks[i+1] * S;
+          out += `<line x1="${x1}" y1="${padT - 12}" x2="${x1}" y2="${padT - 20}" stroke="var(--primary)" stroke-width="1.2"/>`;
+          out += `<text x="${(x1+x2)/2}" y="${padT - 14}" text-anchor="middle" font-size="12" font-family="monospace" font-weight="600" fill="var(--primary)">${fmtFt(ticks[i+1]-ticks[i])}</text>`;
+        }
+      }
+      out += `<text x="${padL + plotW/2}" y="${padT + plotH + 26}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted-foreground)">SOUTH (S ↓) — 45'-0" MAIN ROAD · SE ENTRY GATE (RIGHT) · ${floor.hasCantilever ? "3'-0\" CANTILEVERED BALCONIES" : "SHOPS LEFT | SOLID WALL | PARKING RIGHT"}</text>`;
       out += `</svg>`;
       return out;
     }
 
     function selectRoom(floorKey, roomId) {
       state.selectedRoomId = roomId;
-      const room = PLANS[state.mode].floors[floorKey].rooms.find(r => r.id === roomId);
-      if (!room) return;
-      render();
-      const area = Math.round(room.w * room.h);
-      document.getElementById("inspector-badge").textContent = room.type.toUpperCase();
+      const r = FLOORS[floorKey].rooms.find(x => x.id === roomId);
+      if (!r) return;
+      document.getElementById("inspector-badge").textContent = `${Math.round(r.w * r.h)} sq.ft.`;
       document.getElementById("inspector-content").innerHTML = `
-        <div class="space-y-2.5">
-          <div><div class="text-sm font-bold">${room.name}</div><div class="text-xs text-[var(--muted-foreground)]">${PLANS[state.mode].floors[floorKey].label}</div></div>
-          <div class="p-2 rounded-lg border text-xs font-bold" style="background: color-mix(in srgb, ${room.warning ? 'var(--error)' : 'var(--success)'} 14%, var(--card)); border-color: ${room.warning ? 'var(--error)' : 'var(--success)'}; color: ${room.warning ? 'var(--error)' : 'var(--success)'};">Vastu Zone: ${room.vastu}</div>
-          ${room.warning ? `<div class="p-2 rounded-lg border text-xs font-semibold" style="background: color-mix(in srgb, var(--error) 14%, var(--card)); border-color: var(--error); color: var(--error);">⚠ Issue: ${room.warning}</div>` : ''}
-          <div class="grid grid-cols-3 gap-2 font-mono">
-            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Width</div><div class="font-bold">${fmtFt(room.w)}</div></div>
-            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Depth</div><div class="font-bold">${fmtFt(room.h)}</div></div>
-            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Area</div><div class="font-bold">${area} sf</div></div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]"><div class="font-semibold mb-0.5">Ventilation</div><div class="text-[var(--muted-foreground)]">${room.vent}</div></div>
-          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]"><div class="font-semibold mb-0.5">Notes &amp; V2 Upgrade</div><div class="text-[var(--muted-foreground)]">${room.notes}</div></div>
-        </div>`;
+        <div class="text-sm font-bold">${r.name}</div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Dimensions</div><div class="font-mono font-bold">${fmtFt(r.w)} × ${fmtFt(r.h)}</div></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">Vastu Zone</div><div class="font-bold text-[var(--success)]">${r.vastu}</div></div>
+        </div>
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)]"><div class="font-semibold mb-0.5">Ventilation</div><div class="text-[var(--muted-foreground)]">${r.vent}</div></div>
+        <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)]"><div class="font-semibold mb-0.5">V3 Architectural Note</div><div class="text-[var(--muted-foreground)]">${r.notes}</div></div>
+      `;
+      render();
     }
 
-    function setPlanMode(mode) { state.mode = mode; state.selectedRoomId = null; render(); }
-    function setFloor(floor) { state.floor = floor; state.selectedRoomId = null; render(); }
+    function setFloor(f) { state.floor = f; state.selectedRoomId = null; render(); }
 
     function render() {
-      const btnV2 = document.getElementById("btn-v2"), btnV1 = document.getElementById("btn-v1");
-      btnV2.className = state.mode === "v2" ? "px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" : "px-3 py-1.5 rounded-md text-xs font-semibold text-[var(--muted-foreground)]";
-      btnV1.className = state.mode === "v1" ? "px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--error)] text-[var(--primary-foreground)]" : "px-3 py-1.5 rounded-md text-xs font-semibold text-[var(--muted-foreground)]";
-
       document.querySelectorAll(".floor-tab").forEach(btn => {
-        const active = btn.dataset.floor === state.floor;
-        btn.className = active
-          ? "floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--primary)]"
-          : "floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)]";
+        const a = btn.dataset.floor === state.floor;
+        btn.className = `floor-tab px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${a ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]"}`;
       });
-
-      const container = document.getElementById("svg-container"), plan = PLANS[state.mode];
+      const container = document.getElementById("svg-container");
       if (state.floor === "all") {
-        document.getElementById("floor-title").textContent = state.mode === "v2" ? "All 4 Floors — V2 Spacious & Private Vastu Plan" : "All 4 Floors — V1 (Issues Flagged)";
-        document.getElementById("floor-subtitle").textContent = "Click any floor to zoom in or any room to inspect";
-        document.getElementById("floor-height-badge").textContent = "G+3 · 45'×26'";
-        container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${["ground","first","second","third"].map(fk => `
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2.5">
-            <div class="flex items-center justify-between mb-1.5"><span class="text-xs font-bold">${plan.floors[fk].label}</span><button onclick="setFloor('${fk}')" class="text-xs font-semibold text-[var(--link)] hover:underline">Zoom In →</button></div>
-            ${buildFloorSVG(fk, true)}
-          </div>`).join("")}</div>`;
+        document.getElementById("floor-title").textContent = "All 4 Floors — V3 Spacious & Ventilated Plan";
+        document.getElementById("floor-subtitle").textContent = "Aligned 2'-6\" North Ventilation Strip · Aligned RCC Grid · 3-Layer Security Main Doors";
+        document.getElementById("floor-height-badge").textContent = "Total G+3: 42'-6\"";
+        container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${["ground","first","second","third"].map(k => `<div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-2"><div class="text-xs font-bold mb-1">${FLOORS[k].label}</div>${buildFloorSVG(k, true)}</div>`).join("")}</div>`;
       } else {
-        const f = plan.floors[state.floor];
-        document.getElementById("floor-title").textContent = f.label;
-        document.getElementById("floor-subtitle").textContent = f.subtitle;
-        document.getElementById("floor-height-badge").textContent = `Ht: ${f.height}`;
+        const fl = FLOORS[state.floor];
+        document.getElementById("floor-title").textContent = fl.label;
+        document.getElementById("floor-subtitle").textContent = fl.subtitle;
+        document.getElementById("floor-height-badge").textContent = `Ht: ${fl.height}`;
         container.innerHTML = buildFloorSVG(state.floor, false);
       }
-
-      document.getElementById("analysis-heading").textContent = state.mode === "v2" ? "All 9 Walkthrough Fixes in V2" : "Issues Found in V1 Walkthrough";
-      document.getElementById("analysis-list").innerHTML = plan.highlights.map(item => `
-        <li class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-          <span class="inline-block px-1.5 py-0.5 rounded text-xs font-bold mb-1" style="background: color-mix(in srgb, ${item.isWarn ? 'var(--error)' : 'var(--success)'} 18%, var(--card)); color: ${item.isWarn ? 'var(--error)' : 'var(--success)'};">${item.tag}</span>
-          <div class="text-[var(--muted-foreground)]">${item.text}</div>
-        </li>`).join("");
-
-      if (!state.selectedRoomId) {
-        document.getElementById("inspector-badge").textContent = "Select a room";
-        document.getElementById("inspector-content").innerHTML = `<p class="text-[var(--muted-foreground)]">Click any room on the floor plan to inspect exact dimensions, Vastu zone, and V2 fixes.</p>`;
-      }
+      document.getElementById("analysis-list").innerHTML = HIGHLIGHTS.map(h => `<li class="p-2 rounded bg-[var(--background)] border border-[var(--border)]"><span class="font-bold text-[var(--primary)]">${h.tag}:</span> <span class="text-[var(--muted-foreground)]">${h.text}</span></li>`).join("");
     }
+
     render();
   </script>
 </body>
